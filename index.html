@@ -369,30 +369,154 @@
     }
 
 
-    /* Tactile Rubber-Stamp Thump Animation */
-    @keyframes stampSlam {
-      0% { transform: scale(2.3) rotate(calc(var(--tilt, -8deg) - 12deg)); opacity: 0.2; }
-      55% { transform: scale(0.88) rotate(calc(var(--tilt, -8deg) + 4deg)); opacity: 1; }
-      78% { transform: scale(1.06) rotate(calc(var(--tilt, -8deg) - 2deg)); }
-      100% { transform: scale(1) rotate(var(--tilt, -8deg)); opacity: 0.96; }
+    /* Brightened Festive Countdown Card */
+    @keyframes countdownGlowPulse {
+      0%, 100% {
+        box-shadow:
+          0 14px 36px rgba(10, 16, 48, 0.45),
+          0 0 26px rgba(255, 214, 102, 0.42),
+          0 0 0 1.5px rgba(255, 255, 255, 0.92) inset;
+      }
+      50% {
+        box-shadow:
+          0 16px 42px rgba(10, 16, 48, 0.5),
+          0 0 40px rgba(255, 224, 102, 0.68),
+          0 0 0 2px rgba(255, 255, 255, 0.98) inset;
+      }
     }
-    .stamp-thump {
-      animation: stampSlam 0.38s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+    .countdown-card-bright {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 249, 219, 0.98) 0%, rgba(255, 253, 247, 0.98) 55%, #fff5dc 100%);
+      color: #1f2937;
+      border: 2.5px solid #fde047;
+      animation: countdownGlowPulse 3.2s ease-in-out infinite;
+    }
+    .countdown-tile {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.1rem;
+      padding: 0.85rem 0.35rem;
+      border-width: 2px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .countdown-tile::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+    .countdown-tile-rose {
+      background: linear-gradient(160deg, #fff0f3 0%, #fecdd3 55%, #fda4af 100%);
+      border-color: #fb7185;
+      box-shadow: 0 6px 16px rgba(244, 63, 94, 0.25), 0 0 12px rgba(251, 113, 133, 0.32);
+    }
+    .countdown-tile-mint {
+      background: linear-gradient(160deg, #ecfdf5 0%, #a7f3d0 55%, #6ee7b7 100%);
+      border-color: #34d399;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.24), 0 0 12px rgba(52, 211, 153, 0.32);
+    }
+    .countdown-tile-gold {
+      background: linear-gradient(160deg, #fffbeb 0%, #fde68a 55%, #fcd34d 100%);
+      border-color: #fbbf24;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.26), 0 0 12px rgba(251, 191, 36, 0.38);
+    }
+    .countdown-tile-aqua {
+      background: linear-gradient(160deg, #f0fdfa 0%, #99f6e4 55%, #5eead4 100%);
+      border-color: #2dd4bf;
+      box-shadow: 0 6px 16px rgba(20, 184, 166, 0.24), 0 0 12px rgba(45, 212, 191, 0.34);
+    }
+    .countdown-num {
+      position: relative;
+      font-weight: 800;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 3px 10px rgba(255, 255, 255, 0.65);
     }
 
-    /* Ink Stamp Styling on Notebook Pages */
+    /* Tactile Rubber-Stamp Thump Animation */
+    @keyframes stampSlam {
+      0% { transform: translate(-50%, -50%) scale(2.2) rotate(calc(var(--tilt, -8deg) - 12deg)); opacity: 0.18; }
+      55% { transform: translate(-50%, -50%) scale(0.88) rotate(calc(var(--tilt, -8deg) + 4deg)); opacity: 1; }
+      78% { transform: translate(-50%, -50%) scale(1.06) rotate(calc(var(--tilt, -8deg) - 2deg)); }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(var(--tilt, -8deg)); opacity: 0.96; }
+    }
+    .stamp-thump {
+      animation: stampSlam 0.4s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+    }
+    @keyframes sealThump {
+      0% { transform: scale(1.85) rotate(-14deg); opacity: 0.35; }
+      55% { transform: scale(0.9) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+    }
+    .seal-thump {
+      animation: sealThump 0.38s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+    }
+
+    /* Pretty Ornate Vintage Ink Stamp Styling on Notebook Pages */
     .ink-stamp-badge {
-      border: 2.5px solid currentColor;
-      border-radius: 8px;
-      padding: 3px 9px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
+      position: absolute;
+      border: 2px solid currentColor;
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 800;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       font-size: 11px;
-      line-height: 1.1;
-      background: rgba(255, 253, 247, 0.72);
-      box-shadow: inset 0 0 0 1.5px currentColor;
+      line-height: 1.15;
+      white-space: nowrap;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.95), rgba(255, 250, 240, 0.86));
+      box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.16),
+        0 0 0 2px rgba(255, 253, 247, 0.85),
+        inset 0 0 10px rgba(255, 255, 255, 0.65);
       user-select: none;
+      pointer-events: none;
+    }
+    .ink-stamp-badge::before {
+      content: "";
+      position: absolute;
+      inset: 2.5px;
+      border: 1.2px dashed currentColor;
+      border-radius: 8px;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .emoji-stamp-sticker {
+      position: absolute;
+      font-size: 2rem;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+      filter:
+        drop-shadow(0 0 2.5px #ffffff)
+        drop-shadow(0 0 2.5px #ffffff)
+        drop-shadow(0 4px 8px rgba(15, 23, 42, 0.28));
+    }
+    .stamp-chip-btn {
+      position: relative;
+      border: 1.8px solid currentColor;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #fff8eb 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .stamp-chip-btn::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border: 1px dashed currentColor;
+      border-radius: 7px;
+      opacity: 0.45;
       pointer-events: none;
     }
 
@@ -409,20 +533,24 @@
       transform: scale(1.03) rotate(0deg) !important;
     }
 
-    /* 3D Page-Turning Notebook */
+    /* Realistic 3D Page-Turning Notebook */
     .notebook-cover {
-      background: linear-gradient(145deg, #d9264e 0%, #991b38 100%);
+      background: linear-gradient(145deg, #d9264e 0%, #991b38 60%, #7f122d 100%);
       border: 3px solid #ffd166;
-      box-shadow: 0 18px 40px rgba(7, 13, 38, 0.62);
+      box-shadow: 0 22px 48px rgba(7, 13, 38, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
-    .notebook-stage { perspective: 1500px; }
+    .notebook-stage {
+      perspective: 1800px;
+      perspective-origin: left center;
+      transform-style: preserve-3d;
+    }
     .ruled-paper {
       background-color: #fffdf7;
       background-image:
-        linear-gradient(90deg, rgba(255, 107, 139, 0.18) 0px, rgba(255, 107, 139, 0.05) 16px, transparent 28px),
+        linear-gradient(90deg, rgba(120, 53, 15, 0.14) 0px, rgba(255, 107, 139, 0.16) 14px, rgba(255, 107, 139, 0.04) 24px, transparent 34px),
         repeating-linear-gradient(transparent, transparent 27px, rgba(31, 41, 55, 0.08) 28px);
       color: #1f2937;
-      box-shadow: inset 12px 0 20px -8px rgba(31, 41, 55, 0.18);
+      box-shadow: inset 14px 0 24px -10px rgba(31, 41, 55, 0.24);
     }
     .turning-sheet {
       position: absolute;
@@ -431,6 +559,10 @@
       transform-style: preserve-3d;
       z-index: 20;
       will-change: transform;
+      border-radius: 0.75rem;
+    }
+    .turning-sheet.is-turning {
+      box-shadow: -12px 0 32px rgba(15, 23, 42, 0.35);
     }
     .sheet-face {
       position: absolute;
@@ -443,8 +575,36 @@
     }
     .sheet-back {
       transform: rotateY(180deg);
-      background: #fae8cf;
+      background: linear-gradient(90deg, #f3dec0 0%, #fcf1de 35%, #f5e2c6 100%);
+      box-shadow: inset -18px 0 28px -10px rgba(120, 53, 15, 0.25);
       overflow: hidden;
+    }
+    .page-curl-shadow {
+      position: absolute;
+      inset: 0;
+      border-radius: 0.75rem;
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.14) 32%, transparent 72%);
+      transition: opacity 0.32s ease;
+    }
+    .page-corner-peel {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 34px;
+      height: 34px;
+      z-index: 25;
+      cursor: pointer;
+      border-bottom-right-radius: 0.75rem;
+      background: linear-gradient(135deg, transparent 48%, rgba(180, 83, 9, 0.14) 50%, #f6e7cb 56%, #fff8eb 100%);
+      box-shadow: -2px -2px 6px rgba(15, 23, 42, 0.12);
+      transition: width 0.2s ease, height 0.2s ease;
+    }
+    .page-corner-peel:hover {
+      width: 44px;
+      height: 44px;
     }
 
     .modal-backdrop {
@@ -693,30 +853,31 @@
       </div>
     </section>
 
-    <!-- 5. COUNTDOWN CARD -->
-    <section class="ivory-card rounded-3xl p-5 text-center space-y-3">
-      <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e11d48]">
-        BIRTHDAY VAULT UNLOCKS AT MIDNIGHT IST 💅🏻
+    <!-- 5. COUNTDOWN CARD (BRIGHTENED) -->
+    <section class="countdown-card-bright rounded-3xl p-5 text-center space-y-3.5 relative overflow-hidden">
+      <div class="h-1.5 -mx-5 -mt-5 bg-gradient-to-r from-[#fb7185] via-[#fde047] via-50% to-[#2dd4bf]"></div>
+      <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e11d48] drop-shadow-[0_1px_8px_rgba(253,224,71,0.55)]">
+        ✨ BIRTHDAY VAULT UNLOCKS AT MIDNIGHT IST 💅🏻 ✨
       </p>
       <div class="grid grid-cols-4 gap-2.5">
-        <div class="bg-[#ffe4e6] rounded-2xl py-3 border border-[#fda4af]">
-          <div id="cdDays" class="font-display text-2xl sm:text-3xl text-[#be123c]">00</div>
-          <div class="text-[11px] font-bold text-[#881337] mt-0.5">Days</div>
+        <div class="countdown-tile countdown-tile-rose">
+          <div id="cdDays" class="countdown-num font-display text-3xl sm:text-4xl text-[#be123c]">00</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#9f1239] mt-0.5">Days</div>
         </div>
-        <div class="bg-[#d1fae5] rounded-2xl py-3 border border-[#6ee7b7]">
-          <div id="cdHours" class="font-display text-2xl sm:text-3xl text-[#047857]">00</div>
-          <div class="text-[11px] font-bold text-[#064e3b] mt-0.5">Hours</div>
+        <div class="countdown-tile countdown-tile-mint">
+          <div id="cdHours" class="countdown-num font-display text-3xl sm:text-4xl text-[#047857]">00</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#065f46] mt-0.5">Hours</div>
         </div>
-        <div class="bg-[#fef3c7] rounded-2xl py-3 border border-[#fcd34d]">
-          <div id="cdMins" class="font-display text-2xl sm:text-3xl text-[#b45309]">00</div>
-          <div class="text-[11px] font-bold text-[#78350f] mt-0.5">Mins</div>
+        <div class="countdown-tile countdown-tile-gold">
+          <div id="cdMins" class="countdown-num font-display text-3xl sm:text-4xl text-[#b45309]">00</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#92400e] mt-0.5">Mins</div>
         </div>
-        <div class="bg-[#ccfbf1] rounded-2xl py-3 border border-[#5eead4]">
-          <div id="cdSecs" class="font-display text-2xl sm:text-3xl text-[#0f766e]">00</div>
-          <div class="text-[11px] font-bold text-[#134e4a] mt-0.5">Secs</div>
+        <div class="countdown-tile countdown-tile-aqua">
+          <div id="cdSecs" class="countdown-num font-display text-3xl sm:text-4xl text-[#0f766e]">00</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#115e59] mt-0.5">Secs</div>
         </div>
       </div>
-      <p class="text-xs text-slate-600 font-medium">
+      <p class="text-xs text-slate-700 font-semibold">
         All friend wishes remain sealed and private until December 25, 2026 at 12:00 AM IST. 😰
       </p>
     </section>
@@ -1305,12 +1466,15 @@
     <div class="notebook-cover w-full max-w-lg rounded-2xl p-2 sm:p-2.5 relative">
       <div id="notebookStage" class="notebook-stage relative w-full h-[52vh] min-h-[340px] max-h-[470px]">
         <div id="notebookUnderPage" class="absolute inset-0 ruled-paper rounded-xl p-4 sm:p-5 overflow-y-auto"></div>
+        <div id="notebookCurlShadow" class="page-curl-shadow"></div>
         <div id="notebookTopPage" class="turning-sheet">
           <div id="notebookFrontFace" class="sheet-face ruled-paper p-4 sm:p-5 relative"></div>
-          <div class="sheet-face sheet-back flex items-center justify-center">
-            <span class="font-display text-lg text-[#e11d48]/25">Akansha The Alpha</span>
+          <div class="sheet-face sheet-back flex flex-col items-center justify-center gap-1">
+            <span class="text-2xl opacity-35">🎀</span>
+            <span class="font-display text-lg text-[#be123c]/30">Akansha The Alpha</span>
           </div>
         </div>
+        <button id="pageCornerPeelBtn" type="button" title="Turn to next page" aria-label="Turn to next page" class="page-corner-peel"></button>
       </div>
     </div>
 
@@ -1579,23 +1743,36 @@
       { text: "LOVED THIS!", color: "#db2777" }
     ];
 
-    // Percentage coordinates on the 460x545 tree stage so large 68-82px ornaments stay well spaced
+    // Well-spaced percentage coordinates across the expanded 520x650 Christmas Tree
     const TREE_COORDS_PCT = [
-      { x: 48, y: 24 }, { x: 37, y: 36 }, { x: 61, y: 37 }, { x: 50, y: 45 },
-      { x: 31, y: 51 }, { x: 68, y: 52 }, { x: 43, y: 58 }, { x: 57, y: 59 },
-      { x: 25, y: 65 }, { x: 74, y: 66 }, { x: 39, y: 71 }, { x: 61, y: 71 },
-      { x: 50, y: 74 }, { x: 22, y: 77 }, { x: 77, y: 77 }, { x: 34, y: 80 },
-      { x: 66, y: 80 }
+      { x: 50, y: 24 }, { x: 40, y: 33 }, { x: 60, y: 33 }, { x: 49, y: 40 },
+      { x: 33, y: 44 }, { x: 67, y: 44 }, { x: 43, y: 50 }, { x: 57, y: 50 },
+      { x: 27, y: 56 }, { x: 73, y: 56 }, { x: 40, y: 60 }, { x: 60, y: 60 },
+      { x: 50, y: 65 }, { x: 24, y: 68 }, { x: 76, y: 68 }, { x: 36, y: 72 },
+      { x: 64, y: 72 }, { x: 50, y: 74 }
     ];
 
     const MASTER_PIN = "2512";
+    const AKANSHA_PASSCODE = "Anuu-Omega";
     const MAX_PAYLOAD_BYTES = 950 * 1024;
     const UNLOCK_TIMESTAMP = new Date("2026-12-25T00:00:00+05:30").getTime();
     const urlParams = new URLSearchParams(window.location.search);
 
+    let savedAkanshaUnlock = false;
+    try {
+      const urlKey = (urlParams.get("akansha") || "").trim();
+      if (urlKey.toLowerCase() === AKANSHA_PASSCODE.toLowerCase()) {
+        localStorage.setItem("akansha_vault_key", AKANSHA_PASSCODE);
+        savedAkanshaUnlock = true;
+      } else {
+        savedAkanshaUnlock = (localStorage.getItem("akansha_vault_key") || "").toLowerCase() === AKANSHA_PASSCODE.toLowerCase();
+      }
+    } catch { /* private mode fallback */ }
+
     const state = {
       lightingMode: "bright",
-      vipPreview: urlParams.get("vip") === "1" || urlParams.get("mode") === "vip",
+      vipPreview: false,
+      akanshaUnlocked: savedAkanshaUnlock,
       masterUnlocked: false,
       playlist: DEFAULT_PLAYLIST.map((t) => ({ ...t })),
       currentTrackIdx: 0,
@@ -1613,7 +1790,7 @@
     };
 
     function isVaultUnlocked() {
-      return state.vipPreview || Date.now() >= UNLOCK_TIMESTAMP;
+      return Boolean(state.vipPreview || state.akanshaUnlocked);
     }
 
     function escapeHtml(str = "") {
@@ -1736,6 +1913,23 @@
           if (state.currentPageIdx >= state.wishes.length) {
             state.currentPageIdx = Math.max(0, state.wishes.length - 1);
           }
+          // One-time cleanup for accidental stamps put on Aaditya's own note during testing (runs before Dec 24 only)
+          try {
+            const beforeBirthday = Date.now() < new Date("2026-12-24T00:00:00+05:30").getTime();
+            if (beforeBirthday && !localStorage.getItem("aaditya_accidental_stamps_cleared_v1")) {
+              const aadityaWishes = list.filter((w) => {
+                const n = (w.name || "").trim().toLowerCase();
+                return (n === "aaditya" || n === "adii" || n === "aadii" || n.startsWith("aaditya ")) && w.akanshaStamps.length > 0;
+              });
+              if (aadityaWishes.length > 0) {
+                localStorage.setItem("aaditya_accidental_stamps_cleared_v1", "1");
+                aadityaWishes.forEach((w) => {
+                  w.akanshaStamps = [];
+                  updateDoc(doc(db, "wishes", w.id), { akanshaStamps: [] }).catch(() => {});
+                });
+              }
+            }
+          } catch {}
           renderTree();
           renderMasterModeration();
           if (!document.getElementById("notebookModal").classList.contains("hidden")) {
@@ -1847,6 +2041,35 @@
           const gain = this.ctx.createGain();
           gain.gain.setValueAtTime(0.3, now);
           gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+          src.start(now);
+        } catch { /* waiting for gesture */ }
+      },
+
+      playPageTurn() {
+        try {
+          this.ensureCtx();
+          const now = this.ctx.currentTime;
+          const dur = 0.22;
+          const buf = this.ctx.createBuffer(1, Math.floor(this.ctx.sampleRate * dur), this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) {
+            const t = i / data.length;
+            const env = Math.sin(t * Math.PI) * (1 - t * 0.45);
+            data[i] = (Math.random() * 2 - 1) * env * 0.45;
+          }
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(1600, now);
+          filter.frequency.exponentialRampToValueAtTime(620, now + dur);
+          filter.Q.value = 1.2;
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.005, now + dur);
           src.connect(filter);
           filter.connect(gain);
           gain.connect(this.masterGain);
@@ -2453,9 +2676,9 @@
       document.getElementById("envelopeWaxIcon").textContent = state.fWaxSeal;
       seal.style.backgroundColor = state.fWaxColor;
       if (animate) {
-        seal.classList.remove("stamp-thump");
+        seal.classList.remove("seal-thump");
         void seal.offsetWidth;
-        seal.classList.add("stamp-thump");
+        seal.classList.add("seal-thump");
       }
     }
 
@@ -2478,7 +2701,7 @@
       } else {
         badge.textContent = "Vault Sealed Until Dec 25 Midnight";
         badge.className = "inline-block px-3 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1";
-        sub.textContent = "Ornaments and sender names are visible to everyone. Letters, photos, and voice notes remain sealed until December 25 midnight IST.";
+        sub.textContent = "Ornaments and sender names are visible to everyone. Letters, photos, voice notes, and Akansha's Stamp Kit are privately locked.";
       }
       renderTree();
     }
@@ -2492,19 +2715,145 @@
       if (diff === 0 && !isVaultUnlocked()) syncVaultUI();
     }
 
+    function detectImageTransparency(imgEl, callback) {
+      try {
+        const size = 48;
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext("2d", { willReadFrequently: true });
+        ctx.clearRect(0, 0, size, size);
+        ctx.drawImage(imgEl, 0, 0, size, size);
+        const data = ctx.getImageData(0, 0, size, size).data;
+        const alphaAt = (x, y) => data[(y * size + x) * 4 + 3];
+
+        const corners = [alphaAt(1, 1), alphaAt(size - 2, 1), alphaAt(1, size - 2), alphaAt(size - 2, size - 2)];
+        const transparentCorners = corners.filter((a) => a < 200).length;
+
+        let borderTransparent = 0, borderTotal = 0;
+        for (let i = 0; i < size; i++) {
+          borderTotal += 4;
+          if (alphaAt(i, 0) < 200) borderTransparent++;
+          if (alphaAt(i, size - 1) < 200) borderTransparent++;
+          if (alphaAt(0, i) < 200) borderTransparent++;
+          if (alphaAt(size - 1, i) < 200) borderTransparent++;
+        }
+        callback(transparentCorners >= 2 || (borderTransparent / borderTotal) >= 0.15);
+      } catch {
+        callback(false);
+      }
+    }
+
+    function wireAkanshaGate() {
+      if (window.__akanshaGateWired) return;
+      window.__akanshaGateWired = true;
+
+      // Append Akansha Secret Key Modal directly to document.body so it sits above everything
+      const modal = document.createElement("div");
+      modal.id = "akanshaPasscodeModal";
+      modal.className = "hidden modal-backdrop z-[60] flex items-center justify-center p-4";
+      modal.innerHTML = `
+        <form id="akanshaPasscodeForm" class="aurora-card w-full max-w-xs rounded-3xl p-6 text-center space-y-4 relative my-auto">
+          <button type="button" id="closeAkanshaGateBtn" class="absolute top-3.5 right-3.5 text-[#fef3c7] text-xs font-extrabold px-2 py-1">X</button>
+          <div class="text-3xl leading-none">👑</div>
+          <h3 class="font-display text-xl text-[#ffd166]">Akansha's Birthday Vault</h3>
+          <p class="text-xs text-[#e0f2fe]">Enter your secret birthday passcode to open letters, Polaroids &amp; your Stamp Kit.</p>
+          <input id="akanshaPasscodeInput" type="password" required placeholder="Secret passcode" class="w-full text-center rounded-xl bg-[#0f183b] border-2 border-[#ffd166]/60 px-4 py-3 text-sm font-extrabold text-white focus:outline-none focus:border-[#5eead4]" />
+          <div id="akanshaPasscodeErr" class="hidden text-xs font-bold text-rose-300"></div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] font-extrabold text-sm shadow-lg">
+            Unlock Akansha's Vault 🎀
+          </button>
+        </form>
+      `;
+      document.body.appendChild(modal);
+
+      document.getElementById("openAkanshaGateBtn")?.addEventListener("click", () => {
+        document.getElementById("akanshaPasscodeInput").value = "";
+        document.getElementById("akanshaPasscodeErr").classList.add("hidden");
+        modal.classList.remove("hidden");
+      });
+
+      document.getElementById("closeAkanshaGateBtn").addEventListener("click", () => {
+        modal.classList.add("hidden");
+      });
+
+      document.getElementById("akanshaPasscodeForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = document.getElementById("akanshaPasscodeInput").value.trim();
+        const errEl = document.getElementById("akanshaPasscodeErr");
+        if (entered.toLowerCase() === AKANSHA_PASSCODE.toLowerCase()) {
+          state.akanshaUnlocked = true;
+          try { localStorage.setItem("akansha_vault_key", AKANSHA_PASSCODE); } catch {}
+          errEl.classList.add("hidden");
+          modal.classList.add("hidden");
+          syncVaultUI();
+          showToast("Welcome Akansha! Vault & Stamp Kit unlocked 👑🎀");
+        } else {
+          errEl.textContent = "Wrong passcode. Only Akansha can unlock & stamp letters 🔒";
+          errEl.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("lockAkanshaBtn")?.addEventListener("click", () => {
+        state.akanshaUnlocked = false;
+        state.vipPreview = false;
+        try { localStorage.removeItem("akansha_vault_key"); } catch {}
+        syncVaultUI();
+        showToast("Vault locked back to Friend View 🔒");
+      });
+
+      // Update Master Control's VIP Link button to copy Akansha's private Anuu-Omega link
+      const oldVipBtn = document.getElementById("copyVipLinkBtn");
+      if (oldVipBtn) {
+        const newVipBtn = oldVipBtn.cloneNode(true);
+        newVipBtn.textContent = "Copy Akansha Link 👑";
+        oldVipBtn.replaceWith(newVipBtn);
+        newVipBtn.addEventListener("click", () => {
+          copyTextToClipboard(
+            `${window.location.origin + window.location.pathname}?akansha=${encodeURIComponent(AKANSHA_PASSCODE)}`,
+            document.getElementById("copyLinkStatus"),
+            "Akansha Private Link"
+          );
+        });
+      }
+    }
+
     function renderTree() {
+      wireAkanshaGate();
+
       const count = state.wishes.length;
       document.getElementById("wishCounterLine").textContent =
         count === 1 ? "1 friend has hung an ornament on the tree so far." : `${count} friends have hung ornaments on the tree so far.`;
       document.getElementById("fbWishCount").textContent = String(count);
 
+      const unlocked = isVaultUnlocked();
+      document.getElementById("openAkanshaGateBtn")?.classList.toggle("hidden", unlocked);
+      document.getElementById("lockAkanshaBtn")?.classList.toggle("hidden", !state.akanshaUnlocked);
+
+      // Populate 34 bright twinkling fairy lights across all 6 tiers
       const lights = document.getElementById("treeLightsLayer");
       if (lights && !lights.children.length) {
-        [[204, 164], [256, 168], [174, 230], [230, 222], [286, 234], [150, 294], [230, 290], [310, 298], [124, 360], [194, 356], [266, 356], [336, 362], [108, 424], [230, 428], [352, 424]].forEach(([x, y], i) => {
+        const coords = [
+          [236, 152], [284, 156], [260, 178],
+          [206, 206], [258, 214], [314, 208], [184, 240], [336, 242],
+          [222, 266], [298, 268], [166, 304], [256, 314], [354, 306],
+          [194, 344], [272, 350], [330, 344], [142, 376], [378, 378],
+          [214, 398], [306, 400], [116, 434], [182, 444], [260, 440], [338, 444], [404, 436],
+          [156, 476], [234, 484], [312, 482], [372, 478],
+          [94, 514], [174, 524], [258, 528], [346, 524], [426, 514]
+        ];
+        coords.forEach(([x, y], i) => {
+          const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          halo.setAttribute("cx", x); halo.setAttribute("cy", y); halo.setAttribute("r", "7.5");
+          halo.setAttribute("class", `fairy-dot b${(i % 4) + 1}`);
+          halo.setAttribute("opacity", "0.26");
+          halo.style.animationDelay = `${(i % 5) * 0.3}s`;
+          lights.appendChild(halo);
+
           const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "4");
+          c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "3.8");
           c.setAttribute("class", `fairy-dot b${(i % 4) + 1}`);
-          c.style.animationDelay = `${(i % 4) * 0.35}s`;
+          c.style.animationDelay = `${(i % 5) * 0.3}s`;
           lights.appendChild(c);
         });
       }
@@ -2512,8 +2861,6 @@
       const overlay = document.getElementById("treeOrnamentsOverlay");
       if (!overlay) return;
       overlay.innerHTML = "";
-
-      const unlocked = isVaultUnlocked();
 
       state.wishes.forEach((w, idx) => {
         const pt = TREE_COORDS_PCT[idx % TREE_COORDS_PCT.length];
@@ -2525,21 +2872,46 @@
         node.style.animationDelay = `${(idx % 4) * 0.45}s`;
 
         const statusBadge = unlocked
-          ? (w.akanshaStamps.length ? `✓` : "")
+          ? (w.akanshaStamps.length ? "✓" : "")
           : "🔒";
         const shortName = w.name.length > 10 ? w.name.slice(0, 9) + "…" : w.name;
 
-        const visualMarkup = w.ornamentPng
-          ? `<img src="${w.ornamentPng}" alt="${escapeHtml(w.name)}'s ornament" class="ornament-png-clean" />`
-          : `<div class="ornament-coded-clean">${buildOrnamentSvgMarkup(w.ornamentType, 66)}</div>`;
+        const hook = document.createElement("span");
+        hook.className = "w-[2px] h-2.5 bg-[#ffd166] block -mb-0.5 rounded-full";
+        node.appendChild(hook);
 
-        node.innerHTML = `
-          <span class="w-[2px] h-3.5 bg-[#ffd166] block -mb-1 rounded-full"></span>
-          ${visualMarkup}
-          <span class="mt-0.5 px-2.5 py-0.5 rounded-full bg-white/95 text-[#0f172a] text-[10px] sm:text-[11px] font-extrabold border border-[#ffd166] shadow-md whitespace-nowrap">
-            ${escapeHtml(shortName)} ${statusBadge}
-          </span>
-        `;
+        const visualHolder = document.createElement("div");
+        if (w.ornamentPng) {
+          // Default to circular glass bauble, then automatically remove frame if image is a true transparent PNG
+          visualHolder.className = "ornament-glass-wrap";
+          visualHolder.innerHTML = `
+            <span class="bauble-cap"></span>
+            <div class="ornament-glass-bauble">
+              <img src="${w.ornamentPng}" alt="${escapeHtml(w.name)}'s ornament" />
+              <span class="bauble-shine"></span>
+            </div>
+          `;
+          const imgEl = visualHolder.querySelector("img");
+          const applyAutoFrame = () => {
+            detectImageTransparency(imgEl, (isTransparent) => {
+              if (isTransparent) {
+                visualHolder.className = "";
+                visualHolder.innerHTML = `<img src="${w.ornamentPng}" alt="${escapeHtml(w.name)}'s ornament" class="ornament-png-clean" />`;
+              }
+            });
+          };
+          if (imgEl.complete && imgEl.naturalWidth > 0) applyAutoFrame();
+          else imgEl.onload = applyAutoFrame;
+        } else {
+          visualHolder.className = "ornament-coded-clean";
+          visualHolder.innerHTML = buildOrnamentSvgMarkup(w.ornamentType, 46);
+        }
+        node.appendChild(visualHolder);
+
+        const pill = document.createElement("span");
+        pill.className = "mt-0.5 px-2 py-0.5 rounded-full bg-white/95 text-[#0f172a] text-[9px] sm:text-[10px] font-extrabold border border-[#ffd166] shadow-md whitespace-nowrap";
+        pill.textContent = `${shortName} ${statusBadge}`.trim();
+        node.appendChild(pill);
 
         node.addEventListener("click", () => {
           if (!unlocked) {
@@ -2547,7 +2919,7 @@
             document.getElementById("sealedNoticeSeal").style.backgroundColor = w.waxColor || "#be123c";
             document.getElementById("sealedNoticeTitle").textContent = `Sealed by ${w.name}`;
             document.getElementById("sealedNoticeText").textContent =
-              `Sealed with ${w.name}'s wish until December 25 midnight IST 🔒`;
+              `Sealed with ${w.name}'s wish. Only Akansha can unlock & stamp letters using her Secret Key 🔒`;
             document.getElementById("sealedNoticeModal").classList.remove("hidden");
           } else {
             state.currentPageIdx = idx;
@@ -2636,11 +3008,10 @@
         const btn = document.createElement("button");
         btn.type = "button";
         const active = state.selectedAkanshaStamp.kind === "ink" && state.selectedAkanshaStamp.text === st.text;
-        btn.className = `px-2.5 py-1 rounded-lg text-[10px] font-extrabold tracking-wide border-2 transition-all active:scale-95 ${active ? "scale-105 ring-2 ring-[#ffd166]" : "opacity-90"}`;
+        btn.className = `stamp-chip-btn active:scale-95 ${active ? "scale-105 ring-2 ring-[#ffd166]" : "opacity-95 hover:opacity-100"}`;
         btn.style.color = st.color;
         btn.style.borderColor = st.color;
-        btn.style.backgroundColor = "#fffdf7";
-        btn.textContent = st.text;
+        btn.textContent = `✦ ${st.text} ✦`;
         btn.addEventListener("click", () => {
           state.selectedAkanshaStamp = { kind: "ink", text: st.text, color: st.color };
           renderAkanshaStampTray();
@@ -2655,7 +3026,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         const active = state.selectedAkanshaStamp.kind === "emoji" && state.selectedAkanshaStamp.text === em;
-        btn.className = `py-1 rounded-lg text-base flex items-center justify-center border transition-all active:scale-95 ${active ? "bg-[#ffd166] border-white scale-110" : "bg-white/10 border-white/20"}`;
+        btn.className = `py-1.5 rounded-xl text-base flex items-center justify-center border transition-all active:scale-95 shadow-sm ${active ? "bg-gradient-to-b from-[#fef08a] to-[#f59e0b] border-white scale-110 ring-2 ring-[#ffd166]" : "bg-white/12 border-white/25 hover:bg-white/20"}`;
         btn.textContent = em;
         btn.addEventListener("click", () => {
           state.selectedAkanshaStamp = { kind: "emoji", text: em, color: "#be123c" };
@@ -2672,7 +3043,7 @@
 
       const xPct = customX !== null ? customX : (18 + Math.round(Math.random() * 58));
       const yPct = customY !== null ? customY : (18 + Math.round(Math.random() * 54));
-      const tilt = Math.round((Math.random() - 0.5) * 26);
+      const tilt = Math.round((Math.random() - 0.5) * 24);
 
       const newStamp = {
         kind: state.selectedAkanshaStamp.kind,
@@ -2707,9 +3078,9 @@
         const isLast = animateLastStamp && idx === w.akanshaStamps.length - 1;
         const animClass = isLast ? "stamp-thump" : "";
         if (st.kind === "emoji") {
-          return `<div class="absolute pointer-events-none select-none text-3xl ${animClass}" style="left:${st.x}%; top:${st.y}%; transform:translate(-50%,-50%) rotate(${st.tilt}deg); --tilt:${st.tilt}deg; filter:drop-shadow(0 2px 3px rgba(0,0,0,0.22));">${escapeHtml(st.text)}</div>`;
+          return `<div class="emoji-stamp-sticker ${animClass}" style="left:${st.x}%; top:${st.y}%; transform:translate(-50%,-50%) rotate(${st.tilt}deg); --tilt:${st.tilt}deg;">${escapeHtml(st.text)}</div>`;
         }
-        return `<div class="absolute ink-stamp-badge ${animClass}" style="left:${st.x}%; top:${st.y}%; color:${escapeHtml(st.color)}; transform:translate(-50%,-50%) rotate(${st.tilt}deg); --tilt:${st.tilt}deg;">${escapeHtml(st.text)}</div>`;
+        return `<div class="ink-stamp-badge ${animClass}" style="left:${st.x}%; top:${st.y}%; color:${escapeHtml(st.color)}; transform:translate(-50%,-50%) rotate(${st.tilt}deg); --tilt:${st.tilt}deg;">✦ ${escapeHtml(st.text)} ✦</div>`;
       }).join("");
 
       return `
@@ -2737,14 +3108,22 @@
       `;
     }
 
+    let isNotebookFlipping = false;
+
     function renderNotebookPage(animateLastStamp = false) {
       const list = state.wishes;
       const idx = state.currentPageIdx;
       const front = document.getElementById("notebookFrontFace");
       const under = document.getElementById("notebookUnderPage");
       const topSheet = document.getElementById("notebookTopPage");
+      const curlShadow = document.getElementById("notebookCurlShadow");
+      const peelBtn = document.getElementById("pageCornerPeelBtn");
+
+      topSheet.classList.remove("is-turning");
       topSheet.style.transition = "none";
       topSheet.style.transform = "rotateY(0deg)";
+      if (curlShadow) curlShadow.style.opacity = "0";
+      if (peelBtn) peelBtn.classList.toggle("hidden", idx >= list.length - 1);
 
       front.innerHTML = buildNotebookPageHtml(list[idx], animateLastStamp);
       under.innerHTML = idx + 1 < list.length
@@ -2763,20 +3142,50 @@
 
     function flipNotebookPage(dir) {
       const total = state.wishes.length;
+      if (isNotebookFlipping || total <= 1) return;
       const topSheet = document.getElementById("notebookTopPage");
+      const under = document.getElementById("notebookUnderPage");
+      const front = document.getElementById("notebookFrontFace");
+      const curlShadow = document.getElementById("notebookCurlShadow");
+
       if (dir === "next" && state.currentPageIdx < total - 1) {
-        topSheet.style.transition = "transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1)";
+        isNotebookFlipping = true;
+        under.innerHTML = buildNotebookPageHtml(state.wishes[state.currentPageIdx + 1], false);
+        topSheet.classList.add("is-turning");
+        if (curlShadow) curlShadow.style.opacity = "0.85";
+        audioEngine.playPageTurn();
+        void topSheet.offsetWidth;
+        topSheet.style.transition = "transform 0.58s cubic-bezier(0.25, 0.85, 0.3, 1)";
         topSheet.style.transform = "rotateY(-180deg)";
-        setTimeout(() => { state.currentPageIdx++; renderNotebookPage(); }, 420);
+        setTimeout(() => {
+          if (curlShadow) curlShadow.style.opacity = "0";
+        }, 320);
+        setTimeout(() => {
+          state.currentPageIdx++;
+          isNotebookFlipping = false;
+          renderNotebookPage();
+        }, 600);
       } else if (dir === "prev" && state.currentPageIdx > 0) {
+        isNotebookFlipping = true;
+        const currentHtml = buildNotebookPageHtml(state.wishes[state.currentPageIdx], false);
         state.currentPageIdx--;
-        renderNotebookPage();
+        under.innerHTML = currentHtml;
+        front.innerHTML = buildNotebookPageHtml(state.wishes[state.currentPageIdx], false);
+        topSheet.classList.add("is-turning");
         topSheet.style.transition = "none";
         topSheet.style.transform = "rotateY(-180deg)";
+        if (curlShadow) curlShadow.style.opacity = "0.85";
+        void topSheet.offsetWidth;
+        audioEngine.playPageTurn();
         requestAnimationFrame(() => {
-          topSheet.style.transition = "transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1)";
+          topSheet.style.transition = "transform 0.58s cubic-bezier(0.25, 0.85, 0.3, 1)";
           topSheet.style.transform = "rotateY(0deg)";
+          if (curlShadow) curlShadow.style.opacity = "0";
         });
+        setTimeout(() => {
+          isNotebookFlipping = false;
+          renderNotebookPage();
+        }, 600);
       }
     }
 
@@ -2861,7 +3270,7 @@
         });
       }
 
-      // Draw ALL of Akansha's Applied Stamps
+      // Draw ALL of Akansha's Applied Stamps (Ornate Vintage Style)
       (w.akanshaStamps || []).forEach((st) => {
         const sx = 90 + (st.x / 100) * 700;
         const sy = 210 + (st.y / 100) * 760;
@@ -2869,18 +3278,35 @@
         ctx.translate(sx, sy);
         ctx.rotate(((st.tilt || 0) * Math.PI) / 180);
         if (st.kind === "emoji") {
-          ctx.font = "68px sans-serif";
+          ctx.font = "72px sans-serif";
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.shadowColor = "rgba(255, 255, 255, 0.95)";
+          ctx.shadowBlur = 10;
+          ctx.fillText(st.text, 0, 0);
+          ctx.shadowColor = "rgba(15, 23, 42, 0.25)";
+          ctx.shadowBlur = 8;
+          ctx.shadowOffsetY = 4;
           ctx.fillText(st.text, 0, 0);
         } else {
-          ctx.font = "900 26px 'Plus Jakarta Sans', sans-serif";
-          const tw = ctx.measureText(st.text).width + 34;
-          ctx.fillStyle = "rgba(255, 253, 247, 0.85)";
-          ctx.beginPath(); ctx.roundRect(-tw / 2, -26, tw, 52, 12); ctx.fill();
-          ctx.strokeStyle = st.color || "#be123c"; ctx.lineWidth = 5; ctx.stroke();
+          const label = `✦ ${st.text} ✦`;
+          ctx.font = "800 26px 'Playfair Display', Georgia, serif";
+          const tw = ctx.measureText(label).width + 44;
+          const th = 58;
+          ctx.shadowColor = "rgba(15, 23, 42, 0.18)";
+          ctx.shadowBlur = 12;
+          ctx.shadowOffsetY = 4;
+          ctx.fillStyle = "rgba(255, 252, 245, 0.92)";
+          ctx.beginPath(); ctx.roundRect(-tw / 2, -th / 2, tw, th, 16); ctx.fill();
+          ctx.shadowColor = "transparent";
+          ctx.strokeStyle = st.color || "#be123c"; ctx.lineWidth = 4; ctx.stroke();
+          ctx.save();
+          ctx.setLineDash([7, 5]);
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(-tw / 2 + 6, -th / 2 + 6, tw - 12, th - 12, 11); ctx.stroke();
+          ctx.restore();
           ctx.fillStyle = st.color || "#be123c";
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText(st.text, 0, 2);
+          ctx.fillText(label, 0, 2);
         }
         ctx.restore();
       });
@@ -2949,7 +3375,10 @@
                 <p class="text-[11px] text-[#e0f2fe]/90 mt-1 whitespace-pre-line break-words">${escapeHtml(w.message)}</p>
               </div>
             </div>
-            <button type="button" class="del-wish-btn px-2.5 py-1 rounded-lg bg-[#e11d48] text-white text-[10px] font-extrabold shrink-0">Delete</button>
+            <div class="flex flex-col gap-1 shrink-0">
+              <button type="button" class="del-wish-btn px-2.5 py-1 rounded-lg bg-[#e11d48] text-white text-[10px] font-extrabold">Delete</button>
+              ${w.akanshaStamps.length ? '<button type="button" class="clear-wish-stamps-btn px-2.5 py-1 rounded-lg bg-amber-500/25 text-amber-200 border border-amber-400/40 text-[9px] font-extrabold">Clear Stamps</button>' : ""}
+            </div>
           </div>
           ${w.photoData ? `<img src="${w.photoData}" class="mod-photo w-20 h-20 rounded-lg object-cover border border-[#ffd166] cursor-pointer" alt="Uploaded photo" />` : ""}
           ${w.voiceData ? `<audio controls class="w-full h-8" src="${w.voiceData}"></audio>` : ""}
@@ -2957,6 +3386,20 @@
 
         const modImg = row.querySelector(".mod-photo");
         if (modImg) modImg.addEventListener("click", () => openLightbox(w.photoData, `Photo from ${w.name}`));
+        const clrBtn = row.querySelector(".clear-wish-stamps-btn");
+        if (clrBtn) {
+          clrBtn.addEventListener("click", async (e) => {
+            const b = e.currentTarget;
+            b.disabled = true; b.textContent = "Clearing...";
+            try {
+              await updateDoc(doc(db, "wishes", w.id), { akanshaStamps: [] });
+              showToast(`Cleared stamps on ${w.name}'s note.`);
+            } catch (err) {
+              b.disabled = false; b.textContent = "Clear Stamps";
+              showToast(`Clear failed: ${err.message}`);
+            }
+          });
+        }
         row.querySelector(".del-wish-btn").addEventListener("click", async (e) => {
           const btn = e.currentTarget;
           btn.disabled = true; btn.textContent = "Deleting...";
@@ -3280,8 +3723,17 @@
       document.getElementById("prevPageBtn").addEventListener("click", () => flipNotebookPage("prev"));
       document.getElementById("nextPageBtn").addEventListener("click", () => flipNotebookPage("next"));
 
+      // Corner peel tap turns to next page
+      document.getElementById("pageCornerPeelBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        flipNotebookPage("next");
+      });
+
+      let suppressStampClick = false;
+
       // Tap directly on notebook page to place Akansha's selected stamp at exact spot
       document.getElementById("notebookFrontFace").addEventListener("click", (e) => {
+        if (suppressStampClick) { suppressStampClick = false; return; }
         if (e.target.closest("audio") || e.target.closest("button") || e.target.closest(".nb-photo")) return;
         const rect = e.currentTarget.getBoundingClientRect();
         const xPct = Math.max(12, Math.min(88, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
@@ -3308,14 +3760,69 @@
 
       document.getElementById("shareStampedCardBtn").addEventListener("click", exportAndShareStampedCard);
 
-      // Touch swipe to flip notebook pages
-      let touchStartX = 0;
+      // Interactive real-time manual drag-to-turn + touch swipe on notebook pages
+      let touchStartX = 0, touchStartY = 0, isDraggingPage = false, dragProgress = 0;
       const nbStage = document.getElementById("notebookStage");
-      nbStage.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      nbStage.addEventListener("touchstart", (e) => {
+        if (isNotebookFlipping || !e.touches[0]) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isDraggingPage = false;
+        dragProgress = 0;
+      }, { passive: true });
+
+      nbStage.addEventListener("touchmove", (e) => {
+        if (isNotebookFlipping || !e.touches[0]) return;
+        const dx = e.touches[0].clientX - touchStartX;
+        const dy = e.touches[0].clientY - touchStartY;
+        if (!isDraggingPage && Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          isDraggingPage = true;
+          suppressStampClick = true;
+        }
+        if (isDraggingPage && dx < 0 && state.currentPageIdx < state.wishes.length - 1) {
+          const width = Math.max(220, nbStage.clientWidth);
+          dragProgress = Math.min(1, Math.max(0, -dx / width));
+          const topSheet = document.getElementById("notebookTopPage");
+          const curlShadow = document.getElementById("notebookCurlShadow");
+          topSheet.style.transition = "none";
+          topSheet.classList.add("is-turning");
+          topSheet.style.transform = `rotateY(${(-dragProgress * 180).toFixed(1)}deg)`;
+          if (curlShadow) curlShadow.style.opacity = String(Math.sin(dragProgress * Math.PI) * 0.85);
+        }
+      }, { passive: true });
+
       nbStage.addEventListener("touchend", (e) => {
+        if (isNotebookFlipping || !e.changedTouches[0]) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
-        if (dx < -48) flipNotebookPage("next");
-        else if (dx > 48) flipNotebookPage("prev");
+        if (isDraggingPage) {
+          isDraggingPage = false;
+          const topSheet = document.getElementById("notebookTopPage");
+          const curlShadow = document.getElementById("notebookCurlShadow");
+          if (dx < -48 && state.currentPageIdx < state.wishes.length - 1) {
+            isNotebookFlipping = true;
+            audioEngine.playPageTurn();
+            topSheet.style.transition = "transform 0.42s cubic-bezier(0.25, 0.85, 0.3, 1)";
+            topSheet.style.transform = "rotateY(-180deg)";
+            if (curlShadow) curlShadow.style.opacity = "0";
+            setTimeout(() => {
+              state.currentPageIdx++;
+              isNotebookFlipping = false;
+              renderNotebookPage();
+            }, 440);
+          } else if (dx > 48 && state.currentPageIdx > 0) {
+            flipNotebookPage("prev");
+          } else {
+            // Snap smoothly back if not dragged far enough
+            topSheet.style.transition = "transform 0.28s ease-out";
+            topSheet.style.transform = "rotateY(0deg)";
+            if (curlShadow) curlShadow.style.opacity = "0";
+            setTimeout(() => topSheet.classList.remove("is-turning"), 300);
+          }
+          setTimeout(() => { suppressStampClick = false; }, 120);
+        } else {
+          if (dx < -48) flipNotebookPage("next");
+          else if (dx > 48) flipNotebookPage("prev");
+        }
       }, { passive: true });
 
       // VIP Preview Controls
