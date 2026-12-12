@@ -771,7 +771,7 @@
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
               <span id="cassetteTrackBadge" class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#e11d48] text-[#fffdf7]">
-                TRACK 01 OF 06 • Jobro Mixtape
+                TRACK 01 OF 10 • Jobro Mixtape
               </span>
               <div id="cassetteTitle" class="font-display text-sm sm:text-base font-bold text-[#1f2937] truncate mt-0.5">
                 Lovers Rock
@@ -1757,7 +1757,11 @@
       { file: "songs/song3.mp3", title: "Pyramids", artist: "Frank Ocean" },
       { file: "songs/song4.mp3", title: "Last Christmas", artist: "Wham!" },
       { file: "songs/song5.mp3", title: "O Saki Saki", artist: "Neha Kakkar / Tulsi Kumar / B Praak" },
-      { file: "songs/song6.mp3", title: "NOKIA", artist: "PARTYNEXTDOOR, Drake" }
+      { file: "songs/song6.mp3", title: "NOKIA", artist: "PARTYNEXTDOOR, Drake" },
+      { file: "songs/song17.mp3", title: "Come and Get Your Love", artist: "Redbone" },
+      { file: "songs/song18.mp3", title: "Love Is A Long Road", artist: "Tom Petty" },
+      { file: "songs/song9.mp3", title: "The Way You Make Me Feel", artist: "Michael Jackson" },
+      { file: "songs/song10.mp3", title: "Harry Potter", artist: "Theme" }
     ];
 
     const ORNAMENT_STYLES = [
@@ -2240,8 +2244,36 @@
     const cassetteAudioEl = document.getElementById("cassetteAudioEl");
     const adminPreviewAudioEl = document.getElementById("adminPreviewAudioEl");
 
+    const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/aadityaverma0410-stack/akansha-birthday/main/";
+    const GITHUB_SONGS_API = "https://api.github.com/repos/aadityaverma0410-stack/akansha-birthday/contents/songs";
+    let cachedGitHubSongs = null;
+
+    async function resolveFromGitHubCatalog(primaryPath) {
+      try {
+        if (!cachedGitHubSongs) {
+          const res = await fetch(GITHUB_SONGS_API, { cache: "no-store" });
+          if (res.ok) {
+            const items = await res.json();
+            if (Array.isArray(items)) {
+              cachedGitHubSongs = items.filter((it) => it && it.type === "file" && it.download_url);
+            }
+          }
+        }
+        if (!cachedGitHubSongs || !cachedGitHubSongs.length) return [];
+        const target = String(primaryPath || "").split("/").pop().replace(/\s+/g, "").toLowerCase();
+        const altTargets = new Set([target]);
+        if (target === "song17.mp3") altTargets.add("song7.mp3");
+        if (target === "song18.mp3") altTargets.add("song8.mp3");
+        const matched = cachedGitHubSongs.filter((it) => altTargets.has(String(it.name || "").replace(/\s+/g, "").toLowerCase()));
+        return matched.map((it) => it.download_url);
+      } catch {
+        return [];
+      }
+    }
+
     function buildAudioFallbacks(primaryPath) {
       const clean = String(primaryPath || "").trim().replace(/^\/+/, "").replace(/^\.\//, "");
+      if (/^https?:\/\//i.test(clean)) return [clean];
       const parts = clean.split("/");
       const fileName = parts.pop() || "";
       const dir = parts.join("/");
@@ -2249,14 +2281,25 @@
       const lowerFile = fileName.toLowerCase();
       const upperExt = fileName.replace(/\.mp3$/i, ".MP3");
       const withDir = (f) => (dir ? `${dir}/${f}` : f);
-      const raw = [
+      const localVariants = [
         clean,
         withDir(lowerFile),
         withDir(capFile),
         withDir(upperExt),
         fileName
       ].filter(Boolean);
-      return Array.from(new Set(raw.map((p) => encodeURI(p))));
+      const urls = [];
+      localVariants.forEach((p) => {
+        const enc = encodeURI(p);
+        urls.push(enc);
+        urls.push(`${enc}?v=2`);
+      });
+      // Direct raw GitHub fallbacks (works even when GitHub Pages cache or deployment lags)
+      urls.push(`${GITHUB_RAW_BASE}${encodeURI(clean)}`);
+      if (lowerFile && withDir(lowerFile) !== clean) {
+        urls.push(`${GITHUB_RAW_BASE}${encodeURI(withDir(lowerFile))}`);
+      }
+      return Array.from(new Set(urls));
     }
 
     const audioEngine = {
@@ -2370,21 +2413,34 @@
         const pill = document.getElementById("cassetteStatusPill");
         pill.textContent = "LOADING...";
 
-        for (let i = 0; i < candidates.length; i++) {
-          if (token !== this.playToken) return;
-          try {
-            cassetteAudioEl.pause();
-            cassetteAudioEl.src = candidates[i];
-            cassetteAudioEl.load();
-            await cassetteAudioEl.play();
-            if (token !== this.playToken) return;
-            this.playing = true;
-            pill.textContent = "PLAYING";
-            renderCassetteDeck();
-            return;
-          } catch (err) {
-            if (err && err.name === "AbortError") return;
+        const tryList = async (list) => {
+          for (let i = 0; i < list.length; i++) {
+            if (token !== this.playToken) return "aborted";
+            try {
+              cassetteAudioEl.pause();
+              cassetteAudioEl.src = list[i];
+              cassetteAudioEl.load();
+              await cassetteAudioEl.play();
+              if (token !== this.playToken) return "aborted";
+              this.playing = true;
+              pill.textContent = "PLAYING";
+              renderCassetteDeck();
+              return "played";
+            } catch (err) {
+              if (err && err.name === "AbortError") return "aborted";
+            }
           }
+          return "failed";
+        };
+
+        let result = await tryList(candidates);
+        if (result === "played" || result === "aborted") return;
+
+        // Last-resort lookup via GitHub public repo catalog (catches hidden spaces/case mismatches)
+        const catalogUrls = await resolveFromGitHubCatalog(primaryFile);
+        if (catalogUrls.length) {
+          result = await tryList(catalogUrls);
+          if (result === "played" || result === "aborted") return;
         }
 
         if (token !== this.playToken) return;
@@ -3775,19 +3831,34 @@
       for (let i = 0; i < state.playlist.length; i++) {
         const track = state.playlist[i];
         let ok = false, statusText = "404 Missing", sizeText = "—";
-        try {
-          let res = await fetch(track.file, { method: "HEAD", cache: "no-store" });
-          if (!res.ok) res = await fetch(track.file, { method: "GET", cache: "no-store" });
-          if (res.ok) {
-            ok = true;
-            const len = res.headers.get("content-length");
-            sizeText = len ? `${(Number(len) / (1024 * 1024)).toFixed(2)} MB` : "OK";
-            statusText = `OK (${res.status})`;
-          } else {
-            statusText = `Missing (${res.status})`;
+        const testUrls = [
+          { url: encodeURI(track.file), tag: "OK" },
+          { url: `${GITHUB_RAW_BASE}${encodeURI(track.file.replace(/^\/+/, ""))}`, tag: "OK (GitHub Raw)" }
+        ];
+        for (const item of testUrls) {
+          try {
+            let res = await fetch(item.url, { method: "HEAD", cache: "no-store" });
+            if (!res.ok) res = await fetch(item.url, { method: "GET", cache: "no-store" });
+            if (res.ok) {
+              ok = true;
+              const len = res.headers.get("content-length");
+              sizeText = len ? `${(Number(len) / (1024 * 1024)).toFixed(2)} MB` : "OK";
+              statusText = `${item.tag} (${res.status})`;
+              break;
+            } else {
+              statusText = `Missing (${res.status})`;
+            }
+          } catch {
+            statusText = "Network Error";
           }
-        } catch {
-          statusText = "Network Error";
+        }
+        if (!ok) {
+          const catUrls = await resolveFromGitHubCatalog(track.file);
+          if (catUrls.length) {
+            ok = true;
+            statusText = "OK (Auto-Matched)";
+            sizeText = "GitHub";
+          }
         }
         rows.push(`
           <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg ${ok ? "bg-emerald-950/60 border border-emerald-500/40 text-emerald-200" : "bg-rose-950/70 border border-rose-500/50 text-rose-200"}">
@@ -3830,8 +3901,27 @@
             adminPreviewAudioEl.pause(); state.adminPreviewIdx = -1;
           } else {
             cassetteAudioEl.pause(); audioEngine.playing = false; renderCassetteDeck();
-            adminPreviewAudioEl.src = state.playlist[idx].file; state.adminPreviewIdx = idx;
-            adminPreviewAudioEl.play().catch((err) => { if (err?.name !== "AbortError") showToast(`Could not play ${state.playlist[idx].file}`); });
+            state.adminPreviewIdx = idx;
+            (async () => {
+              const list = buildAudioFallbacks(state.playlist[idx].file);
+              for (const u of list) {
+                try {
+                  adminPreviewAudioEl.src = u;
+                  await adminPreviewAudioEl.play();
+                  renderSongOrderFixer();
+                  return;
+                } catch (err) {
+                  if (err?.name === "AbortError") return;
+                }
+              }
+              const cat = await resolveFromGitHubCatalog(state.playlist[idx].file);
+              if (cat.length) {
+                try { adminPreviewAudioEl.src = cat[0]; await adminPreviewAudioEl.play(); renderSongOrderFixer(); return; } catch {}
+              }
+              state.adminPreviewIdx = -1;
+              renderSongOrderFixer();
+              showToast(`Could not play ${state.playlist[idx].file}`);
+            })();
           }
           renderSongOrderFixer();
         });
