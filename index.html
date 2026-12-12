@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>For Akansha The Alpha — dr. Dumb-ahh😰🤬</title>
+  <title>For Akansha The Alpha — dr. Dumb-ahh🤬🎀</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Typography -->
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, Caveat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Firebase v10.12.2 Compat SDK (App + Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
     tailwind.config = {
@@ -20,7 +24,7 @@
           fontFamily: {
             display: ['"Playfair Display"', 'Georgia', 'serif'],
             hand: ['"Caveat"', 'cursive'],
-            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           },
         },
       },
@@ -29,9 +33,9 @@
 
   <style>
     :root {
-      --champagne: #ffd166;
-      --coral: #ff6b8b;
-      --cyan: #5eead4;
+      --gold: #ffd166;
+      --crimson: #e11d48;
+      --emerald: #10b981;
       --ivory: #fffdf7;
     }
 
@@ -42,17 +46,17 @@
       overflow-x: hidden;
       overflow-y: auto;
       background:
-        radial-gradient(circle at 18% 12%, rgba(94, 234, 212, 0.18), transparent 42%),
-        radial-gradient(circle at 82% 18%, rgba(255, 107, 139, 0.2), transparent 44%),
-        radial-gradient(circle at 50% 85%, rgba(255, 209, 102, 0.14), transparent 50%),
-        linear-gradient(180deg, #0f1e45 0%, #1a2f63 48%, #233c7a 100%);
+        radial-gradient(circle at 18% 12%, rgba(94, 234, 212, 0.16), transparent 40%),
+        radial-gradient(circle at 82% 18%, rgba(255, 107, 139, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(255, 209, 102, 0.12), transparent 50%),
+        linear-gradient(180deg, #111c48 0%, #1c2c6b 50%, #0f183b 100%);
       background-attachment: fixed;
       color: #fffdf7;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 8 Floating Background PNG Layer */
+    /* 8 Floating Background PNG Slots (Outer Margins) */
     .bg-png-layer {
       position: fixed;
       inset: 0;
@@ -62,52 +66,62 @@
     }
     .bg-png-slot {
       position: absolute;
-      opacity: 0.85;
-      filter: drop-shadow(0 10px 20px rgba(8, 16, 45, 0.45));
+      opacity: 0.88;
+      filter: drop-shadow(0 10px 20px rgba(6, 12, 34, 0.5));
       will-change: transform;
       object-fit: contain;
+      width: 64px;
+    }
+    @media (min-width: 640px) {
+      .bg-png-slot { width: 92px; }
+    }
+    @media (min-width: 960px) {
+      .bg-png-slot { width: 124px; }
+    }
+    @media (min-width: 1200px) {
+      .bg-png-slot { width: 148px; }
     }
     @keyframes floatGentle {
       0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
-      50% { transform: translateY(-12px) rotate(calc(var(--rot, 0deg) + 2.5deg)); }
+      50% { transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 2.5deg)); }
     }
     .bg-float {
       animation: floatGentle var(--dur, 7.2s) ease-in-out infinite;
       animation-delay: var(--delay, 0s);
     }
 
-    /* Brightened Luminous Surfaces */
+    /* Brightened Card Surfaces */
     .ivory-card {
-      background: linear-gradient(180deg, #fffdf7 0%, #fff6e5 100%);
+      background: linear-gradient(180deg, #fffdf7 0%, #fff7e6 100%);
       color: #1f2937;
       border: 2.5px solid #ffd166;
-      box-shadow: 0 14px 32px rgba(9, 18, 48, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      box-shadow: 0 14px 34px rgba(7, 13, 38, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.55) inset;
     }
     .aurora-card {
-      background: linear-gradient(160deg, rgba(28, 49, 102, 0.92) 0%, rgba(19, 36, 78, 0.94) 100%);
+      background: linear-gradient(160deg, rgba(24, 41, 92, 0.94) 0%, rgba(16, 28, 66, 0.96) 100%);
       color: #fffdf7;
       border: 2px solid rgba(255, 209, 102, 0.65);
-      box-shadow: 0 14px 32px rgba(8, 15, 42, 0.45), 0 0 24px rgba(94, 234, 212, 0.1);
+      box-shadow: 0 14px 34px rgba(7, 13, 38, 0.48), 0 0 24px rgba(94, 234, 212, 0.08);
     }
     .santa-pill {
-      background: linear-gradient(135deg, #ff4d79 0%, #ff6b8b 55%, #f43f5e 100%);
+      background: linear-gradient(135deg, #e11d48 0%, #ff4d79 55%, #be123c 100%);
       color: #ffffff;
       border: 2.5px solid #fffdf7;
-      box-shadow: 0 8px 24px rgba(255, 107, 139, 0.5), 0 0 0 2px #ffd166;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.48), 0 0 0 2px #ffd166;
       transform: rotate(-1.2deg);
     }
     .dumbahh-crest {
-      background: linear-gradient(135deg, rgba(94, 234, 212, 0.22) 0%, rgba(255, 209, 102, 0.24) 100%);
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.22) 0%, rgba(255, 209, 102, 0.25) 100%);
       border: 1.5px solid #5eead4;
       color: #fef9c3;
-      box-shadow: 0 4px 16px rgba(94, 234, 212, 0.28);
+      box-shadow: 0 4px 16px rgba(94, 234, 212, 0.26);
     }
 
-    /* Vintage Stereo Cassette Deck */
+    /* Stereo Cassette Deck */
     .cassette-shell {
-      background: linear-gradient(180deg, #523222 0%, #331e14 100%);
+      background: linear-gradient(180deg, #543322 0%, #311c12 100%);
       border: 2.5px solid #ffd166;
-      box-shadow: 0 12px 28px rgba(8, 15, 42, 0.5);
+      box-shadow: 0 12px 28px rgba(7, 13, 38, 0.52);
     }
     .cassette-label {
       background: #fffdf7;
@@ -121,7 +135,7 @@
     .reel-spin {
       transform-box: fill-box;
       transform-origin: center;
-      animation: reelSpin 3.2s linear infinite;
+      animation: reelSpin 3s linear infinite;
       animation-play-state: paused;
     }
     .cassette-playing .reel-spin {
@@ -130,8 +144,8 @@
 
     /* Tree Animations */
     @keyframes ornamentSway {
-      0%, 100% { transform: rotate(-2.5deg); }
-      50% { transform: rotate(2.5deg); }
+      0%, 100% { transform: rotate(-2.4deg); }
+      50% { transform: rotate(2.4deg); }
     }
     .ornament-hang {
       transform-box: fill-box;
@@ -139,49 +153,33 @@
       animation: ornamentSway 3.8s ease-in-out infinite;
     }
     @keyframes lightTwinkle {
-      0%, 100% { opacity: 0.55; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.18); }
+      0%, 100% { opacity: 0.5; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
     }
     .fairy-dot {
       transform-box: fill-box;
       transform-origin: center;
-      animation: lightTwinkle 2s ease-in-out infinite;
+      animation: lightTwinkle 2.1s ease-in-out infinite;
     }
 
-    /* 3D Collector Card Flip */
-    .flip-card-scene {
-      perspective: 1100px;
+    /* Polaroid Gallery */
+    .polaroid-card {
+      background: #ffffff;
+      color: #1f2937;
+      padding: 8px 8px 16px 8px;
+      border-radius: 8px;
+      box-shadow: 0 10px 22px rgba(7, 13, 38, 0.42);
+      transition: transform 0.25s ease;
     }
-    .flip-card-inner {
-      position: relative;
-      width: 100%;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-    .flip-card-scene.is-flipped .flip-card-inner {
-      transform: rotateY(180deg);
-    }
-    .flip-card-face {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-    .flip-card-back {
-      position: absolute;
-      inset: 0;
-      transform: rotateY(180deg);
-    }
-    .jobro-gold-card {
-      background: linear-gradient(145deg, #fffdf4 0%, #ffe8a3 50%, #fffdf4 100%);
-      color: #291a12;
-      border: 3px solid #ffd166;
-      box-shadow: 0 14px 32px rgba(8, 15, 42, 0.45), inset 0 0 0 3px #ff4d79;
+    .polaroid-card:hover {
+      transform: scale(1.03) rotate(0deg) !important;
     }
 
     /* 3D Page-Turning Notebook */
     .notebook-cover {
       background: linear-gradient(145deg, #d9264e 0%, #991b38 100%);
       border: 3px solid #ffd166;
-      box-shadow: 0 16px 36px rgba(8, 15, 42, 0.55);
+      box-shadow: 0 16px 36px rgba(7, 13, 38, 0.58);
     }
     .notebook-stage {
       perspective: 1400px;
@@ -216,24 +214,12 @@
       overflow: hidden;
     }
 
-    .polaroid-card {
-      background: #ffffff;
-      color: #1f2937;
-      padding: 8px 8px 16px 8px;
-      border-radius: 8px;
-      box-shadow: 0 10px 22px rgba(8, 15, 42, 0.4);
-      transition: transform 0.25s ease;
-    }
-    .polaroid-card:hover {
-      transform: scale(1.03) rotate(0deg) !important;
-    }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      background: rgba(10, 18, 46, 0.92);
+      background: rgba(9, 15, 38, 0.9);
       backdrop-filter: blur(4px);
     }
   </style>
@@ -243,19 +229,19 @@
   <!-- ANIMATED SNOWFALL CANVAS -->
   <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-  <!-- 8 FLOATING BACKGROUND PNG SLOTS (photos/bg1.png to photos/bg8.png) -->
+  <!-- 8 FLOATING BACKGROUND PNG SLOTS (4 Left Margin, 4 Right Margin) -->
   <div class="bg-png-layer" aria-hidden="true">
-    <img src="photos/bg1.png" onerror="this.style.display='none'" class="bg-png-slot bg-float w-20 sm:w-28 md:w-32 top-24 left-2 sm:left-6" style="--rot:-6deg; --dur:6.8s; --delay:0s;" alt="" />
-    <img src="photos/bg2.png" onerror="this.style.display='none'" class="bg-png-slot bg-float w-20 sm:w-28 md:w-32 top-32 right-2 sm:right-6" style="--rot:7deg; --dur:7.4s; --delay:0.8s;" alt="" />
-    <img src="photos/bg3.png" onerror="this.style.display='none'" class="bg-png-slot bg-float w-24 sm:w-32 md:w-36 top-[34%] left-1 sm:left-8" style="--rot:5deg; --dur:8.1s; --delay:1.4s;" alt="" />
-    <img src="photos/bg4.png" onerror="this.style.display='none'" class="bg-png-slot bg-float w-24 sm:w-32 md:w-36 top-[40%] right-1 sm:right-8" style="--rot:-5deg; --dur:7.2s; --delay:0.4s;" alt="" />
-    <img src="photos/bg5.png" onerror="this.style.display='none'" class="bg-png-slot bg-float w-20 sm:w-28 md:w-32 top-[60%] left-2 sm:left-10" style="--rot:-8deg; --dur:6.9s; --delay:1.9s;" alt="" />
-    <img src="photos/bg6.png" onerror="this.style.display='none'" class="bg-png-slot bg-float w-20 sm:w-28 md:w-32 top-[64%] right-2 sm:right-10" style="--rot:6deg; --dur:7.8s; --delay:1.1s;" alt="" />
-    <img src="photos/bg7.png" onerror="this.style.display='none'" class="bg-png-slot bg-float w-24 sm:w-32 md:w-36 bottom-12 left-3 sm:left-12" style="--rot:4deg; --dur:8.4s; --delay:0.6s;" alt="" />
-    <img src="photos/bg8.png" onerror="this.style.display='none'" class="bg-png-slot bg-float w-24 sm:w-32 md:w-36 bottom-12 right-3 sm:right-12" style="--rot:-4deg; --dur:7.5s; --delay:1.6s;" alt="" />
+    <img src="photos/bg1.png" onerror="this.style.display='none'" class="bg-png-slot bg-float left-1 sm:left-3 lg:left-6" style="top: 6%; --rot:-6deg; --dur:6.8s; --delay:0s;" alt="" />
+    <img src="photos/bg2.png" onerror="this.style.display='none'" class="bg-png-slot bg-float right-1 sm:right-3 lg:right-6" style="top: 8%; --rot:7deg; --dur:7.4s; --delay:0.8s;" alt="" />
+    <img src="photos/bg3.png" onerror="this.style.display='none'" class="bg-png-slot bg-float left-1 sm:left-3 lg:left-6" style="top: 29%; --rot:5deg; --dur:8.1s; --delay:1.4s;" alt="" />
+    <img src="photos/bg4.png" onerror="this.style.display='none'" class="bg-png-slot bg-float right-1 sm:right-3 lg:right-6" style="top: 32%; --rot:-5deg; --dur:7.2s; --delay:0.4s;" alt="" />
+    <img src="photos/bg5.png" onerror="this.style.display='none'" class="bg-png-slot bg-float left-1 sm:left-3 lg:left-6" style="top: 53%; --rot:-7deg; --dur:6.9s; --delay:1.9s;" alt="" />
+    <img src="photos/bg6.png" onerror="this.style.display='none'" class="bg-png-slot bg-float right-1 sm:right-3 lg:right-6" style="top: 56%; --rot:6deg; --dur:7.8s; --delay:1.1s;" alt="" />
+    <img src="photos/bg7.png" onerror="this.style.display='none'" class="bg-png-slot bg-float left-1 sm:left-3 lg:left-6" style="top: 76%; --rot:4deg; --dur:8.4s; --delay:0.6s;" alt="" />
+    <img src="photos/bg8.png" onerror="this.style.display='none'" class="bg-png-slot bg-float right-1 sm:right-3 lg:right-6" style="top: 78%; --rot:-4deg; --dur:7.5s; --delay:1.6s;" alt="" />
   </div>
 
-  <!-- LUMINOUS GOLDEN VECTOR STARS -->
+  <!-- TWINKLING GOLDEN STARS -->
   <svg class="fixed top-0 left-0 right-0 w-full h-56 pointer-events-none z-0" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
     <g fill="#fffdf7">
       <polygon points="44,24 46,30 52,32 46,34 44,40 42,34 36,32 42,30" opacity="0.9" />
@@ -269,20 +255,26 @@
     </g>
   </svg>
 
-  <!-- HIDDEN DEVELOPER MASTER TRIGGER: GOLDEN CRESCENT MOON (5 taps within 4s -> PIN 2512) -->
-  <button id="moonTrigger" type="button" aria-label="Golden Crescent Moon" class="fixed top-3 right-3 sm:top-5 sm:right-6 z-30 w-14 h-14 flex items-center justify-center cursor-pointer focus:outline-none">
+  <!-- HIDDEN MASTER CONTROL TRIGGER: GLOWING CRESCENT MOON (5 taps within 4s -> PIN 2512) -->
+  <button id="moonTrigger" type="button" aria-label="Glowing Crescent Moon" class="fixed top-3 right-3 sm:top-5 sm:right-6 z-30 w-14 h-14 flex items-center justify-center cursor-pointer focus:outline-none">
     <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
       <circle cx="32" cy="32" r="26" fill="#ffd166" fill-opacity="0.24" />
       <path d="M38 14C28.5 16 21.5 24.2 21.5 34.2C21.5 45.5 30.7 54.5 42 54.5C45.5 54.5 48.7 53.6 51.5 52C48.2 54.6 44 56.2 39.5 56.2C28 56.2 18.7 46.9 18.7 35.4C18.7 24.8 26.6 16 36.8 14.8C37.2 14.5 37.6 14.2 38 14Z" fill="#fff3b0" />
     </svg>
   </button>
 
-  <!-- =====================================================================
-       MAIN SCROLLABLE CONTAINER
-       ===================================================================== -->
-  <main class="relative z-10 max-w-xl mx-auto px-4 sm:px-6 pt-4 pb-24 flex flex-col space-y-6">
+  <!-- MAIN CENTERED COLUMN (max-width: 680px, z-index: 5) -->
+  <main class="relative z-[5] max-w-[680px] mx-auto px-4 sm:px-6 pt-4 pb-24 flex flex-col space-y-6">
 
-    <!-- 1. VINTAGE STEREO CASSETTE DECK -->
+    <!-- LOCAL VIP PREVIEW BANNER (Visible only when Master Control VIP Preview is active) -->
+    <div id="vipPreviewBanner" class="hidden rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] px-4 py-2.5 flex items-center justify-between gap-2 shadow-lg border-2 border-white">
+      <span class="text-xs font-extrabold">VIP Preview Active — Local to your screen only</span>
+      <button id="exitVipPreviewBtn" type="button" class="px-3 py-1 rounded-lg bg-[#1f2937] text-[#ffd166] text-[11px] font-extrabold shrink-0">
+        Exit Preview
+      </button>
+    </div>
+
+    <!-- 1. STEREO CASSETTE PLAYER -->
     <header class="pr-12">
       <div id="cassetteDeck" class="cassette-shell rounded-2xl p-2.5 sm:p-3 relative">
         <span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-[#e6c999] border border-[#1d110b]"></span>
@@ -300,7 +292,7 @@
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22c4.4 0 8-3.2 8-7.5 0-3.3-2-6.2-4.6-8.3-.5 2-1.8 3.2-3.4 3.5.7-2.6-.1-5.6-2.4-7.7C8.2 5.4 4 8.9 4 14.5 4 18.8 7.6 22 12 22z"/></svg>
               <span>Hearth</span>
             </button>
-            <button id="snowToggleBtn" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold flex items-center gap-1 bg-[#5eead4] text-[#0f1e45] transition-colors">
+            <button id="snowToggleBtn" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold flex items-center gap-1 bg-[#5eead4] text-[#111c48] transition-colors">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
               <span id="snowModeLabel">Snow On</span>
             </button>
@@ -308,16 +300,13 @@
         </div>
 
         <div class="cassette-label rounded-xl p-2.5 space-y-2 relative overflow-hidden">
-          <div class="h-1.5 -mx-2.5 -mt-2.5 bg-gradient-to-r from-[#ff4d79] via-[#ffd166] to-[#10b981]"></div>
+          <div class="h-1.5 -mx-2.5 -mt-2.5 bg-gradient-to-r from-[#e11d48] via-[#ffd166] to-[#10b981]"></div>
 
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
                 <span id="cassetteTrackBadge" class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#e11d48] text-[#fffdf7]">
-                  Track 01 of 06
-                </span>
-                <span id="cassetteTypeBadge" class="text-[9px] font-extrabold text-[#047857]">
-                  Jobro Mixtape
+                  TRACK 01 OF 06 • Jobro Mixtape
                 </span>
               </div>
               <div id="cassetteTitle" class="font-display text-sm sm:text-base font-bold text-[#1f2937] truncate mt-0.5">
@@ -336,7 +325,7 @@
             <svg width="32" height="32" viewBox="0 0 40 40" class="shrink-0">
               <circle cx="20" cy="20" r="17" fill="#362117" stroke="#ffd166" stroke-width="1.4" />
               <g class="reel-spin">
-                <circle cx="20" cy="20" r="9" fill="#fffdf7" stroke="#ff4d79" stroke-width="1.4" />
+                <circle cx="20" cy="20" r="9" fill="#fffdf7" stroke="#e11d48" stroke-width="1.4" />
                 <rect x="18.7" y="9" width="2.6" height="4" fill="#291a12" />
                 <rect x="18.7" y="27" width="2.6" height="4" fill="#291a12" />
                 <rect x="9" y="18.7" width="4" height="2.6" fill="#291a12" />
@@ -347,15 +336,19 @@
 
             <div class="flex-1 space-y-1">
               <div class="h-2 rounded bg-[#2e1e17] border border-[#854d0e] overflow-hidden">
-                <div id="cassetteProgressBar" class="h-full bg-gradient-to-r from-[#ffd166] to-[#ff4d79]" style="width: 10%;"></div>
+                <div id="cassetteProgressBar" class="h-full bg-gradient-to-r from-[#ffd166] to-[#e11d48]" style="width: 4%;"></div>
               </div>
               <input id="cassetteScrubber" type="range" min="0" max="100" value="0" aria-label="Tape scrubber" class="w-full h-1 accent-[#ffd166] cursor-pointer block" />
+              <div class="flex items-center justify-between text-[9px] font-bold text-[#fde68a]">
+                <span id="cassetteCurTime">0:00</span>
+                <span id="cassetteDurTime">0:00</span>
+              </div>
             </div>
 
             <svg width="32" height="32" viewBox="0 0 40 40" class="shrink-0">
               <circle cx="20" cy="20" r="15" fill="#362117" stroke="#ffd166" stroke-width="1.4" />
               <g class="reel-spin">
-                <circle cx="20" cy="20" r="9" fill="#fffdf7" stroke="#ff4d79" stroke-width="1.4" />
+                <circle cx="20" cy="20" r="9" fill="#fffdf7" stroke="#e11d48" stroke-width="1.4" />
                 <rect x="18.7" y="9" width="2.6" height="4" fill="#291a12" />
                 <rect x="18.7" y="27" width="2.6" height="4" fill="#291a12" />
                 <rect x="9" y="18.7" width="4" height="2.6" fill="#291a12" />
@@ -391,43 +384,42 @@
       </div>
     </header>
 
-    <!-- 2. HERO HEADER -->
+    <!-- 2. HERO HEADER & "dr. Dumb-ahh" TITLE -->
     <section class="text-center space-y-3">
       <div class="inline-block santa-pill px-5 py-2 rounded-full text-sm sm:text-base font-extrabold tracking-wide">
         Happpyyy birthday santa
       </div>
 
-      <h1 class="font-display text-3xl sm:text-5xl text-[#ffffff] leading-tight drop-shadow-[0_4px_14px_rgba(15,30,69,0.55)]">
+      <h1 class="font-display text-3xl sm:text-5xl text-[#ffffff] leading-tight drop-shadow-[0_4px_14px_rgba(15,24,59,0.6)]">
         For <span class="text-[#ffd166]">Akansha The Alpha</span>
       </h1>
 
-      <!-- Prominent Playful Title Badge: dr. Dumb-ahh -->
-      <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">
+      <div class="flex flex-col items-center justify-center gap-1.5 pt-0.5">
         <span class="dumbahh-crest inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold tracking-wide">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffd166"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <span>dr. Dumb-ahh</span>
         </span>
-        <span class="text-xs sm:text-sm font-extrabold tracking-wide text-[#e0f2fe]">
-          December 25, 2026 • Midnight Christmas Celebration
+        <span class="text-xs sm:text-sm font-bold tracking-wide text-[#e0f2fe]">
+          dr. Dumb-ahh • December 25, 2026 • Midnight Christmas Celebration
         </span>
       </div>
 
-      <p id="wishCounterLine" class="text-xs font-bold text-[#5eead4]">
+      <p id="wishCounterLine" class="text-xs font-extrabold text-[#5eead4]">
         0 friends have hung ornaments on the tree so far.
       </p>
     </section>
 
-    <!-- 3. INTERACTIVE CODED SNOWMAN & ICE BALL TOSS ARENA (ZERO EMOJIS) -->
+    <!-- 3. INTERACTIVE MINI-GAME: WINTER COURTYARD — ICE BALL TOSS (ZERO EMOJIS) -->
     <section class="aurora-card rounded-3xl p-4 sm:p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#5eead4]">Interactive Mini-Game</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#5eead4]">INTERACTIVE MINI-GAME</span>
           <h2 class="font-display text-xl text-[#ffd166] leading-tight">Winter Courtyard — Ice Ball Toss</h2>
         </div>
         <div class="flex items-center gap-1.5 text-[11px] font-extrabold">
-          <span class="px-2.5 py-1 rounded-full bg-[#0f1e45] border border-[#5eead4]/60 text-[#e0f2fe]">Hits: <span id="statHits" class="text-[#5eead4]">0</span></span>
-          <span class="px-2.5 py-1 rounded-full bg-[#0f1e45] border border-[#ffd166]/60 text-[#fef3c7]">Headshots: <span id="statHeadshots" class="text-[#ffd166]">0</span></span>
-          <span class="px-2.5 py-1 rounded-full bg-[#0f1e45] border border-[#ff6b8b]/70 text-[#ffe4e6]">Streak: <span id="statStreak" class="text-[#ff6b8b]">0</span></span>
+          <span class="px-2.5 py-1 rounded-full bg-[#111c48] border border-[#5eead4]/60 text-[#e0f2fe]">Hits: <span id="statHits" class="text-[#5eead4]">0</span></span>
+          <span class="px-2.5 py-1 rounded-full bg-[#111c48] border border-[#ffd166]/60 text-[#fef3c7]">Headshots: <span id="statHeadshots" class="text-[#ffd166]">0</span></span>
+          <span class="px-2.5 py-1 rounded-full bg-[#111c48] border border-[#ff6b8b]/70 text-[#ffe4e6]">Streak: <span id="statStreak" class="text-[#ff6b8b]">0</span></span>
         </div>
       </div>
 
@@ -435,12 +427,12 @@
         Tap or click anywhere on the courtyard to throw a coded ice ball at the snowman. Watch out — he throws back!
       </p>
 
-      <div id="snowmanArenaWrap" class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-[#ffd166]/60 bg-[#0f1e45] select-none cursor-crosshair shadow-inner">
+      <div id="snowmanArenaWrap" class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-[#ffd166]/60 bg-[#0f183b] select-none cursor-crosshair shadow-inner">
         <canvas id="snowmanCanvas" class="w-full h-full block"></canvas>
       </div>
 
       <div class="grid grid-cols-3 gap-2 pt-1">
-        <button id="throwIceBallBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#5eead4] text-[#0f1e45] text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform">
+        <button id="throwIceBallBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#5eead4] text-[#111c48] text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 19 7 19 17 12 22 5 17 5 7 12 2"/></svg>
           <span>Throw Ice Ball</span>
         </button>
@@ -458,7 +450,7 @@
     <!-- 4. COUNTDOWN CARD -->
     <section class="ivory-card rounded-3xl p-5 text-center space-y-3">
       <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e11d48]">
-        Birthday Vault Unlocks at Midnight IST
+        BIRTHDAY VAULT UNLOCKS AT MIDNIGHT IST
       </p>
       <div class="grid grid-cols-4 gap-2.5">
         <div class="bg-[#ffe4e6] rounded-2xl py-3 border border-[#fda4af]">
@@ -483,10 +475,105 @@
       </p>
     </section>
 
-    <!-- ===================================================================
-         5. VIEW A: ISOLATED FRIEND STUDIO ("Hang Your Ornament")
-         =================================================================== -->
-    <section id="viewFriendMode" class="flex flex-col space-y-6">
+    <!-- 5. VISIBLE INTERACTIVE CHRISTMAS TREE (ALWAYS VISIBLE; CONTENTS SEALED FOR FRIENDS) -->
+    <section class="aurora-card rounded-3xl p-4 sm:p-5 space-y-3 text-center">
+      <div>
+        <span id="treeStatusBadge" class="inline-block px-3 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">
+          Vault Sealed Until Dec 25 Midnight
+        </span>
+        <h2 class="font-display text-2xl text-[#ffd166]">The Birthday Christmas Tree</h2>
+        <p id="treeSubtitle" class="text-xs text-[#e0f2fe]/90 mt-1">
+          Everyone can see the ornaments and names hanging on the tree. Letters, photos, and voice notes remain locked until December 25 midnight IST.
+        </p>
+      </div>
+
+      <div class="w-full max-w-sm mx-auto">
+        <svg id="christmasTreeSvg" viewBox="0 0 420 520" class="w-full h-auto">
+          <ellipse cx="210" cy="485" rx="155" ry="26" fill="#be123c" stroke="#ffd166" stroke-width="3" />
+          <rect x="190" y="428" width="40" height="54" rx="6" fill="#7c4428" />
+          <path d="M210 330 L52 442 Q130 462 210 448 Q290 462 368 442 Z" fill="#0f7646" />
+          <path d="M210 265 L76 378 Q142 396 210 384 Q278 396 344 378 Z" fill="#138a52" />
+          <path d="M210 202 L100 314 Q155 330 210 318 Q265 330 320 314 Z" fill="#16a35e" />
+          <path d="M210 142 L126 248 Q168 262 210 252 Q252 262 294 248 Z" fill="#1cb86c" />
+          <path d="M210 82 L152 178 Q181 190 210 182 Q239 190 268 178 Z" fill="#22c55e" />
+
+          <g fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8" opacity="0.92">
+            <path d="M156 172 Q210 196 264 172" />
+            <path d="M130 240 Q210 270 290 240" />
+            <path d="M104 306 Q210 342 316 306" />
+            <path d="M80 372 Q210 412 340 372" />
+          </g>
+
+          <g id="treeLightsLayer"></g>
+          <g id="treeOrnamentsLayer"></g>
+
+          <g>
+            <circle cx="210" cy="58" r="30" fill="#ffd166" fill-opacity="0.28" />
+            <polygon points="210,22 219,46 245,48 225,63 232,87 210,72 188,87 195,63 175,48 201,46" fill="#ffd166" stroke="#fffdf7" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Unlocked Notebook Button (Shown only in VIP / Dec 25 Unlocked state) -->
+      <div id="vipNotebookBtnWrap" class="hidden pt-1">
+        <button id="openNotebookBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-[#059669] text-white text-xs font-extrabold border-2 border-[#ffd166] shadow-md">
+          Open Wishes Notebook
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. VIP REVEAL: AADITYA'S 7-ITEM JOBRO SURPRISE & WAX-SEALED LETTER (Shown on Dec 25 or VIP Preview) -->
+    <section id="vipRevealSection" class="hidden flex-col space-y-6">
+      <!-- Section A: Aaditya's 7-Item Jobro Surprise -->
+      <div id="jobroSurpriseSection" class="aurora-card rounded-3xl p-5 space-y-4">
+        <div class="text-center space-y-1">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#ffd166] text-[#1f2937] text-[10px] font-extrabold uppercase tracking-wider">
+            Limited Edition Keepsake
+          </span>
+          <h2 class="font-display text-2xl text-[#ffd166]">Aaditya's 7-Item Jobro Surprise</h2>
+          <p class="text-xs text-[#e0f2fe]/85">Tap any Polaroid memory to zoom in.</p>
+        </div>
+        <div id="jobroPolaroidGrid" class="grid grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- Section B: Wax-Sealed Birthday Letter from Aaditya -->
+      <div id="waxLetterSection" class="ivory-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3 border-b border-rose-200 pb-3">
+          <div>
+            <span id="letterEyebrow" class="text-[10px] font-extrabold uppercase tracking-widest text-[#e11d48]">WAX-SEALED LETTER</span>
+            <h2 id="letterHeading" class="font-display text-xl sm:text-2xl text-slate-900 leading-snug">A Wax-Sealed Birthday Letter from Aaditya</h2>
+          </div>
+          <button id="toggleLetterSealBtn" type="button" class="hidden px-3.5 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166] shrink-0">
+            Fold Letter
+          </button>
+        </div>
+
+        <!-- Folded State -->
+        <div id="letterFoldedState" class="py-6 text-center space-y-4">
+          <p class="text-sm text-slate-600 font-medium">This birthday letter is sealed with crimson wax.</p>
+          <button id="breakSealBtn" type="button" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#be123c] to-[#e11d48] text-white font-extrabold text-sm border-2 border-[#ffd166] shadow-lg active:scale-95 transition-transform">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffd166"><circle cx="12" cy="12" r="10"/><polygon points="12,6 13.8,10.2 18.4,10.6 15,13.6 16,18 12,15.6 8,18 9,13.6 5.6,10.6 10.2,10.2" fill="#be123c"/></svg>
+            <span>Break Seal &amp; Read Letter</span>
+          </button>
+        </div>
+
+        <!-- Unfolded State -->
+        <div id="letterUnfoldedState" class="hidden space-y-4">
+          <!-- Custom Letter Banner Image with automatic fallback to PNG then emerald banner -->
+          <div id="letterBannerWrap" class="w-full rounded-2xl overflow-hidden border-2 border-[#ffd166] shadow-sm">
+            <img id="letterBannerImg" src="" alt="Birthday Letter Banner" class="w-full max-h-56 object-cover cursor-pointer block" />
+            <div id="letterBannerFallback" class="hidden w-full py-10 px-4 bg-gradient-to-r from-[#059669] to-[#10b981] text-center">
+              <span class="font-display text-2xl sm:text-3xl text-white font-bold tracking-wide">Birthday Letter</span>
+            </div>
+          </div>
+
+          <div id="letterBodyContent" class="font-hand text-[24px] leading-[31px] text-slate-800 space-y-3 px-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ISOLATED FRIEND STUDIO ("Hang Your Ornament") -->
+    <section id="friendStudioSection" class="flex flex-col space-y-6">
       <form id="friendWishForm" class="ivory-card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="text-center space-y-1">
           <span class="inline-block px-3 py-0.5 rounded-full bg-[#059669] text-white text-[10px] font-extrabold uppercase tracking-wider">
@@ -498,83 +585,79 @@
 
         <div>
           <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Your Name *</label>
-          <input id="fName" type="text" required maxlength="40" placeholder="Enter your name" class="w-full rounded-xl bg-white border-2 border-amber-200 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-[#ff4d79]" />
+          <input id="fName" type="text" required maxlength="40" placeholder="Enter your name" class="w-full rounded-xl bg-white border-2 border-amber-200 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-[#e11d48]" />
         </div>
 
-        <!-- 5 Coded SVG Ornaments or Custom PNG -->
+        <!-- 6 Coded Ornament Styles + Optional Custom Ornament Image -->
         <div class="bg-white rounded-2xl p-3.5 border-2 border-amber-200 space-y-2.5">
           <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c]">Choose Ornament Style</label>
-          <div id="fOrnamentStyleGrid" class="grid grid-cols-5 gap-2"></div>
+          <div id="fOrnamentStyleGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
           <div class="flex items-center gap-2 pt-1">
             <label class="flex-1 text-center py-2 px-3 rounded-xl bg-[#d1fae5] text-[#047857] text-xs font-extrabold cursor-pointer">
-              Or Upload Custom PNG Ornament
-              <input id="fUploadOrnPng" type="file" accept="image/png,image/webp,image/jpeg" class="hidden" />
+              Upload Custom Ornament Image
+              <input id="fUploadOrnImg" type="file" accept="image/*" class="hidden" />
             </label>
-            <button id="fClearOrnPngBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-[#ffe4e6] text-[#be123c] text-xs font-extrabold">Clear</button>
+            <button id="fClearOrnImgBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-[#ffe4e6] text-[#be123c] text-xs font-extrabold">Clear</button>
           </div>
+          <div id="fOrnPreviewNote" class="hidden text-[11px] font-bold text-emerald-700"></div>
         </div>
 
         <div>
-          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Birthday Letter / Message *</label>
-          <textarea id="fMessage" required rows="4" maxlength="1500" placeholder="Write your birthday wish for Akansha..." class="w-full rounded-xl bg-white border-2 border-amber-200 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-[#ff4d79]"></textarea>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Birthday Wish / Letter *</label>
+          <textarea id="fMessage" required rows="4" maxlength="1500" placeholder="Write your birthday wish for Akansha..." class="w-full rounded-xl bg-white border-2 border-amber-200 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-[#e11d48]"></textarea>
         </div>
 
-        <!-- STRICT 1 MB LIMIT NOTICE + LIVE SIZE GAUGE + EXPANDABLE "READ MORE" TUTORIAL -->
+        <!-- STRICT 1 MB COMBINED LIMIT WARNING, LIVE SIZE METER & READ MORE TUTORIAL -->
         <div class="rounded-2xl bg-[#fffbeb] border-2 border-[#f59e0b] p-3.5 space-y-2.5">
           <div class="flex items-start gap-2">
             <svg class="w-5 h-5 text-[#d97706] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             <p class="text-xs text-slate-800 leading-relaxed">
-              <strong class="text-[#b45309]">Strict 1 MB Total Limit:</strong> Your photo, voice note, and message combined must stay under 1 MB. If your photo is large, please lower its pixel quality/resolution before uploading (our uploader also auto-compresses photos to help keep them under the limit).
+              <strong class="text-[#b45309]">Strict 1 MB Combined Limit:</strong> Your photo, custom ornament, voice note, and message combined must stay under 1 MB (950 KB safe ceiling). Large camera photos are automatically compressed, or you can lower their pixel quality/size first.
             </p>
           </div>
 
-          <!-- Live Estimated Payload Meter -->
           <div class="bg-white rounded-xl p-2.5 border border-amber-200 space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-extrabold">
-              <span class="text-slate-700">Estimated upload size:</span>
-              <span id="payloadSizeText" class="text-[#059669]">0 KB / 1,000 KB</span>
+              <span class="text-slate-700">Live upload payload:</span>
+              <span id="payloadSizeText" class="text-[#059669]">0 KB / 950 KB</span>
             </div>
             <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
               <div id="payloadSizeBar" class="h-full bg-[#10b981] transition-all duration-300" style="width: 0%;"></div>
             </div>
           </div>
 
-          <!-- Expandable Read More Tutorial -->
           <button id="toggleTutorialBtn" type="button" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#fef3c7] text-[#92400e] text-xs font-extrabold border border-amber-300">
             <span>Read More: Easiest Tutorial to Lower Photo Size Under 1 MB</span>
-            <svg id="tutorialChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg id="tutorialChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="transition-transform shrink-0"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
 
           <div id="tutorialAccordion" class="hidden bg-white rounded-xl p-3 border border-amber-200 space-y-2.5 text-xs text-slate-700 leading-relaxed">
             <div>
-              <strong class="text-[#be123c]">1. WhatsApp Self-Send Trick (Fastest — 10 seconds):</strong>
-              Send your photo to yourself on WhatsApp using standard quality (do <strong>NOT</strong> tap HD), save the sent photo from chat, and upload that saved copy. It automatically lowers pixel resolution from 5–8 MB down to ~150–300 KB.
+              <strong class="text-[#be123c]">Option 1 — WhatsApp Self-Chat Quick Shrink (Fastest):</strong>
+              Send your photo to your own WhatsApp chat using standard quality (do <strong>not</strong> tap HD). Save that sent photo back to your phone and upload it here — it shrinks 5–8 MB photos to ~150–250 KB in seconds.
             </div>
             <div>
-              <strong class="text-[#047857]">2. Screenshot Method (No apps needed):</strong>
-              Open the photo full-screen in your phone gallery, take a screenshot, crop the edges, and upload the screenshot.
+              <strong class="text-[#047857]">Option 2 — Built-In Phone Resize / Screenshot:</strong>
+              Open the photo full-screen in your Android or iPhone gallery, take a screenshot, crop the edges, and upload the screenshot.
             </div>
             <div>
-              <strong class="text-[#1d4ed8]">3. Quick Free Web Resizer:</strong>
-              Visit <strong>squoosh.app</strong> or <strong>imageresizer.com</strong>, pick your photo, set width to <strong>1000px</strong> or quality to <strong>70%</strong>, download, and upload here.
-            </div>
-            <div class="pt-1 border-t border-slate-200 text-[11px] font-bold text-slate-600">
-              Voice Note Tip: Keep voice notes under 20 seconds so both your photo and audio fit comfortably inside 1 MB.
+              <strong class="text-[#1d4ed8]">Option 3 — Free Online Resizer:</strong>
+              Open <strong>imageresizer.com</strong> or <strong>reduceimages.com</strong>, upload your photo, set width to <strong>960px</strong> (or quality to <strong>70%</strong>), download, and upload here.
             </div>
           </div>
         </div>
 
-        <!-- Optional Memory Photo -->
+        <!-- Optional Photo Upload -->
         <div>
-          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Optional Photo (Auto-Compressed)</label>
-          <label class="flex items-center justify-center w-full rounded-xl border-2 border-dashed border-[#ff4d79]/60 bg-white px-4 py-3 text-xs font-extrabold text-[#be123c] cursor-pointer hover:bg-rose-50 transition-colors">
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Optional Photo (Auto-Compressed to ~180–250 KB)</label>
+          <label class="flex items-center justify-center w-full rounded-xl border-2 border-dashed border-[#e11d48]/60 bg-white px-4 py-3 text-xs font-extrabold text-[#be123c] cursor-pointer hover:bg-rose-50 transition-colors">
             <span>Select a Photo from Your Device</span>
             <input id="fPhotoInput" type="file" accept="image/*" class="hidden" />
           </label>
           <div id="fPhotoPreviewWrap" class="hidden mt-2 flex items-center gap-3 bg-white p-2 rounded-xl border border-amber-200">
             <img id="fPhotoPreviewImg" class="w-16 h-16 rounded-lg object-cover border border-[#ffd166]" alt="Selected photo preview" />
             <div class="flex-1 text-xs">
-              <div class="font-extrabold text-slate-800">Photo ready &amp; compressed</div>
+              <div class="font-extrabold text-slate-800">Photo compressed &amp; ready</div>
               <div id="fPhotoSizeInfo" class="text-[11px] text-emerald-700 font-bold"></div>
             </div>
             <button type="button" id="fRemovePhotoBtn" class="px-2.5 py-1 rounded-lg bg-[#ffe4e6] text-[#be123c] text-xs font-extrabold">Remove</button>
@@ -586,10 +669,10 @@
           <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c]">Optional Voice Note (Max 20 Seconds)</label>
           <div class="flex items-center gap-2">
             <button type="button" id="recStartBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-[#db2777] text-white text-xs font-extrabold">
-              Record Voice Note
+              Start Recording
             </button>
             <button type="button" id="recStopBtn" class="hidden flex-1 py-2.5 px-3 rounded-xl bg-[#e11d48] text-white text-xs font-extrabold">
-              Stop Recording (<span id="recTimer">0:00</span>)
+              Stop (<span id="recTimer">0:00</span> / 0:20)
             </button>
           </div>
           <div id="recPreviewWrap" class="hidden flex items-center gap-2 pt-1">
@@ -598,12 +681,14 @@
           </div>
         </div>
 
+        <div id="fSubmitErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-300 px-3.5 py-2.5 text-xs font-bold text-rose-700"></div>
+
         <button id="fSubmitBtn" type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#e11d48] to-[#f43f5e] text-white font-extrabold text-sm border-2 border-[#ffd166] shadow-lg active:scale-[0.99] transition-transform">
           Hang My Ornament on the Tree
         </button>
       </form>
 
-      <!-- Thank-You Card -->
+      <!-- Success Card -->
       <div id="friendThankYouCard" class="hidden ivory-card rounded-3xl p-6 text-center space-y-3">
         <h3 class="font-display text-2xl text-[#047857]">Ornament Hung Successfully!</h3>
         <p class="text-sm text-slate-700">
@@ -615,104 +700,60 @@
       </div>
     </section>
 
-    <!-- ===================================================================
-         6. VIEW B: VIP / DEC 25 REVEAL (TREE, NOTEBOOK & JOBRO SURPRISE)
-         =================================================================== -->
-    <section id="viewVipReveal" class="hidden flex-col space-y-6">
-      <!-- Aaditya's 7-Item Best Jobro Surprise -->
-      <div class="jobro-gold-card rounded-3xl p-5 space-y-3">
-        <div class="flex items-start justify-between gap-3">
-          <div class="space-y-1">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider">
-              Limited Edition Keepsake
-            </span>
-            <h2 class="font-display text-2xl text-[#291a12] leading-snug">
-              Aaditya's 7-Item Best Jobro Surprise
-            </h2>
-          </div>
-          <svg width="36" height="36" viewBox="0 0 48 48" class="shrink-0">
-            <circle cx="24" cy="24" r="21" fill="#e11d48" stroke="#ffd166" stroke-width="2.5" />
-            <polygon points="24,10 27.5,19 37,20 29.5,26.5 32,36 24,30.5 16,36 18.5,26.5 11,20 20.5,19" fill="#ffd166" />
-          </svg>
-        </div>
-        <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
-          Open your curated 7-part collection from Aaditya: a 3D tap-to-flip Gold-Foil Collector's Card, a Wax-Sealed Birthday Letter, and 5 framed Polaroid memories.
-        </p>
-        <button id="openJobroSurpriseBtn" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#e11d48] to-[#db2777] text-white font-extrabold text-sm border-2 border-[#ffd166] shadow-lg">
-          Open Aaditya's 7-Item Best Jobro Surprise
-        </button>
-      </div>
-
-      <!-- Interactive Coded SVG Christmas Tree -->
-      <div class="aurora-card rounded-3xl p-4 sm:p-5 space-y-3 text-center">
-        <div>
-          <h2 class="font-display text-xl text-[#ffd166]">The Birthday Christmas Tree</h2>
-          <p class="text-xs text-[#e0f2fe]/90 mt-0.5">
-            Tap any glowing ornament on the tree to open that friend's page in the 3D Birthday Notebook.
-          </p>
-        </div>
-        <div class="w-full max-w-sm mx-auto">
-          <svg id="christmasTreeSvg" viewBox="0 0 420 520" class="w-full h-auto">
-            <ellipse cx="210" cy="485" rx="155" ry="26" fill="#be123c" stroke="#ffd166" stroke-width="3" />
-            <rect x="190" y="428" width="40" height="54" rx="6" fill="#7c4428" />
-            <path d="M210 330 L52 442 Q130 462 210 448 Q290 462 368 442 Z" fill="#0f7646" />
-            <path d="M210 265 L76 378 Q142 396 210 384 Q278 396 344 378 Z" fill="#138a52" />
-            <path d="M210 202 L100 314 Q155 330 210 318 Q265 330 320 314 Z" fill="#16a35e" />
-            <path d="M210 142 L126 248 Q168 262 210 252 Q252 262 294 248 Z" fill="#1cb86c" />
-            <path d="M210 82 L152 178 Q181 190 210 182 Q239 190 268 178 Z" fill="#22c55e" />
-
-            <g fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8" opacity="0.92">
-              <path d="M156 172 Q210 196 264 172" />
-              <path d="M130 240 Q210 270 290 240" />
-              <path d="M104 306 Q210 342 316 306" />
-              <path d="M80 372 Q210 412 340 372" />
-            </g>
-
-            <g id="treeLightsLayer"></g>
-            <g id="treeOrnamentsLayer"></g>
-
-            <g>
-              <circle cx="210" cy="58" r="30" fill="#ffd166" fill-opacity="0.28" />
-              <polygon points="210,22 219,46 245,48 225,63 232,87 210,72 188,87 195,63 175,48 201,46" fill="#ffd166" stroke="#fffdf7" stroke-width="2" />
-            </g>
-          </svg>
-        </div>
-        <button id="openNotebookBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-[#059669] text-white text-xs font-extrabold border-2 border-[#ffd166]">
-          Open 3D Page-Turning Notebook
-        </button>
-      </div>
-    </section>
-
+    <!-- FOOTER -->
     <footer class="pt-2 text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0f1e45]/80 border border-[#ffd166]/45 text-[11px] font-bold text-[#fef3c7]">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0f183b]/85 border border-[#ffd166]/45 text-[11px] font-bold text-[#fef3c7]">
         <span>For Akansha The Alpha • dr. Dumb-ahh • December 25, 2026</span>
       </div>
     </footer>
   </main>
 
   <!-- =====================================================================
-       MODAL 1: AADITYA'S 7-ITEM "BEST JOBRO" SURPRISE SHOWCASE
+       MODAL 1: SEALED ORNAMENT NOTICE (Friend View)
        ===================================================================== -->
-  <div id="jobroModal" class="hidden modal-backdrop z-50 flex flex-col items-center p-3 sm:p-5">
-    <div class="w-full max-w-lg space-y-4 my-auto pb-8">
-      <div class="flex items-center justify-between gap-2">
-        <span class="px-3 py-1 rounded-full bg-[#ffd166] text-[#1f2937] text-xs font-extrabold">
-          Aaditya's 7-Item Best Jobro Surprise
-        </span>
-        <button id="closeJobroModalBtn" type="button" class="px-4 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166]">
-          Close
-        </button>
+  <div id="sealedNoticeModal" class="hidden modal-backdrop z-50 flex items-center justify-center p-4">
+    <div class="ivory-card w-full max-w-sm rounded-3xl p-6 text-center space-y-4 my-auto">
+      <div class="w-12 h-12 rounded-full bg-rose-100 text-[#e11d48] mx-auto flex items-center justify-center border-2 border-[#ffd166]">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
-      <div id="jobroShowcaseContainer" class="space-y-4"></div>
+      <h3 id="sealedNoticeTitle" class="font-display text-xl text-[#e11d48]">Sealed Ornament</h3>
+      <p id="sealedNoticeText" class="text-sm text-slate-700 leading-relaxed"></p>
+      <button id="closeSealedNoticeBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#111c48] text-[#ffd166] text-xs font-extrabold">
+        Close
+      </button>
     </div>
   </div>
 
   <!-- =====================================================================
-       MODAL 2: MANUAL 3D PAGE-TURNING BIRTHDAY NOTEBOOK
+       MODAL 2: UNLOCKED WISH DETAIL MODAL (VIP / Dec 25 View)
+       ===================================================================== -->
+  <div id="wishDetailModal" class="hidden modal-backdrop z-50 flex items-center justify-center p-4">
+    <div class="ivory-card w-full max-w-md rounded-3xl p-5 sm:p-6 space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-rose-200 pb-2.5">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#e11d48]">Birthday Wish</span>
+          <h3 id="wishDetailSender" class="font-display text-2xl text-slate-900"></h3>
+        </div>
+        <button id="closeWishDetailBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold">Close</button>
+      </div>
+      <p id="wishDetailMessage" class="font-hand text-[24px] leading-[30px] text-slate-800 whitespace-pre-line"></p>
+      <div id="wishDetailPhotoWrap" class="hidden">
+        <img id="wishDetailPhoto" src="" alt="Wish memory" class="w-full max-h-64 object-cover rounded-2xl border-2 border-[#ffd166] cursor-pointer" />
+        <p class="text-[11px] text-slate-500 text-center mt-1">Tap photo to enlarge</p>
+      </div>
+      <div id="wishDetailVoiceWrap" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 space-y-1">
+        <div class="text-[11px] font-extrabold text-emerald-800">Voice Note</div>
+        <audio id="wishDetailAudio" controls class="w-full h-9"></audio>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: 3D PAGE-TURNING WISHES NOTEBOOK
        ===================================================================== -->
   <div id="notebookModal" class="hidden modal-backdrop z-50 flex flex-col items-center justify-center p-3 sm:p-5">
     <div class="w-full max-w-md flex items-center justify-between mb-2 px-1">
-      <span class="text-xs font-bold text-[#ffd166]">Use Prev / Next or swipe to flip pages</span>
+      <span class="text-xs font-bold text-[#ffd166]">Flip pages with Prev / Next or swipe</span>
       <button id="closeNotebookBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166]">
         Close
       </button>
@@ -731,18 +772,18 @@
     </div>
 
     <div class="w-full max-w-md flex items-center justify-between mt-3 px-1">
-      <button id="prevPageBtn" type="button" class="px-4 py-2 rounded-xl bg-[#1e3a8a] text-white text-xs font-extrabold border border-[#ffd166]/60">
+      <button id="prevPageBtn" type="button" class="px-4 py-2 rounded-xl bg-[#1c2c6b] text-white text-xs font-extrabold border border-[#ffd166]/60">
         Prev Page
       </button>
       <span id="pageNumberLabel" class="text-xs font-extrabold text-[#fef3c7]">Page 1 of 1</span>
-      <button id="nextPageBtn" type="button" class="px-4 py-2 rounded-xl bg-[#1e3a8a] text-white text-xs font-extrabold border border-[#ffd166]/60">
+      <button id="nextPageBtn" type="button" class="px-4 py-2 rounded-xl bg-[#1c2c6b] text-white text-xs font-extrabold border border-[#ffd166]/60">
         Next Page
       </button>
     </div>
   </div>
 
   <!-- =====================================================================
-       MODAL 3: PHOTO LIGHTBOX
+       MODAL 4: PHOTO LIGHTBOX
        ===================================================================== -->
   <div id="photoLightbox" class="hidden modal-backdrop z-[65] flex flex-col items-center justify-center p-4">
     <button id="closeLightboxBtn" type="button" class="self-end mb-3 px-4 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166]">
@@ -753,14 +794,15 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 4: DEVELOPER MASTER PIN GATE (PIN: 2512)
+       MODAL 5: MASTER CONTROL PIN GATE (PIN: 2512)
        ===================================================================== -->
   <div id="masterPinModal" class="hidden modal-backdrop z-[55] flex items-center justify-center p-4">
     <form id="masterPinForm" class="aurora-card w-full max-w-xs rounded-3xl p-6 text-center space-y-4 relative my-auto">
-      <button type="button" id="closePinModalBtn" class="absolute top-3.5 right-3.5 text-[#fef3c7] text-xs font-extrabold">X</button>
-      <h3 class="font-display text-xl text-[#ffd166]">Developer Master Gate</h3>
+      <button type="button" id="closePinModalBtn" class="absolute top-3.5 right-3.5 text-[#fef3c7] text-xs font-extrabold px-2 py-1">X</button>
+      <h3 class="font-display text-xl text-[#ffd166]">Master Control Gate</h3>
       <p class="text-xs text-[#e0f2fe]">Enter your 4-digit PIN to open Master Control.</p>
-      <input id="masterPinInput" type="password" inputmode="numeric" maxlength="8" required placeholder="PIN" class="w-full text-center tracking-[0.35em] rounded-xl bg-[#0f1e45] border-2 border-[#ffd166]/60 px-4 py-3 text-lg font-extrabold text-white" />
+      <input id="masterPinInput" type="password" inputmode="numeric" maxlength="8" required placeholder="PIN" class="w-full text-center tracking-[0.35em] rounded-xl bg-[#0f183b] border-2 border-[#ffd166]/60 px-4 py-3 text-lg font-extrabold text-white" />
+      <div id="pinErrorMsg" class="hidden text-xs font-bold text-rose-300"></div>
       <button type="submit" class="w-full py-3 rounded-xl bg-[#ffd166] text-[#1f2937] font-extrabold text-sm">
         Unlock Master Control
       </button>
@@ -768,72 +810,77 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 5: DEVELOPER MASTER CONTROL
+       MODAL 6: MASTER CONTROL PANEL
        ===================================================================== -->
   <div id="masterControlModal" class="hidden modal-backdrop z-[55] flex items-start justify-center p-3 sm:p-5">
     <div class="aurora-card w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-5 my-4 relative">
       <div class="flex items-center justify-between border-b border-white/15 pb-3">
-        <h3 class="font-display text-xl text-[#ffd166]">Developer Master Control</h3>
-        <button id="closeMasterModalBtn" type="button" class="px-3 py-1 rounded-lg bg-[#e11d48] text-white text-xs font-extrabold">Close</button>
+        <h3 class="font-display text-xl text-[#ffd166]">Master Control</h3>
+        <button id="closeMasterModalBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[#e11d48] text-white text-xs font-extrabold">Close</button>
       </div>
 
-      <!-- 1. Firebase Cloud Status -->
-      <div class="bg-[#0f1e45] rounded-2xl p-3.5 border border-[#ffd166]/45 space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">Firebase Cloud Status</span>
+      <!-- 1. FIREBASE CLOUD STATUS & INLINE DIAGNOSTICS -->
+      <div class="bg-[#0f183b] rounded-2xl p-3.5 border border-[#ffd166]/45 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">FIREBASE CLOUD STATUS</span>
           <span id="fbStatusBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300">Connecting...</span>
         </div>
         <div class="text-[11px] text-[#e0f2fe]">
-          Project: <strong class="text-white">akansha-birthday-e7b0c</strong> • Wishes: <strong id="fbWishCount" class="text-[#5eead4]">0</strong>
+          Project ID: <strong class="text-white">akansha-birthday-e7b0c</strong> • Wishes: <strong id="fbWishCount" class="text-[#5eead4]">0</strong>
         </div>
-        <button id="testCloudWriteBtn" type="button" class="w-full py-2 rounded-xl bg-[#059669] text-white text-xs font-extrabold border border-[#ffd166]/60">
+        <div id="fbErrorDetail" class="hidden text-[11px] font-bold text-rose-300 bg-rose-950/60 border border-rose-500/40 rounded-lg p-2"></div>
+        <button id="testCloudWriteBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#059669] text-white text-xs font-extrabold border border-[#ffd166]/60 active:scale-[0.99] transition-transform">
           Test Cloud Write
         </button>
+        <div id="testWriteDiagnosticBox" class="hidden rounded-xl p-2.5 text-xs font-bold break-words"></div>
       </div>
 
-      <!-- 2. View Switchers & Copyable Links -->
+      <!-- 2. PREVIEW & LINK CONTROLS -->
       <div class="space-y-2.5">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">View Switchers &amp; Share Links</h4>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">Preview &amp; Link Controls</h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button id="modeFriendBtn" type="button" class="py-2 rounded-xl bg-[#e11d48] text-white text-xs font-extrabold">Friend Studio View</button>
-          <button id="modeVipBtn" type="button" class="py-2 rounded-xl bg-[#059669] text-white text-xs font-extrabold">Dec 25 VIP Tree &amp; Notebook View</button>
+          <button id="toggleVipPreviewBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#059669] text-white text-xs font-extrabold border border-[#ffd166]/50">
+            Preview VIP / Dec 25 Vault
+          </button>
+          <button id="masterPreviewJobroBtn" type="button" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold">
+            Preview Aaditya's 7-Item Jobro Surprise
+          </button>
         </div>
-        <button id="masterPreviewJobroBtn" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold">
-          Preview Aaditya's 7-Item Jobro Surprise
-        </button>
         <div class="grid grid-cols-2 gap-2">
-          <button id="copyFriendLinkBtn" type="button" class="py-2 rounded-xl bg-[#5eead4] text-[#0f1e45] text-xs font-extrabold">Copy Friend Link (?mode=friend)</button>
-          <button id="copyVipLinkBtn" type="button" class="py-2 rounded-xl bg-[#ffd166] text-[#1f2937] text-xs font-extrabold">Copy Akansha VIP Link (?mode=vip)</button>
+          <button id="copyFriendLinkBtn" type="button" class="py-2 px-3 rounded-xl bg-[#5eead4] text-[#111c48] text-xs font-extrabold">
+            Copy Friend Link
+          </button>
+          <button id="copyVipLinkBtn" type="button" class="py-2 px-3 rounded-xl bg-[#ffd166] text-[#1f2937] text-xs font-extrabold">
+            Copy VIP Link
+          </button>
         </div>
+        <div id="copyLinkStatus" class="hidden text-[11px] font-extrabold text-emerald-300 text-center"></div>
       </div>
 
-      <!-- 3. Live Song Order Fixer -->
+      <!-- 3. INCOMING WISHES & MODERATION -->
+      <div class="space-y-2 pt-2 border-t border-white/15">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">Incoming Wishes &amp; Moderation</h4>
+        <div id="masterSubmissionsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- 4. LIVE SONG ORDER FIXER -->
       <div class="space-y-2.5 pt-2 border-t border-white/15">
         <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">Live Song Order Fixer</h4>
         <p class="text-[11px] text-[#e0f2fe]/85">
-          Tap Preview Audio on each MP3 file to verify which song plays, pick its title, and save to cloud (settings/trackOrder_v2).
+          Tap Preview Audio on any MP3 file to hear which track it is, assign its matching title, and save to Firestore (config/mixtape) for all visitors.
         </p>
         <div id="songOrderFixerRows" class="space-y-2"></div>
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button id="savePlaylistCloudBtn" type="button" class="py-2.5 rounded-xl bg-[#059669] text-white text-xs font-extrabold border border-[#ffd166]">
-            Save Track Order to Cloud
-          </button>
-          <button id="resetPlaylistDefaultBtn" type="button" class="py-2.5 rounded-xl bg-white/15 text-white text-xs font-extrabold border border-white/25">
-            Reset to Default Order
-          </button>
-        </div>
-      </div>
-
-      <!-- 4. Submissions & Moderation -->
-      <div class="space-y-2 pt-2 border-t border-white/15">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">Submissions &amp; Moderation</h4>
-        <div id="masterSubmissionsList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        <button id="savePlaylistCloudBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#059669] text-white text-xs font-extrabold border border-[#ffd166]">
+          Save Track Order to Cloud
+        </button>
+        <div id="songSaveStatusBox" class="hidden rounded-xl p-2 text-xs font-bold text-center"></div>
       </div>
     </div>
   </div>
 
-  <!-- Audio Element -->
+  <!-- Audio Elements -->
   <audio id="cassetteAudioEl" playsinline preload="none" class="hidden"></audio>
+  <audio id="adminPreviewAudioEl" playsinline preload="none" class="hidden"></audio>
 
   <!-- Toast Notification -->
   <div id="toastWrap" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[75] pointer-events-none opacity-0 transition-opacity duration-200">
@@ -841,14 +888,40 @@
   </div>
 
   <!-- =====================================================================
-       APPLICATION LOGIC
+       APPLICATION SCRIPT
        ===================================================================== -->
   <script>
+    /* === EDIT YOUR 7 POLAROID CAPTIONS HERE === */
+    const JOBRO_MEMORIES = [
+      { file: "photos/aaditya1.jpg", tag: "Memory 01", caption: "Write your custom caption 1 here" },
+      { file: "photos/aaditya2.jpg", tag: "Memory 02", caption: "Write your custom caption 2 here" },
+      { file: "photos/aaditya3.jpg", tag: "Memory 03", caption: "Write your custom caption 3 here" },
+      { file: "photos/aaditya4.jpg", tag: "Memory 04", caption: "Write your custom caption 4 here" },
+      { file: "photos/aaditya5.jpg", tag: "Memory 05", caption: "Write your custom caption 5 here" },
+      { file: "photos/aaditya6.jpg", tag: "Memory 06", caption: "Write your custom caption 6 here" },
+      { file: "photos/aaditya7.jpg", tag: "Memory 07", caption: "Write your custom caption 7 here" }
+    ];
+
+    /* === EDIT YOUR BIRTHDAY LETTER & BANNER HERE === */
+    const AADITYA_LETTER = {
+      bannerFile: "photos/letter-banner.jpg",
+      bannerFallbackFile: "photos/letter-banner.png",
+      eyebrow: "WAX-SEALED LETTER",
+      heading: "A Wax-Sealed Birthday Letter from Aaditya",
+      salutation: "Dear Akansha,",
+      paragraphs: [
+        "Happy Birthday to my Best Jobro! Thank you for every conversation, every burst of laughter, and the unstoppable Alpha energy you bring everywhere you go.",
+        "You deserve a celebration as bright and memorable as you are. Here is to another incredible year ahead."
+      ],
+      signoff: "Warmest wishes,",
+      signature: "Aaditya"
+    };
+
     /* ---------------------------------------------------------------------
-       1. CONFIGURATION & EXACT 6-SONG SEQUENCE
+       1. FIREBASE CONFIGURATION & DIRECT INITIALIZATION (NO AUTH REQUIRED)
        --------------------------------------------------------------------- */
     const firebaseConfig = {
-      apiKey: "AIzaSyB0Ce_swKZy03RnlzfcNf3KcDIztf9fqYM",
+      apiKey: "AIzaSyB0Ce_swKZyO3RnlzfcNf3KcDIztf9fqYM",
       authDomain: "akansha-birthday-e7b0c.firebaseapp.com",
       projectId: "akansha-birthday-e7b0c",
       storageBucket: "akansha-birthday-e7b0c.firebasestorage.app",
@@ -856,43 +929,32 @@
       appId: "1:363948914257:web:6072b8a07fde15cdea6a70"
     };
 
+    let db = null;
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      db = firebase.firestore();
+    } catch (initErr) {
+      console.error("Firebase init error:", initErr);
+    }
+
     const DEFAULT_PLAYLIST = [
-      { src: "songs/song1.mp3", title: "Lovers Rock", artist: "TV Girl" },
-      { src: "songs/song2.mp3", title: "Stand By Me", artist: "Ben E. King" },
-      { src: "songs/song3.mp3", title: "Pyramids", artist: "Frank Ocean" },
-      { src: "songs/song4.mp3", title: "Last Christmas", artist: "Wham!" },
-      { src: "songs/song5.mp3", title: "O Saki Saki", artist: "Neha Kakkar / Tulsi Kumar / B Praak" },
-      { src: "songs/song6.mp3", title: "NOKIA", artist: "PARTYNEXTDOOR, Drake" }
+      { file: "songs/song1.mp3", title: "Lovers Rock", artist: "TV Girl" },
+      { file: "songs/song2.mp3", title: "Stand By Me", artist: "Ben E. King" },
+      { file: "songs/song3.mp3", title: "Pyramids", artist: "Frank Ocean" },
+      { file: "songs/song4.mp3", title: "Last Christmas", artist: "Wham!" },
+      { file: "songs/song5.mp3", title: "O Saki Saki", artist: "Neha Kakkar / Tulsi Kumar / B Praak" },
+      { file: "songs/song6.mp3", title: "NOKIA", artist: "PARTYNEXTDOOR, Drake" }
     ];
 
     const ORNAMENT_STYLES = [
-      { id: 'crimson', label: 'Crimson Bauble', color: '#e11d48', shape: 'bauble' },
-      { id: 'gold', label: 'Gold Star', color: '#ffd166', shape: 'star' },
-      { id: 'emerald', label: 'Emerald Gem', color: '#10b981', shape: 'diamond' },
-      { id: 'cyan', label: 'Ice Crystal', color: '#5eead4', shape: 'bauble' },
-      { id: 'rose', label: 'Rose Heart', color: '#ff6b8b', shape: 'heart' }
-    ];
-
-    const JOBRO_ITEMS = [
-      {
-        type: 'card',
-        title: 'Best Jobro — Limited Edition',
-        src: 'photos/aaditya1.jpg',
-        caption: 'Akansha The Alpha & Aaditya',
-        backMessage: 'Happy Birthday, Akansha! Becoming your Best Jobro is one of the brightest highlights of my life. Wishing you an unforgettable Christmas birthday filled with joy, laughter, and endless good memories.'
-      },
-      {
-        type: 'letter',
-        title: 'A Wax-Sealed Birthday Letter from Aaditya',
-        src: 'photos/aaditya2.jpg',
-        retrySrc: 'photos/aaditya2 .jpg',
-        body: 'Dear Akansha,\n\nHappy Birthday to my Best Jobro! Thank you for every conversation, every burst of laughter, and the unstoppable Alpha energy you bring everywhere you go.\n\nYou deserve a celebration as bright and memorable as you are. Here is to another incredible year ahead.\n\nWarmest wishes,\nAaditya'
-      },
-      { type: 'photo', src: 'photos/aaditya3.jpg', caption: 'Memory 03 • Best Jobro Energy', tilt: -3 },
-      { type: 'photo', src: 'photos/aaditya4.jpg', caption: 'Memory 04 • Unforgettable Laughs', tilt: 3 },
-      { type: 'photo', src: 'photos/aaditya5.jpg', caption: 'Memory 05 • Always in Your Corner', tilt: -2 },
-      { type: 'photo', src: 'photos/aaditya6.jpg', caption: 'Memory 06 • Christmas Midnight Cheer', tilt: 3 },
-      { type: 'photo', src: 'photos/aaditya7.jpg', caption: 'Memory 07 • Here Is to Many More Years', tilt: -2 }
+      { id: "crimson-gold", label: "Crimson Gold", color: "#e11d48", accent: "#ffd166", shape: "bauble" },
+      { id: "emerald-frost", label: "Emerald Frost", color: "#10b981", accent: "#a7f3d0", shape: "diamond" },
+      { id: "royal-sapphire", label: "Royal Sapphire", color: "#2563eb", accent: "#93c5fd", shape: "bauble" },
+      { id: "golden-star", label: "Golden Star", color: "#f59e0b", accent: "#fef3c7", shape: "star" },
+      { id: "rose-quartz", label: "Rose Quartz", color: "#ec4899", accent: "#fbcfe8", shape: "heart" },
+      { id: "midnight-silver", label: "Midnight Silver", color: "#475569", accent: "#e2e8f0", shape: "bauble" }
     ];
 
     const TREE_COORDS = [
@@ -903,106 +965,178 @@
       { x: 152, y: 406 }, { x: 268, y: 408 }, { x: 210, y: 402 }
     ];
 
-    const params = new URLSearchParams(window.location.search);
-    const urlMode = params.get('mode');
-    const MASTER_PIN = '2512';
-    const MAX_PAYLOAD_BYTES = 950 * 1024; // Strict < 950 KB encoded Firestore document limit
+    const MASTER_PIN = "2512";
+    const MAX_PAYLOAD_BYTES = 950 * 1024;
+    const UNLOCK_TIMESTAMP = new Date("2026-12-25T00:00:00+05:30").getTime();
+    const urlParams = new URLSearchParams(window.location.search);
 
     const state = {
-      viewMode: 'friend',
+      vipPreview: urlParams.get("mode") === "vip",
       masterUnlocked: false,
       playlist: DEFAULT_PLAYLIST.map((t) => ({ ...t })),
       currentTrackIdx: 0,
       wishes: [],
       currentPageIdx: 0,
-      fOrnStyle: 'crimson',
-      fCustomOrnPng: '',
-      fPhotoData: '',
-      fVoiceData: ''
+      fOrnStyle: "crimson-gold",
+      fCustomOrnData: "",
+      fPhotoData: "",
+      fVoiceData: "",
+      adminPreviewIdx: -1
     };
 
-    function isDec25MidnightIST() {
-      return Date.now() >= new Date('2026-12-25T00:00:00+05:30').getTime();
+    function isVaultUnlocked() {
+      return state.vipPreview || Date.now() >= UNLOCK_TIMESTAMP;
     }
 
-    function escapeHtml(str = '') {
-      return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function formatTime(sec) {
+      if (!sec || isNaN(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
     }
 
     let toastTimer = null;
     function showToast(msg) {
-      document.getElementById('toastMsg').textContent = msg;
-      document.getElementById('toastWrap').classList.remove('opacity-0');
+      document.getElementById("toastMsg").textContent = msg;
+      document.getElementById("toastWrap").classList.remove("opacity-0");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => document.getElementById('toastWrap').classList.add('opacity-0'), 2600);
+      toastTimer = setTimeout(() => document.getElementById("toastWrap").classList.add("opacity-0"), 2600);
     }
 
-    function copyToClipboard(text, label) {
-      const ta = document.createElement('textarea');
+    function copyTextToClipboard(text, statusEl, label) {
+      const ta = document.createElement("textarea");
       ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
       try {
-        document.execCommand('copy');
+        document.execCommand("copy");
+        if (statusEl) {
+          statusEl.textContent = `${label} Copied!`;
+          statusEl.classList.remove("hidden");
+          setTimeout(() => statusEl.classList.add("hidden"), 2500);
+        }
         showToast(`${label} copied.`);
       } catch {
-        showToast('Could not copy link.');
+        showToast("Could not copy link.");
       }
       document.body.removeChild(ta);
     }
 
     /* ---------------------------------------------------------------------
-       2. LIVE PAYLOAD SIZE ESTIMATOR & PROGRESSIVE CANVAS COMPRESSOR
+       2. FIREBASE CLOUD STATUS & REAL-TIME LISTENERS
+       --------------------------------------------------------------------- */
+    function updateCloudStatus(online, errorDetail = "") {
+      const badge = document.getElementById("fbStatusBadge");
+      const errBox = document.getElementById("fbErrorDetail");
+      if (online) {
+        badge.textContent = "Online & Synced";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300";
+        errBox.classList.add("hidden");
+      } else {
+        badge.textContent = "Offline / Error";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/25 text-rose-300";
+        if (errorDetail) {
+          errBox.textContent = errorDetail;
+          errBox.classList.remove("hidden");
+        }
+      }
+    }
+
+    function startFirestoreSync() {
+      if (!db) {
+        updateCloudStatus(false, "Firestore failed to initialize.");
+        return;
+      }
+
+      db.collection("wishes").onSnapshot(
+        (snap) => {
+          updateCloudStatus(true);
+          const list = [];
+          snap.forEach((doc) => list.push({ id: doc.id, ...doc.data() }));
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.wishes = list;
+          renderTree();
+          renderMasterModeration();
+        },
+        (err) => {
+          updateCloudStatus(false, `ERROR [${err.code || "unknown"}]: ${err.message}`);
+        }
+      );
+
+      db.collection("config").doc("mixtape").onSnapshot(
+        (doc) => {
+          updateCloudStatus(true);
+          if (doc.exists && Array.isArray(doc.data().tracks) && doc.data().tracks.length === 6) {
+            state.playlist = doc.data().tracks.map((t, i) => ({
+              file: t.file || `songs/song${i + 1}.mp3`,
+              title: t.title || DEFAULT_PLAYLIST[i].title,
+              artist: t.artist || DEFAULT_PLAYLIST[i].artist
+            }));
+            renderCassetteDeck();
+            renderSongOrderFixer();
+          }
+        },
+        (err) => {
+          console.warn("Mixtape sync warning:", err);
+        }
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       3. LIVE PAYLOAD SIZE ESTIMATOR & CANVAS IMAGE COMPRESSORS
        --------------------------------------------------------------------- */
     function estimatePayloadBytes() {
-      const name = document.getElementById('fName')?.value || '';
-      const msg = document.getElementById('fMessage')?.value || '';
-      const totalChars = name.length + msg.length + state.fCustomOrnPng.length + state.fPhotoData.length + state.fVoiceData.length + 250;
-      return totalChars;
+      const name = document.getElementById("fName")?.value || "";
+      const msg = document.getElementById("fMessage")?.value || "";
+      return name.length + msg.length + state.fCustomOrnData.length + state.fPhotoData.length + state.fVoiceData.length + 260;
     }
 
     function updatePayloadMeter() {
       const bytes = estimatePayloadBytes();
       const kb = Math.round(bytes / 1024);
-      const pct = Math.min(100, Math.round((bytes / (1000 * 1024)) * 100));
-      const textEl = document.getElementById('payloadSizeText');
-      const barEl = document.getElementById('payloadSizeBar');
+      const pct = Math.min(100, Math.round((bytes / MAX_PAYLOAD_BYTES) * 100));
+      const textEl = document.getElementById("payloadSizeText");
+      const barEl = document.getElementById("payloadSizeBar");
       if (!textEl || !barEl) return;
 
-      textEl.textContent = `${kb.toLocaleString()} KB / 1,000 KB`;
+      textEl.textContent = `${kb.toLocaleString()} KB / 950 KB`;
       barEl.style.width = `${pct}%`;
 
-      if (bytes >= MAX_PAYLOAD_BYTES) {
-        textEl.className = 'text-[#e11d48]';
-        barEl.className = 'h-full bg-[#e11d48] transition-all duration-300';
+      if (bytes > MAX_PAYLOAD_BYTES) {
+        textEl.className = "text-[#e11d48]";
+        barEl.className = "h-full bg-[#e11d48] transition-all duration-300";
       } else if (bytes >= 700 * 1024) {
-        textEl.className = 'text-[#d97706]';
-        barEl.className = 'h-full bg-[#f59e0b] transition-all duration-300';
+        textEl.className = "text-[#d97706]";
+        barEl.className = "h-full bg-[#f59e0b] transition-all duration-300";
       } else {
-        textEl.className = 'text-[#059669]';
-        barEl.className = 'h-full bg-[#10b981] transition-all duration-300';
+        textEl.className = "text-[#059669]";
+        barEl.className = "h-full bg-[#10b981] transition-all duration-300";
       }
     }
 
-    function compressPhotoUnderTarget(file, maxWidth = 900, targetBytes = 350 * 1024) {
+    function compressPhotoUnderTarget(file, maxDim = 960, targetBytes = 240 * 1024) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            const scale = Math.min(1, maxWidth / Math.max(img.width, img.height));
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
 
             let quality = 0.82;
-            let dataUrl = canvas.toDataURL('image/jpeg', quality);
-            while (dataUrl.length > targetBytes && quality > 0.25) {
-              quality -= 0.1;
-              dataUrl = canvas.toDataURL('image/jpeg', quality);
+            let dataUrl = canvas.toDataURL("image/jpeg", quality);
+            while (dataUrl.length > targetBytes && quality > 0.22) {
+              quality -= 0.08;
+              dataUrl = canvas.toDataURL("image/jpeg", quality);
             }
             resolve(dataUrl);
           };
@@ -1014,18 +1148,25 @@
       });
     }
 
-    function compressPngOrnament(file, maxDim = 180) {
+    function compressCircularOrnament(file, size = 128) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/png'));
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            ctx.beginPath();
+            ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.clip();
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
           };
           img.onerror = reject;
           img.src = ev.target.result;
@@ -1036,18 +1177,17 @@
     }
 
     /* ---------------------------------------------------------------------
-       3. VINTAGE CASSETTE DECK & WEB AUDIO ENGINE (SFX + CELESTA FALLBACK)
+       4. STEREO CASSETTE DECK & WEB AUDIO ENGINE
        --------------------------------------------------------------------- */
-    const cassetteAudioEl = document.getElementById('cassetteAudioEl');
+    const cassetteAudioEl = document.getElementById("cassetteAudioEl");
+    const adminPreviewAudioEl = document.getElementById("adminPreviewAudioEl");
+
     const audioEngine = {
       ctx: null,
       masterGain: null,
       fireGain: null,
       playing: false,
       fireOn: false,
-      usingFallback: false,
-      noteIdx: 0,
-      noteTimer: null,
 
       ensureCtx() {
         if (!this.ctx) {
@@ -1061,7 +1201,7 @@
           this.fireGain.connect(this.masterGain);
           this.initHearth();
         }
-        if (this.ctx.state === 'suspended') this.ctx.resume();
+        if (this.ctx.state === "suspended") this.ctx.resume();
       },
 
       initHearth() {
@@ -1080,7 +1220,7 @@
         src.buffer = buf;
         src.loop = true;
         const lp = this.ctx.createBiquadFilter();
-        lp.type = 'lowpass';
+        lp.type = "lowpass";
         lp.frequency.value = 360;
         src.connect(lp);
         lp.connect(this.fireGain);
@@ -1090,7 +1230,7 @@
       toggleHearth() {
         this.ensureCtx();
         this.fireOn = !this.fireOn;
-        this.fireGain.gain.value = this.fireOn ? 0.26 : 0;
+        this.fireGain.gain.value = this.fireOn ? 0.25 : 0;
         return this.fireOn;
       },
 
@@ -1106,66 +1246,28 @@
           const src = this.ctx.createBufferSource();
           src.buffer = buf;
           const filter = this.ctx.createBiquadFilter();
-          filter.type = 'bandpass';
+          filter.type = "bandpass";
           filter.frequency.value = isHeadshot ? 1450 : 880;
           const gain = this.ctx.createGain();
-          gain.gain.setValueAtTime(0.32, now);
+          gain.gain.setValueAtTime(0.3, now);
           gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
           src.connect(filter);
           filter.connect(gain);
           gain.connect(this.masterGain);
           src.start(now);
-
-          const osc = this.ctx.createOscillator();
-          const og = this.ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(isHeadshot ? 250 : 145, now);
-          osc.frequency.exponentialRampToValueAtTime(55, now + 0.1);
-          og.gain.setValueAtTime(0.24, now);
-          og.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-          osc.connect(og);
-          og.connect(this.masterGain);
-          osc.start(now);
-          osc.stop(now + 0.12);
-        } catch { /* audio blocked before gesture */ }
-      },
-
-      stepFallbackCelesta() {
-        clearTimeout(this.noteTimer);
-        if (!this.playing || !this.usingFallback) return;
-        const notes = [392, 440, 392, 329.63, 587.33, 493.88, 523.25, 392];
-        const freq = notes[this.noteIdx % notes.length];
-        this.noteIdx++;
-        if (this.ctx) {
-          const now = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now);
-          g.gain.setValueAtTime(0.001, now);
-          g.gain.linearRampToValueAtTime(0.12, now + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-          osc.connect(g);
-          g.connect(this.masterGain);
-          osc.start(now);
-          osc.stop(now + 0.6);
-        }
-        this.noteTimer = setTimeout(() => this.stepFallbackCelesta(), 520);
+        } catch { /* audio context waiting for user gesture */ }
       },
 
       selectTrack(idx, autoPlay) {
         const list = state.playlist;
         state.currentTrackIdx = (idx + list.length) % list.length;
         const track = list[state.currentTrackIdx];
-        clearTimeout(this.noteTimer);
-        this.usingFallback = false;
-        cassetteAudioEl.src = track.src;
+        cassetteAudioEl.src = track.file;
         if (autoPlay) {
           this.playing = true;
           cassetteAudioEl.play().catch(() => {
-            this.usingFallback = true;
-            this.ensureCtx();
-            this.stepFallbackCelesta();
+            this.playing = false;
+            showToast(`Could not play ${track.file}.`);
             renderCassetteDeck();
           });
         }
@@ -1175,11 +1277,19 @@
       togglePlay() {
         if (this.playing) {
           this.playing = false;
-          clearTimeout(this.noteTimer);
           cassetteAudioEl.pause();
           renderCassetteDeck();
         } else {
-          this.selectTrack(state.currentTrackIdx, true);
+          if (!cassetteAudioEl.src) {
+            this.selectTrack(state.currentTrackIdx, true);
+          } else {
+            this.playing = true;
+            cassetteAudioEl.play().catch(() => {
+              this.playing = false;
+              renderCassetteDeck();
+            });
+            renderCassetteDeck();
+          }
         }
       }
     };
@@ -1189,46 +1299,48 @@
       const idx = state.currentTrackIdx % list.length;
       const track = list[idx];
 
-      document.getElementById('cassetteDeck').classList.toggle('cassette-playing', audioEngine.playing);
-      document.getElementById('cassettePlayLabel').textContent = audioEngine.playing ? 'Pause' : 'Play';
-      document.getElementById('cassettePlayIcon').innerHTML = audioEngine.playing
+      document.getElementById("cassetteDeck").classList.toggle("cassette-playing", audioEngine.playing);
+      document.getElementById("cassettePlayLabel").textContent = audioEngine.playing ? "Pause" : "Play";
+      document.getElementById("cassettePlayIcon").innerHTML = audioEngine.playing
         ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
         : '<polygon points="6 4 20 12 6 20 6 4"/>';
 
-      document.getElementById('cassetteTrackBadge').textContent = `Track ${String(idx + 1).padStart(2, '0')} of ${String(list.length).padStart(2, '0')}`;
-      document.getElementById('cassetteTypeBadge').textContent = audioEngine.usingFallback ? 'Celesta Fallback' : 'Jobro Mixtape';
-      document.getElementById('cassetteTitle').textContent = track.title;
-      document.getElementById('cassetteArtist').textContent = track.artist;
+      document.getElementById("cassetteTrackBadge").textContent = `TRACK ${String(idx + 1).padStart(2, "0")} OF ${String(list.length).padStart(2, "0")} • Jobro Mixtape`;
+      document.getElementById("cassetteTitle").textContent = track.title;
+      document.getElementById("cassetteArtist").textContent = track.artist;
 
-      const listEl = document.getElementById('mixtapeTracklistItems');
-      listEl.innerHTML = '';
+      const listEl = document.getElementById("mixtapeTracklistItems");
+      listEl.innerHTML = "";
       list.forEach((s, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
+        const btn = document.createElement("button");
+        btn.type = "button";
         const active = i === idx;
-        btn.className = `w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 text-xs ${active ? 'bg-[#e11d48] text-white font-extrabold' : 'hover:bg-amber-100 text-slate-800 font-bold'}`;
-        btn.innerHTML = `<span class="truncate">${String(i + 1).padStart(2, '0')}. ${escapeHtml(s.title)}</span><span class="text-[10px] opacity-80 shrink-0">${escapeHtml(s.artist)}</span>`;
-        btn.addEventListener('click', () => audioEngine.selectTrack(i, true));
+        btn.className = `w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 text-xs ${active ? "bg-[#e11d48] text-white font-extrabold" : "hover:bg-amber-100 text-slate-800 font-bold"}`;
+        btn.innerHTML = `<span class="truncate">${String(i + 1).padStart(2, "0")}. ${escapeHtml(s.title)}</span><span class="text-[10px] opacity-80 shrink-0">${escapeHtml(s.artist)}</span>`;
+        btn.addEventListener("click", () => audioEngine.selectTrack(i, true));
         listEl.appendChild(btn);
       });
     }
 
-    cassetteAudioEl.addEventListener('timeupdate', () => {
+    cassetteAudioEl.addEventListener("timeupdate", () => {
+      document.getElementById("cassetteCurTime").textContent = formatTime(cassetteAudioEl.currentTime);
+      document.getElementById("cassetteDurTime").textContent = formatTime(cassetteAudioEl.duration);
       if (!cassetteAudioEl.duration || isNaN(cassetteAudioEl.duration)) return;
       const pct = Math.min(100, Math.round((cassetteAudioEl.currentTime / cassetteAudioEl.duration) * 100));
-      document.getElementById('cassetteProgressBar').style.width = `${Math.max(4, pct)}%`;
-      document.getElementById('cassetteScrubber').value = pct;
+      document.getElementById("cassetteProgressBar").style.width = `${Math.max(4, pct)}%`;
+      document.getElementById("cassetteScrubber").value = pct;
     });
-    cassetteAudioEl.addEventListener('ended', () => audioEngine.selectTrack(state.currentTrackIdx + 1, true));
+    cassetteAudioEl.addEventListener("ended", () => audioEngine.selectTrack(state.currentTrackIdx + 1, true));
 
     /* ---------------------------------------------------------------------
-       4. INTERACTIVE CODED SNOWMAN & ICE BALL TOSS ARENA (PURE CANVAS)
+       5. INTERACTIVE MINI-GAME: WINTER COURTYARD — ICE BALL TOSS (CANVAS)
        --------------------------------------------------------------------- */
     const snowmanGame = {
       canvas: null,
       ctx: null,
       w: 480,
       h: 300,
+      dpr: 1,
       hits: 0,
       headshots: 0,
       streak: 0,
@@ -1237,7 +1349,7 @@
       wobbleVel: 0,
       hatPop: 0,
       hatPopVel: 0,
-      mood: 'happy',
+      mood: "happy",
       moodTimer: 0,
       blinkTimer: 150,
       isBlinking: false,
@@ -1245,13 +1357,13 @@
       particles: [],
       splats: [],
       returnBall: null,
-      glassCrackAlpha: 0,
+      frostSplatAlpha: 0,
 
       init() {
-        this.canvas = document.getElementById('snowmanCanvas');
-        this.ctx = this.canvas.getContext('2d');
+        this.canvas = document.getElementById("snowmanCanvas");
+        this.ctx = this.canvas.getContext("2d");
         this.resize();
-        window.addEventListener('resize', () => this.resize());
+        window.addEventListener("resize", () => this.resize());
 
         const handlePointer = (clientX, clientY) => {
           const rect = this.canvas.getBoundingClientRect();
@@ -1260,8 +1372,8 @@
           this.launchIceBall(tx, ty);
         };
 
-        this.canvas.addEventListener('mousedown', (e) => handlePointer(e.clientX, e.clientY));
-        this.canvas.addEventListener('touchstart', (e) => {
+        this.canvas.addEventListener("mousedown", (e) => handlePointer(e.clientX, e.clientY));
+        this.canvas.addEventListener("touchstart", (e) => {
           e.preventDefault();
           const t = e.touches[0];
           if (t) handlePointer(t.clientX, t.clientY);
@@ -1271,15 +1383,17 @@
       },
 
       resize() {
-        const wrap = document.getElementById('snowmanArenaWrap');
+        const wrap = document.getElementById("snowmanArenaWrap");
         if (!wrap) return;
-        this.w = Math.max(300, wrap.clientWidth);
+        this.dpr = Math.min(2, window.devicePixelRatio || 1);
+        this.w = Math.max(280, wrap.clientWidth);
         this.h = Math.max(240, wrap.clientHeight);
-        this.canvas.width = this.w;
-        this.canvas.height = this.h;
+        this.canvas.width = Math.round(this.w * this.dpr);
+        this.canvas.height = Math.round(this.h * this.dpr);
+        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       },
 
-      getSnowmanGeometry() {
+      getGeom() {
         const cx = this.w * 0.5;
         const groundY = this.h * 0.86;
         const scale = Math.min(this.w / 460, this.h / 290);
@@ -1295,13 +1409,13 @@
       },
 
       launchIceBall(tx, ty) {
-        const startX = this.w * (0.22 + Math.random() * 0.56);
-        const startY = this.h + 18;
-        this.iceBalls.push({ sx: startX, sy: startY, tx, ty, t: 0, speed: 0.052, rot: 0, trail: [] });
+        const sx = this.w * (0.22 + Math.random() * 0.56);
+        const sy = this.h + 18;
+        this.iceBalls.push({ sx, sy, tx, ty, t: 0, speed: 0.052, rot: 0, trail: [] });
       },
 
       launchRandomAtSnowman() {
-        const g = this.getSnowmanGeometry();
+        const g = this.getGeom();
         const tx = g.cx + (Math.random() - 0.5) * 58 * g.scale;
         const ty = g.headY + Math.random() * 112 * g.scale;
         this.launchIceBall(tx, ty);
@@ -1321,15 +1435,15 @@
         this.particles = [];
         this.iceBalls = [];
         this.returnBall = null;
-        this.glassCrackAlpha = 0;
-        this.mood = 'happy';
+        this.frostSplatAlpha = 0;
+        this.mood = "happy";
         this.updateStats();
       },
 
       updateStats() {
-        document.getElementById('statHits').textContent = String(this.hits);
-        document.getElementById('statHeadshots').textContent = String(this.headshots);
-        document.getElementById('statStreak').textContent = String(this.streak);
+        document.getElementById("statHits").textContent = String(this.hits);
+        document.getElementById("statHeadshots").textContent = String(this.headshots);
+        document.getElementById("statStreak").textContent = String(this.streak);
       },
 
       spawnParticles(x, y, count) {
@@ -1342,16 +1456,16 @@
             vy: Math.sin(ang) * spd - 1.6,
             size: 2.5 + Math.random() * 4.5,
             life: 1,
-            crystal: Math.random() > 0.42
+            crystal: Math.random() > 0.4
           });
         }
       },
 
       checkCollision(x, y) {
-        const g = this.getSnowmanGeometry();
-        const dxHead = x - g.cx;
-        const dyHead = y - g.headY;
-        const hitHead = Math.hypot(dxHead, dyHead) <= g.headR * 1.25 || (Math.abs(dxHead) <= g.headR && y >= g.headY - g.headR * 2.1 && y <= g.headY);
+        const g = this.getGeom();
+        const dxH = x - g.cx;
+        const dyH = y - g.headY;
+        const hitHead = Math.hypot(dxH, dyH) <= g.headR * 1.25 || (Math.abs(dxH) <= g.headR && y >= g.headY - g.headR * 2.1 && y <= g.headY);
         const hitBody = Math.hypot(x - g.cx, y - g.midY) <= g.midR * 1.15 || Math.hypot(x - g.cx, y - g.baseY) <= g.baseR * 1.1;
 
         if (hitHead || hitBody) {
@@ -1360,9 +1474,9 @@
           if (hitHead) {
             this.headshots++;
             this.hatPopVel = -7.8;
-            this.mood = 'dizzy';
+            this.mood = "dizzy";
           } else {
-            this.mood = 'surprised';
+            this.mood = "surprised";
           }
           this.moodTimer = 72;
           this.wobbleVel = (x < g.cx ? 1 : -1) * 0.24;
@@ -1395,45 +1509,45 @@
         }
         ctx.closePath();
         const grad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.55, '#a5f3fc');
-        grad.addColorStop(1, '#38bdf8');
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.55, "#a5f3fc");
+        grad.addColorStop(1, "#38bdf8");
         ctx.fillStyle = grad;
         ctx.fill();
-        ctx.strokeStyle = '#ffffff';
+        ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 1.4;
         ctx.stroke();
         ctx.restore();
       },
 
       drawSnowman(ctx) {
-        const g = this.getSnowmanGeometry();
+        const g = this.getGeom();
         const sway = Math.sin(this.idlePhase) * 0.035;
         ctx.save();
         ctx.translate(g.cx, g.groundY);
         ctx.rotate(this.wobble + sway);
         ctx.translate(-g.cx, -g.groundY);
 
-        ctx.fillStyle = 'rgba(15, 30, 69, 0.35)';
+        ctx.fillStyle = "rgba(15, 24, 59, 0.35)";
         ctx.beginPath();
         ctx.ellipse(g.cx, g.groundY + 4 * g.scale, 52 * g.scale, 10 * g.scale, 0, 0, Math.PI * 2);
         ctx.fill();
 
         const drawBall = (x, y, r) => {
           const grad = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
-          grad.addColorStop(0, '#ffffff');
-          grad.addColorStop(0.7, '#eef6ff');
-          grad.addColorStop(1, '#93c5fd');
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.7, "#eef6ff");
+          grad.addColorStop(1, "#93c5fd");
           ctx.fillStyle = grad;
           ctx.beginPath();
           ctx.arc(x, y, r, 0, Math.PI * 2);
           ctx.fill();
         };
 
-        // Twig Arms
-        ctx.strokeStyle = '#6b4226';
+        // Wooden Arms
+        ctx.strokeStyle = "#6b4226";
         ctx.lineWidth = 3.6 * g.scale;
-        ctx.lineCap = 'round';
+        ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(g.cx - g.midR * 0.85, g.midY - 4 * g.scale);
         ctx.lineTo(g.cx - g.midR * 1.9, g.midY - 26 * g.scale);
@@ -1449,36 +1563,36 @@
         drawBall(g.cx, g.midY, g.midR);
         drawBall(g.cx, g.headY, g.headR);
 
-        // Coat Buttons
-        ctx.fillStyle = '#0f172a';
+        // Coal Buttons
+        ctx.fillStyle = "#0f172a";
         [-10, 4, 18].forEach((dy) => {
           ctx.beginPath();
           ctx.arc(g.cx, g.midY + dy * g.scale, 3.2 * g.scale, 0, Math.PI * 2);
           ctx.fill();
         });
 
-        // Bright Striped Knit Scarf
-        ctx.fillStyle = '#ff4d79';
+        // Striped Red Scarf
+        ctx.fillStyle = "#e11d48";
         ctx.beginPath();
         ctx.roundRect(g.cx - 24 * g.scale, g.headY + 18 * g.scale, 48 * g.scale, 10 * g.scale, 5 * g.scale);
         ctx.fill();
-        ctx.fillStyle = '#ffd166';
+        ctx.fillStyle = "#ffd166";
         ctx.fillRect(g.cx - 16 * g.scale, g.headY + 18 * g.scale, 6 * g.scale, 10 * g.scale);
         ctx.fillRect(g.cx + 10 * g.scale, g.headY + 18 * g.scale, 6 * g.scale, 10 * g.scale);
-        ctx.fillStyle = '#ff4d79';
+        ctx.fillStyle = "#e11d48";
         ctx.beginPath();
         ctx.roundRect(g.cx + 10 * g.scale, g.headY + 25 * g.scale, 11 * g.scale, 28 * g.scale, 4 * g.scale);
         ctx.fill();
-        ctx.fillStyle = '#ffd166';
+        ctx.fillStyle = "#ffd166";
         ctx.fillRect(g.cx + 10 * g.scale, g.headY + 44 * g.scale, 11 * g.scale, 4 * g.scale);
 
         // Eyes
-        ctx.fillStyle = '#0f172a';
-        ctx.strokeStyle = '#0f172a';
+        ctx.fillStyle = "#0f172a";
+        ctx.strokeStyle = "#0f172a";
         ctx.lineWidth = 2 * g.scale;
         const eyeY = g.headY - 5 * g.scale;
         const eyeOff = 9 * g.scale;
-        if (this.mood === 'dizzy') {
+        if (this.mood === "dizzy") {
           [-eyeOff, eyeOff].forEach((ox) => {
             ctx.beginPath();
             ctx.moveTo(g.cx + ox - 3.5 * g.scale, eyeY - 3.5 * g.scale);
@@ -1495,15 +1609,15 @@
             ctx.stroke();
           });
         } else {
-          const er = (this.mood === 'surprised' ? 4.2 : 3.2) * g.scale;
+          const er = (this.mood === "surprised" ? 4.2 : 3.2) * g.scale;
           ctx.beginPath();
           ctx.arc(g.cx - eyeOff, eyeY, er, 0, Math.PI * 2);
           ctx.arc(g.cx + eyeOff, eyeY, er, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Orange Carrot Nose
-        ctx.fillStyle = '#fb923c';
+        // Carrot Nose
+        ctx.fillStyle = "#fb923c";
         ctx.beginPath();
         ctx.moveTo(g.cx, g.headY - 1 * g.scale);
         ctx.lineTo(g.cx + 22 * g.scale, g.headY + 4 * g.scale);
@@ -1511,8 +1625,8 @@
         ctx.closePath();
         ctx.fill();
 
-        // Mouth
-        if (this.mood === 'surprised' || this.mood === 'dizzy') {
+        // Coal Smile
+        if (this.mood === "surprised" || this.mood === "dizzy") {
           ctx.beginPath();
           ctx.arc(g.cx, g.headY + 11 * g.scale, 4 * g.scale, 0, Math.PI * 2);
           ctx.stroke();
@@ -1529,14 +1643,14 @@
         ctx.save();
         ctx.translate(g.cx, g.headY - g.headR + 3 * g.scale + this.hatPop);
         ctx.rotate(-0.12);
-        ctx.fillStyle = '#1e293b';
+        ctx.fillStyle = "#1e293b";
         ctx.beginPath();
         ctx.roundRect(-24 * g.scale, -4 * g.scale, 48 * g.scale, 7 * g.scale, 3 * g.scale);
         ctx.fill();
         ctx.beginPath();
         ctx.roundRect(-16 * g.scale, -30 * g.scale, 32 * g.scale, 27 * g.scale, 3 * g.scale);
         ctx.fill();
-        ctx.fillStyle = '#ffd166';
+        ctx.fillStyle = "#ffd166";
         ctx.fillRect(-16 * g.scale, -10 * g.scale, 32 * g.scale, 5 * g.scale);
         ctx.restore();
 
@@ -1551,23 +1665,23 @@
         ctx.restore();
       },
 
-      drawGlassCrack(ctx) {
-        if (this.glassCrackAlpha <= 0.01) return;
+      drawFrostSplat(ctx) {
+        if (this.frostSplatAlpha <= 0.01) return;
         ctx.save();
-        ctx.globalAlpha = this.glassCrackAlpha;
+        ctx.globalAlpha = this.frostSplatAlpha;
         const cx = this.w * 0.5;
         const cy = this.h * 0.45;
-        ctx.fillStyle = 'rgba(165, 243, 252, 0.25)';
+        ctx.fillStyle = "rgba(165, 243, 252, 0.28)";
         ctx.beginPath();
-        ctx.arc(cx, cy, 54, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 56, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = '#ffffff';
+        ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 2;
         for (let i = 0; i < 8; i++) {
           const a = (i / 8) * Math.PI * 2 + 0.2;
           ctx.beginPath();
           ctx.moveTo(cx, cy);
-          ctx.lineTo(cx + Math.cos(a) * 68, cy + Math.sin(a) * 68);
+          ctx.lineTo(cx + Math.cos(a) * 70, cy + Math.sin(a) * 70);
           ctx.stroke();
         }
         ctx.restore();
@@ -1578,13 +1692,13 @@
         ctx.clearRect(0, 0, this.w, this.h);
 
         const sky = ctx.createLinearGradient(0, 0, 0, this.h);
-        sky.addColorStop(0, '#132554');
-        sky.addColorStop(1, '#26448a');
+        sky.addColorStop(0, "#111c48");
+        sky.addColorStop(1, "#243b82");
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, this.w, this.h);
 
-        // Distant Pines
-        ctx.fillStyle = '#183068';
+        // Moonlit Pines
+        ctx.fillStyle = "#162961";
         const gY = this.h * 0.86;
         [0.12, 0.24, 0.78, 0.9].forEach((p, idx) => {
           const px = this.w * p;
@@ -1597,8 +1711,8 @@
           ctx.fill();
         });
 
-        // Bright Snowy Ground
-        ctx.fillStyle = '#e0f2fe';
+        // Snowy Ground
+        ctx.fillStyle = "#e0f2fe";
         ctx.beginPath();
         ctx.ellipse(this.w * 0.5, gY + 34, this.w * 0.72, 52, 0, 0, Math.PI * 2);
         ctx.fill();
@@ -1614,7 +1728,7 @@
 
         if (this.moodTimer > 0) {
           this.moodTimer--;
-          if (this.moodTimer === 0) this.mood = 'happy';
+          if (this.moodTimer === 0) this.mood = "happy";
         }
         this.blinkTimer--;
         if (this.blinkTimer <= 0) {
@@ -1657,13 +1771,13 @@
           this.drawFacetedIceBall(ctx, rx, ry, 6 + t * 24, t * 8);
           if (t >= 1) {
             this.returnBall = null;
-            this.glassCrackAlpha = 0.92;
+            this.frostSplatAlpha = 0.92;
             audioEngine.playIceCrunch(true);
           }
         }
-        if (this.glassCrackAlpha > 0) {
-          this.glassCrackAlpha = Math.max(0, this.glassCrackAlpha - 0.008);
-          this.drawGlassCrack(ctx);
+        if (this.frostSplatAlpha > 0) {
+          this.frostSplatAlpha = Math.max(0, this.frostSplatAlpha - 0.008);
+          this.drawFrostSplat(ctx);
         }
 
         this.particles = this.particles.filter((p) => {
@@ -1681,21 +1795,21 @@
     };
 
     /* ---------------------------------------------------------------------
-       5. BACKGROUND SNOWFALL CANVAS
+       6. BACKGROUND SNOWFALL CANVAS
        --------------------------------------------------------------------- */
-    const snowCanvas = document.getElementById('snowCanvas');
-    const snowCtx = snowCanvas.getContext('2d');
+    const snowCanvas = document.getElementById("snowCanvas");
+    const snowCtx = snowCanvas.getContext("2d");
     let snowEnabled = true;
     let snowflakes = [];
 
     function resizeSnow() {
       snowCanvas.width = window.innerWidth;
       snowCanvas.height = window.innerHeight;
-      snowflakes = Array.from({ length: 42 }, () => ({
+      snowflakes = Array.from({ length: 44 }, () => ({
         x: Math.random() * snowCanvas.width,
         y: Math.random() * snowCanvas.height,
-        r: Math.random() * 2.2 + 1.3,
-        vy: Math.random() * 0.7 + 0.45,
+        r: Math.random() * 2.2 + 1.2,
+        vy: Math.random() * 0.7 + 0.4,
         vx: (Math.random() - 0.5) * 0.35
       }));
     }
@@ -1703,7 +1817,7 @@
     function tickSnow() {
       if (snowEnabled && !document.hidden) {
         snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-        snowCtx.fillStyle = 'rgba(255, 253, 247, 0.85)';
+        snowCtx.fillStyle = "rgba(255, 253, 247, 0.85)";
         snowCtx.beginPath();
         for (let i = 0; i < snowflakes.length; i++) {
           const f = snowflakes[i];
@@ -1719,52 +1833,70 @@
     }
 
     /* ---------------------------------------------------------------------
-       6. VIEW ROUTING, TREE, NOTEBOOK & JOBRO SHOWCASE
+       7. VIEW STATE, TREE, NOTEBOOK & VIP REVEAL
        --------------------------------------------------------------------- */
-    function setViewMode(mode) {
-      state.viewMode = mode;
-      const isVip = mode === 'vip';
-      document.getElementById('viewFriendMode').classList.toggle('hidden', isVip);
-      document.getElementById('viewVipReveal').classList.toggle('hidden', !isVip);
-      renderTree();
+    function syncVaultUI() {
+      const unlocked = isVaultUnlocked();
+      document.getElementById("vipPreviewBanner").classList.toggle("hidden", !state.vipPreview);
+      document.getElementById("vipRevealSection").classList.toggle("hidden", !unlocked);
+      document.getElementById("vipRevealSection").classList.toggle("flex", unlocked);
+      document.getElementById("vipNotebookBtnWrap").classList.toggle("hidden", !unlocked);
+
+      const badge = document.getElementById("treeStatusBadge");
+      const sub = document.getElementById("treeSubtitle");
+      if (unlocked) {
+        badge.textContent = "Birthday Vault Unlocked";
+        badge.className = "inline-block px-3 py-0.5 rounded-full bg-[#059669] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1";
+        sub.textContent = "Tap any glowing ornament on the tree to read that friend's birthday letter, photo, and voice note.";
+      } else {
+        badge.textContent = "Vault Sealed Until Dec 25 Midnight";
+        badge.className = "inline-block px-3 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1";
+        sub.textContent = "Everyone can see the ornaments and names hanging on the tree. Letters, photos, and voice notes remain locked until December 25 midnight IST.";
+      }
+
+      const toggleBtn = document.getElementById("toggleVipPreviewBtn");
+      if (toggleBtn) {
+        toggleBtn.textContent = state.vipPreview ? "Exit VIP Preview" : "Preview VIP / Dec 25 Vault";
+      }
     }
 
     function updateCountdown() {
-      const target = new Date('2026-12-25T00:00:00+05:30').getTime();
-      const diff = Math.max(0, target - Date.now());
-      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-      document.getElementById('cdMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-      document.getElementById('cdSecs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      const diff = Math.max(0, UNLOCK_TIMESTAMP - Date.now());
+      document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      if (diff === 0) syncVaultUI();
     }
 
     function buildOrnamentSvgMarkup(styleId, size = 26) {
       const st = ORNAMENT_STYLES.find((o) => o.id === styleId) || ORNAMENT_STYLES[0];
-      if (st.shape === 'star') {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><polygon points="16,2 20,11 30,12 22.5,19 24.5,29 16,24 7.5,29 9.5,19 2,12 12,11" fill="${st.color}" stroke="#fffdf7" stroke-width="1.5"/></svg>`;
+      if (st.shape === "star") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><polygon points="16,2 20,11 30,12 22.5,19 24.5,29 16,24 7.5,29 9.5,19 2,12 12,11" fill="${st.color}" stroke="${st.accent}" stroke-width="1.5"/></svg>`;
       }
-      if (st.shape === 'diamond') {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><polygon points="16,2 28,16 16,30 4,16" fill="${st.color}" stroke="#fffdf7" stroke-width="1.5"/></svg>`;
+      if (st.shape === "diamond") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><polygon points="16,2 28,16 16,30 4,16" fill="${st.color}" stroke="${st.accent}" stroke-width="1.5"/></svg>`;
       }
-      if (st.shape === 'heart') {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><path d="M16 28C16 28 4 20.5 4 11.5C4 7.5 7.2 4.5 11 4.5C13.4 4.5 15.2 5.8 16 7.5C16.8 5.8 18.6 4.5 21 4.5C24.8 4.5 28 7.5 28 11.5C28 20.5 16 28 16 28Z" fill="${st.color}" stroke="#fffdf7" stroke-width="1.5"/></svg>`;
+      if (st.shape === "heart") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><path d="M16 28C16 28 4 20.5 4 11.5C4 7.5 7.2 4.5 11 4.5C13.4 4.5 15.2 5.8 16 7.5C16.8 5.8 18.6 4.5 21 4.5C24.8 4.5 28 7.5 28 11.5C28 20.5 16 28 16 28Z" fill="${st.color}" stroke="${st.accent}" stroke-width="1.5"/></svg>`;
       }
-      return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><rect x="12" y="2" width="8" height="4" rx="1" fill="#ffd166"/><circle cx="16" cy="18" r="11" fill="${st.color}" stroke="#fffdf7" stroke-width="1.5"/></svg>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><rect x="12" y="2" width="8" height="4" rx="1" fill="#ffd166"/><circle cx="16" cy="18" r="11" fill="${st.color}" stroke="${st.accent}" stroke-width="1.5"/></svg>`;
     }
 
     function renderOrnamentStyleSelector() {
-      const grid = document.getElementById('fOrnamentStyleGrid');
-      grid.innerHTML = '';
+      const grid = document.getElementById("fOrnamentStyleGrid");
+      grid.innerHTML = "";
       ORNAMENT_STYLES.forEach((st) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        const active = state.fOrnStyle === st.id && !state.fCustomOrnPng;
-        btn.className = `flex flex-col items-center justify-center p-2 rounded-xl border-2 transition-all ${active ? 'border-[#e11d48] bg-rose-50 scale-105' : 'border-slate-200 bg-white'}`;
-        btn.innerHTML = `${buildOrnamentSvgMarkup(st.id, 26)}<span class="text-[9px] font-bold text-slate-700 mt-1 truncate w-full text-center">${st.label.split(' ')[0]}</span>`;
-        btn.addEventListener('click', () => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = state.fOrnStyle === st.id && !state.fCustomOrnData;
+        btn.className = `flex flex-col items-center justify-center p-2 rounded-xl border-2 transition-all ${active ? "border-[#e11d48] bg-rose-50 scale-105" : "border-slate-200 bg-white"}`;
+        btn.innerHTML = `${buildOrnamentSvgMarkup(st.id, 24)}<span class="text-[9px] font-bold text-slate-700 mt-1 truncate w-full text-center">${st.label.split(" ")[0]}</span>`;
+        btn.addEventListener("click", () => {
           state.fOrnStyle = st.id;
-          state.fCustomOrnPng = '';
-          document.getElementById('fClearOrnPngBtn').classList.add('hidden');
+          state.fCustomOrnData = "";
+          document.getElementById("fClearOrnImgBtn").classList.add("hidden");
+          document.getElementById("fOrnPreviewNote").classList.add("hidden");
           renderOrnamentStyleSelector();
           updatePayloadMeter();
         });
@@ -1774,61 +1906,153 @@
 
     function renderTree() {
       const count = state.wishes.length;
-      document.getElementById('wishCounterLine').textContent =
-        count === 1 ? '1 friend has hung an ornament on the tree so far.' : `${count} friends have hung ornaments on the tree so far.`;
-      document.getElementById('fbWishCount').textContent = String(count);
+      document.getElementById("wishCounterLine").textContent =
+        count === 1 ? "1 friend has hung an ornament on the tree so far." : `${count} friends have hung ornaments on the tree so far.`;
+      document.getElementById("fbWishCount").textContent = String(count);
 
-      const lights = document.getElementById('treeLightsLayer');
+      const lights = document.getElementById("treeLightsLayer");
       if (lights && !lights.children.length) {
-        const colors = ['#ffd166', '#fffdf7', '#ff6b8b', '#5eead4'];
+        const colors = ["#ffd166", "#fffdf7", "#ff6b8b", "#5eead4"];
         [[184, 152], [236, 156], [154, 218], [210, 210], [266, 222], [130, 282], [210, 278], [290, 286], [104, 348], [174, 344], [246, 344], [316, 350], [88, 412], [210, 416], [332, 412]].forEach(([x, y], i) => {
-          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', '4');
-          c.setAttribute('fill', colors[i % colors.length]);
-          c.setAttribute('class', 'fairy-dot');
+          const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "4");
+          c.setAttribute("fill", colors[i % colors.length]);
+          c.setAttribute("class", "fairy-dot");
           c.style.animationDelay = `${(i % 4) * 0.35}s`;
           lights.appendChild(c);
         });
       }
 
-      const layer = document.getElementById('treeOrnamentsLayer');
+      const layer = document.getElementById("treeOrnamentsLayer");
       if (!layer) return;
-      layer.innerHTML = '';
+      layer.innerHTML = "";
 
       state.wishes.forEach((w, idx) => {
         const pt = TREE_COORDS[idx % TREE_COORDS.length];
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
-        g.setAttribute('class', 'cursor-pointer');
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("transform", `translate(${pt.x}, ${pt.y})`);
+        g.setAttribute("class", "cursor-pointer");
 
-        const swing = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        swing.setAttribute('class', 'ornament-hang');
+        const swing = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        swing.setAttribute("class", "ornament-hang");
         swing.style.animationDelay = `${(idx % 4) * 0.45}s`;
 
         const st = ORNAMENT_STYLES.find((o) => o.id === w.ornamentStyle) || ORNAMENT_STYLES[0];
-        const body = w.customOrnamentDataUrl
-          ? `<image href="${w.customOrnamentDataUrl}" x="-15" y="-15" width="30" height="30" preserveAspectRatio="xMidYMid meet" />`
-          : `<rect x="-3.5" y="-14" width="7" height="3.5" rx="1" fill="#ffd166"/><circle cx="0" cy="0" r="11.5" fill="${w.ornamentColor || st.color}" stroke="#fffdf7" stroke-width="1.3"/>`;
+        const ornImg = w.customOrnamentDataUrl || "";
+        const body = ornImg
+          ? `<clipPath id="ornClip${idx}"><circle cx="0" cy="0" r="13"/></clipPath><circle cx="0" cy="0" r="14" fill="#ffd166"/><image href="${ornImg}" x="-13" y="-13" width="26" height="26" clip-path="url(#ornClip${idx})" preserveAspectRatio="xMidYMid slice" />`
+          : `<rect x="-3.5" y="-14" width="7" height="3.5" rx="1" fill="#ffd166"/><circle cx="0" cy="0" r="11.5" fill="${w.ornamentColor || st.color}" stroke="#fffdf7" stroke-width="1.4"/>`;
 
-        const label = w.name.length > 10 ? w.name.slice(0, 9) + '..' : w.name;
+        const senderName = w.name || "Friend";
+        const label = senderName.length > 10 ? senderName.slice(0, 9) + ".." : senderName;
         swing.innerHTML = `
           <line x1="0" y1="-18" x2="0" y2="-11" stroke="#ffd166" stroke-width="1.5" />
           ${body}
-          <rect x="-26" y="15" width="52" height="14" rx="4" fill="#fffdf7" stroke="#ffd166" stroke-width="1" />
-          <text x="0" y="25" text-anchor="middle" fill="#1f2937" font-size="8.5" font-weight="800">${escapeHtml(label)}</text>
+          <rect x="-28" y="15" width="56" height="15" rx="4" fill="#fffdf7" stroke="#ffd166" stroke-width="1" />
+          <text x="0" y="25.5" text-anchor="middle" fill="#1f2937" font-size="8.5" font-weight="800">${escapeHtml(label)}</text>
         `;
         g.appendChild(swing);
 
-        g.addEventListener('click', () => {
-          state.currentPageIdx = idx;
-          renderNotebookPage();
-          document.getElementById('notebookModal').classList.remove('hidden');
+        g.addEventListener("click", () => {
+          if (!isVaultUnlocked()) {
+            document.getElementById("sealedNoticeTitle").textContent = `Sealed by ${senderName}`;
+            document.getElementById("sealedNoticeText").textContent =
+              `Sealed by ${senderName} — Locked until December 25 midnight IST. Only Akansha can open this wish when the Birthday Vault unlocks.`;
+            document.getElementById("sealedNoticeModal").classList.remove("hidden");
+          } else {
+            openWishDetailModal(w);
+          }
         });
         layer.appendChild(g);
       });
     }
 
-    /* Manual 3D Page-Turning Notebook */
+    function openWishDetailModal(w) {
+      document.getElementById("wishDetailSender").textContent = w.name || "Friend";
+      document.getElementById("wishDetailMessage").textContent = w.message || "";
+
+      const photoWrap = document.getElementById("wishDetailPhotoWrap");
+      const photoEl = document.getElementById("wishDetailPhoto");
+      if (w.photoDataUrl) {
+        photoEl.src = w.photoDataUrl;
+        photoEl.onclick = () => openLightbox(w.photoDataUrl, `Memory from ${w.name}`);
+        photoWrap.classList.remove("hidden");
+      } else {
+        photoWrap.classList.add("hidden");
+      }
+
+      const voiceWrap = document.getElementById("wishDetailVoiceWrap");
+      const audioEl = document.getElementById("wishDetailAudio");
+      if (w.voiceNoteDataUrl) {
+        audioEl.src = w.voiceNoteDataUrl;
+        voiceWrap.classList.remove("hidden");
+      } else {
+        audioEl.pause();
+        audioEl.src = "";
+        voiceWrap.classList.add("hidden");
+      }
+
+      document.getElementById("wishDetailModal").classList.remove("hidden");
+    }
+
+    function renderVipJobroAndLetter() {
+      // Polaroid Gallery (7 items from JOBRO_MEMORIES)
+      const grid = document.getElementById("jobroPolaroidGrid");
+      grid.innerHTML = "";
+      const tilts = [-2.5, 2.2, -1.8, 2.5, -2.2, 1.8, -1.5];
+      JOBRO_MEMORIES.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = `polaroid-card cursor-pointer ${idx === 6 ? "col-span-2 max-w-[75%] mx-auto w-full" : ""}`;
+        card.style.transform = `rotate(${tilts[idx % tilts.length]}deg)`;
+        card.innerHTML = `
+          <img src="${item.file}" alt="${escapeHtml(item.tag)}" class="w-full h-36 sm:h-40 object-cover rounded-sm" onerror="this.src='https://placehold.co/400x320/1c2c6b/ffd166?text=${encodeURIComponent(item.tag)}'" />
+          <div class="mt-2 px-0.5">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#e11d48]">${escapeHtml(item.tag)}</div>
+            <p class="font-hand text-lg font-bold text-slate-800 leading-tight">${escapeHtml(item.caption)}</p>
+          </div>
+        `;
+        const imgEl = card.querySelector("img");
+        card.addEventListener("click", () => openLightbox(imgEl.src, `${item.tag} — ${item.caption}`));
+        grid.appendChild(card);
+      });
+
+      // Wax-Sealed Letter from AADITYA_LETTER
+      document.getElementById("letterEyebrow").textContent = AADITYA_LETTER.eyebrow;
+      document.getElementById("letterHeading").textContent = AADITYA_LETTER.heading;
+
+      const bannerImg = document.getElementById("letterBannerImg");
+      const bannerFallback = document.getElementById("letterBannerFallback");
+      let triedPng = false;
+      bannerImg.classList.remove("hidden");
+      bannerFallback.classList.add("hidden");
+      bannerImg.onerror = () => {
+        if (!triedPng && AADITYA_LETTER.bannerFallbackFile) {
+          triedPng = true;
+          bannerImg.src = AADITYA_LETTER.bannerFallbackFile;
+        } else {
+          bannerImg.onerror = null;
+          bannerImg.classList.add("hidden");
+          bannerFallback.classList.remove("hidden");
+        }
+      };
+      bannerImg.src = AADITYA_LETTER.bannerFile;
+      bannerImg.onclick = () => openLightbox(bannerImg.src, AADITYA_LETTER.heading);
+
+      const bodyEl = document.getElementById("letterBodyContent");
+      bodyEl.innerHTML = `
+        <p class="font-bold text-slate-900">${escapeHtml(AADITYA_LETTER.salutation)}</p>
+        ${AADITYA_LETTER.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+        <p class="pt-2">${escapeHtml(AADITYA_LETTER.signoff)}<br/><strong class="text-[#be123c]">${escapeHtml(AADITYA_LETTER.signature)}</strong></p>
+      `;
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption || "";
+      document.getElementById("photoLightbox").classList.remove("hidden");
+    }
+
+    /* 3D Page-Turning Notebook */
     function buildNotebookPageHtml(w) {
       if (!w) {
         return `<div class="h-full flex flex-col items-center justify-center text-center p-4 space-y-2"><p class="font-display text-lg text-[#e11d48]">Notebook Ready</p><p class="text-xs text-slate-600">Wishes from friends will appear here as soon as ornaments are hung.</p></div>`;
@@ -1840,8 +2064,8 @@
             <p class="text-[11px] font-bold text-slate-500">Birthday Wish for Akansha</p>
           </div>
           <p class="font-hand text-[23px] leading-[28px] text-slate-800 whitespace-pre-line">${escapeHtml(w.message)}</p>
-          ${w.photoDataUrl ? `<img data-src="${w.photoDataUrl}" data-cap="Memory from ${escapeHtml(w.name)}" src="${w.photoDataUrl}" class="nb-photo w-full h-40 object-cover rounded-xl border-2 border-[#ffd166] cursor-pointer" alt="Memory" />` : ''}
-          ${w.voiceNoteDataUrl ? `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2"><div class="text-[11px] font-extrabold text-emerald-700 mb-1">Voice Note</div><audio controls class="w-full h-8" src="${w.voiceNoteDataUrl}"></audio></div>` : ''}
+          ${w.photoDataUrl ? `<img data-src="${w.photoDataUrl}" data-cap="Memory from ${escapeHtml(w.name)}" src="${w.photoDataUrl}" class="nb-photo w-full h-40 object-cover rounded-xl border-2 border-[#ffd166] cursor-pointer" alt="Memory" />` : ""}
+          ${w.voiceNoteDataUrl ? `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2"><div class="text-[11px] font-extrabold text-emerald-700 mb-1">Voice Note</div><audio controls class="w-full h-8" src="${w.voiceNoteDataUrl}"></audio></div>` : ""}
         </div>
       `;
     }
@@ -1849,168 +2073,141 @@
     function renderNotebookPage() {
       const list = state.wishes;
       const idx = state.currentPageIdx;
-      const front = document.getElementById('notebookFrontFace');
-      const under = document.getElementById('notebookUnderPage');
-      const topSheet = document.getElementById('notebookTopPage');
-      topSheet.style.transition = 'none';
-      topSheet.style.transform = 'rotateY(0deg)';
+      const front = document.getElementById("notebookFrontFace");
+      const under = document.getElementById("notebookUnderPage");
+      const topSheet = document.getElementById("notebookTopPage");
+      topSheet.style.transition = "none";
+      topSheet.style.transform = "rotateY(0deg)";
       front.innerHTML = buildNotebookPageHtml(list[idx]);
       under.innerHTML = idx + 1 < list.length
         ? buildNotebookPageHtml(list[idx + 1])
         : '<div class="h-full flex items-center justify-center font-display text-rose-300">End of Notebook</div>';
-      document.getElementById('pageNumberLabel').textContent = list.length ? `Page ${idx + 1} of ${list.length}` : 'Page 0 of 0';
+      document.getElementById("pageNumberLabel").textContent = list.length ? `Page ${idx + 1} of ${list.length}` : "Page 0 of 0";
 
-      front.querySelectorAll('.nb-photo').forEach((img) => {
-        img.addEventListener('click', () => openLightbox(img.dataset.src, img.dataset.cap));
+      front.querySelectorAll(".nb-photo").forEach((img) => {
+        img.addEventListener("click", () => openLightbox(img.dataset.src, img.dataset.cap));
       });
     }
 
     function flipNotebookPage(dir) {
       const total = state.wishes.length;
-      const topSheet = document.getElementById('notebookTopPage');
-      if (dir === 'next' && state.currentPageIdx < total - 1) {
-        topSheet.style.transition = 'transform 0.4s ease-out';
-        topSheet.style.transform = 'rotateY(-180deg)';
+      const topSheet = document.getElementById("notebookTopPage");
+      if (dir === "next" && state.currentPageIdx < total - 1) {
+        topSheet.style.transition = "transform 0.4s ease-out";
+        topSheet.style.transform = "rotateY(-180deg)";
         setTimeout(() => { state.currentPageIdx++; renderNotebookPage(); }, 400);
-      } else if (dir === 'prev' && state.currentPageIdx > 0) {
+      } else if (dir === "prev" && state.currentPageIdx > 0) {
         state.currentPageIdx--;
         renderNotebookPage();
-        topSheet.style.transition = 'none';
-        topSheet.style.transform = 'rotateY(-180deg)';
+        topSheet.style.transition = "none";
+        topSheet.style.transform = "rotateY(-180deg)";
         requestAnimationFrame(() => {
-          topSheet.style.transition = 'transform 0.4s ease-out';
-          topSheet.style.transform = 'rotateY(0deg)';
+          topSheet.style.transition = "transform 0.4s ease-out";
+          topSheet.style.transform = "rotateY(0deg)";
         });
       }
     }
 
-    /* Aaditya's 7-Item Best Jobro Showcase */
-    function openJobroShowcase() {
-      const container = document.getElementById('jobroShowcaseContainer');
-      container.innerHTML = '';
-
-      // Item 1: 3D Flip Gold-Foil Collector Card
-      const cardItem = JOBRO_ITEMS[0];
-      const cardScene = document.createElement('div');
-      cardScene.className = 'flip-card-scene cursor-pointer';
-      cardScene.innerHTML = `
-        <div class="flip-card-inner">
-          <div class="flip-card-face jobro-gold-card rounded-3xl p-4 sm:p-5">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider">${escapeHtml(cardItem.title)}</span>
-              <span class="text-xs font-extrabold text-[#b45309]">Tap to Flip</span>
-            </div>
-            <div class="rounded-2xl overflow-hidden border-2 border-[#ffd166] bg-[#0f1e45]">
-              <img src="${cardItem.src}" alt="Collector Card" class="w-full h-56 object-cover" onerror="this.src='https://placehold.co/600x400/e11d48/fffdf7?text=Best+Jobro+Card'" />
-            </div>
-            <div class="pt-3 flex items-center justify-between">
-              <h3 class="font-display text-lg text-slate-900">${escapeHtml(cardItem.caption)}</h3>
-              <button type="button" class="zoom-btn px-2.5 py-1 rounded-lg bg-[#e11d48] text-white text-[10px] font-extrabold">Zoom</button>
-            </div>
-          </div>
-          <div class="flip-card-face flip-card-back jobro-gold-card rounded-3xl p-6 flex flex-col items-center justify-center text-center space-y-3">
-            <span class="px-3 py-1 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider">Birthday Dedication</span>
-            <p class="font-hand text-2xl sm:text-3xl text-slate-900 leading-relaxed">${escapeHtml(cardItem.backMessage)}</p>
-            <span class="text-xs font-extrabold text-[#b45309]">Tap again to flip back</span>
-          </div>
-        </div>
-      `;
-      const img1 = cardScene.querySelector('img');
-      cardScene.querySelector('.zoom-btn').addEventListener('click', (e) => { e.stopPropagation(); openLightbox(img1.src, cardItem.title); });
-      cardScene.addEventListener('click', () => cardScene.classList.toggle('is-flipped'));
-      container.appendChild(cardScene);
-
-      // Item 2: Wax-Sealed Letter
-      const letterItem = JOBRO_ITEMS[1];
-      const letterWrap = document.createElement('div');
-      letterWrap.className = 'ivory-card rounded-3xl p-5 shadow-xl space-y-3';
-      letterWrap.innerHTML = `
-        <div class="flex items-center justify-between border-b border-rose-200 pb-2.5">
-          <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#e11d48]">Wax-Sealed Letter</span>
-            <h3 class="font-display text-lg text-slate-900">${escapeHtml(letterItem.title)}</h3>
-          </div>
-          <button type="button" class="open-seal-btn px-3 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166]">
-            Open Seal
-          </button>
-        </div>
-        <div class="letter-body hidden space-y-3">
-          <img src="${letterItem.src}" alt="Birthday Letter Photo" class="letter-img w-full h-44 object-cover rounded-xl border-2 border-amber-200 cursor-pointer" />
-          <p class="font-hand text-[23px] leading-[29px] text-slate-800 whitespace-pre-line">${escapeHtml(letterItem.body)}</p>
-        </div>
-      `;
-      const lImg = letterWrap.querySelector('.letter-img');
-      let retried = false;
-      lImg.onerror = () => {
-        if (!retried && letterItem.retrySrc) { retried = true; lImg.src = letterItem.retrySrc; }
-        else { lImg.onerror = null; lImg.src = 'https://placehold.co/600x400/059669/fffdf7?text=Birthday+Letter'; }
-      };
-      lImg.addEventListener('click', () => openLightbox(lImg.src, letterItem.title));
-      const sealBtn = letterWrap.querySelector('.open-seal-btn');
-      const lBody = letterWrap.querySelector('.letter-body');
-      sealBtn.addEventListener('click', () => {
-        const opened = !lBody.classList.contains('hidden');
-        lBody.classList.toggle('hidden', opened);
-        sealBtn.textContent = opened ? 'Open Seal' : 'Fold Letter';
-      });
-      container.appendChild(letterWrap);
-
-      // Items 3-7: Five Popping Polaroid Memory Cards
-      const grid = document.createElement('div');
-      grid.className = 'grid grid-cols-2 gap-3.5 pt-1';
-      JOBRO_ITEMS.slice(2).forEach((item, idx) => {
-        const frame = document.createElement('div');
-        frame.className = `polaroid-card cursor-pointer ${idx === 4 ? 'col-span-2 max-w-[75%] mx-auto w-full' : ''}`;
-        frame.style.transform = `rotate(${item.tilt}deg)`;
-        frame.innerHTML = `
-          <img src="${item.src}" alt="${escapeHtml(item.caption)}" class="w-full h-36 object-cover rounded-sm" onerror="this.src='https://placehold.co/400x320/1e3a8a/fffdf7?text=Memory+Photo'" />
-          <p class="font-hand text-lg font-bold text-slate-800 leading-tight mt-2">${escapeHtml(item.caption)}</p>
-        `;
-        const im = frame.querySelector('img');
-        frame.addEventListener('click', () => openLightbox(im.src, item.caption));
-        grid.appendChild(frame);
-      });
-      container.appendChild(grid);
-
-      document.getElementById('jobroModal').classList.remove('hidden');
-    }
-
-    function openLightbox(src, caption) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxCaption').textContent = caption || '';
-      document.getElementById('photoLightbox').classList.remove('hidden');
-    }
-
     /* ---------------------------------------------------------------------
-       7. DEVELOPER MASTER CONTROL: LIVE SONG ORDER FIXER & MODERATION
+       8. MASTER CONTROL: MODERATION & LIVE SONG ORDER FIXER
        --------------------------------------------------------------------- */
+    function renderMasterModeration() {
+      const box = document.getElementById("masterSubmissionsList");
+      if (!box) return;
+      box.innerHTML = "";
+      if (!state.wishes.length) {
+        box.innerHTML = '<p class="text-xs text-[#e0f2fe]/70">No submitted wishes yet.</p>';
+        return;
+      }
+
+      state.wishes.forEach((w) => {
+        const dt = w.createdAt ? new Date(w.createdAt).toLocaleString() : "Just now";
+        const isTest = Boolean(w.isTestWrite);
+        const row = document.createElement("div");
+        row.className = "bg-[#0f183b] p-3 rounded-xl border border-white/15 space-y-2";
+        row.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              ${w.customOrnamentDataUrl
+                ? `<img src="${w.customOrnamentDataUrl}" class="w-8 h-8 rounded-full object-cover border border-[#ffd166] shrink-0 mt-0.5" alt="" />`
+                : `<div class="shrink-0 mt-0.5">${buildOrnamentSvgMarkup(w.ornamentStyle, 26)}</div>`}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-extrabold text-[#ffd166]">${escapeHtml(w.name || "Friend")}</span>
+                  ${isTest ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300 text-[9px] font-extrabold">TEST WRITE</span>' : ""}
+                </div>
+                <div class="text-[10px] text-[#e0f2fe]/60">${escapeHtml(dt)}</div>
+                <p class="text-[11px] text-[#e0f2fe]/90 mt-1 whitespace-pre-line break-words">${escapeHtml(w.message || "")}</p>
+              </div>
+            </div>
+            <button type="button" class="del-wish-btn px-2.5 py-1 rounded-lg bg-[#e11d48] text-white text-[10px] font-extrabold shrink-0">Delete</button>
+          </div>
+          ${w.photoDataUrl ? `<img src="${w.photoDataUrl}" class="mod-photo w-20 h-20 rounded-lg object-cover border border-[#ffd166] cursor-pointer" alt="Uploaded photo" />` : ""}
+          ${w.voiceNoteDataUrl ? `<audio controls class="w-full h-8" src="${w.voiceNoteDataUrl}"></audio>` : ""}
+        `;
+
+        const modImg = row.querySelector(".mod-photo");
+        if (modImg) {
+          modImg.addEventListener("click", () => openLightbox(w.photoDataUrl, `Photo from ${w.name}`));
+        }
+        row.querySelector(".del-wish-btn").addEventListener("click", async (e) => {
+          const btn = e.currentTarget;
+          btn.disabled = true;
+          btn.textContent = "Deleting...";
+          try {
+            await db.collection("wishes").doc(w.id).delete();
+            showToast("Wish permanently deleted.");
+          } catch (err) {
+            btn.disabled = false;
+            btn.textContent = "Delete";
+            showToast(`Delete failed: ${err.message}`);
+          }
+        });
+        box.appendChild(row);
+      });
+    }
+
     function renderSongOrderFixer() {
-      const box = document.getElementById('songOrderFixerRows');
-      box.innerHTML = '';
+      const box = document.getElementById("songOrderFixerRows");
+      if (!box) return;
+      box.innerHTML = "";
       state.playlist.forEach((track, idx) => {
-        const row = document.createElement('div');
-        row.className = 'bg-[#0f1e45] p-2.5 rounded-xl border border-white/15 space-y-1.5';
+        const isPreviewing = state.adminPreviewIdx === idx && !adminPreviewAudioEl.paused;
+        const row = document.createElement("div");
+        row.className = "bg-[#0f183b] p-2.5 rounded-xl border border-white/15 space-y-1.5";
         const options = DEFAULT_PLAYLIST.map((p, pIdx) => {
-          const sel = p.title === track.title ? 'selected' : '';
+          const sel = p.title === track.title ? "selected" : "";
           return `<option value="${pIdx}" ${sel}>${escapeHtml(p.title)} — ${escapeHtml(p.artist)}</option>`;
-        }).join('');
+        }).join("");
 
         row.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-[#ffd166]">song${idx + 1}.mp3</span>
-            <button type="button" class="preview-mp3-btn px-2.5 py-1 rounded-lg bg-[#5eead4] text-[#0f1e45] text-[10px] font-extrabold">
-              Preview Audio
+            <span class="text-xs font-extrabold text-[#ffd166]">${escapeHtml(track.file)}</span>
+            <button type="button" class="preview-mp3-btn px-2.5 py-1 rounded-lg ${isPreviewing ? "bg-[#e11d48] text-white" : "bg-[#5eead4] text-[#111c48]"} text-[10px] font-extrabold">
+              ${isPreviewing ? "Stop Preview" : "Preview Audio"}
             </button>
           </div>
-          <select class="song-select w-full rounded-lg bg-[#1a2f63] border border-white/20 px-2.5 py-1.5 text-xs text-white">
+          <select class="song-select w-full rounded-lg bg-[#1c2c6b] border border-white/20 px-2.5 py-1.5 text-xs text-white">
             ${options}
           </select>
         `;
-        row.querySelector('.preview-mp3-btn').addEventListener('click', () => {
-          audioEngine.selectTrack(idx, true);
-          showToast(`Playing song${idx + 1}.mp3`);
+
+        row.querySelector(".preview-mp3-btn").addEventListener("click", () => {
+          if (state.adminPreviewIdx === idx && !adminPreviewAudioEl.paused) {
+            adminPreviewAudioEl.pause();
+            state.adminPreviewIdx = -1;
+          } else {
+            cassetteAudioEl.pause();
+            audioEngine.playing = false;
+            renderCassetteDeck();
+            adminPreviewAudioEl.src = track.file;
+            state.adminPreviewIdx = idx;
+            adminPreviewAudioEl.play().catch(() => showToast(`Could not play ${track.file}`));
+          }
+          renderSongOrderFixer();
         });
-        row.querySelector('.song-select').addEventListener('change', (e) => {
+
+        row.querySelector(".song-select").addEventListener("change", (e) => {
           const p = DEFAULT_PLAYLIST[Number(e.target.value)];
           state.playlist[idx].title = p.title;
           state.playlist[idx].artist = p.artist;
@@ -2020,99 +2217,13 @@
       });
     }
 
-    function renderMasterModeration() {
-      const box = document.getElementById('masterSubmissionsList');
-      box.innerHTML = '';
-      if (!state.wishes.length) {
-        box.innerHTML = '<p class="text-xs text-[#e0f2fe]/70">No submitted wishes yet.</p>';
-        return;
-      }
-      state.wishes.forEach((w) => {
-        const row = document.createElement('div');
-        row.className = 'bg-[#0f1e45] p-3 rounded-xl border border-white/15 space-y-2';
-        row.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0 flex-1">
-              ${w.photoDataUrl ? `<img src="${w.photoDataUrl}" class="w-10 h-10 rounded-lg object-cover border border-[#ffd166] shrink-0" alt="" />` : ''}
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-extrabold text-[#ffd166] truncate">${escapeHtml(w.name)}</div>
-                <div class="text-[11px] text-[#e0f2fe]/85 truncate">${escapeHtml(w.message)}</div>
-              </div>
-            </div>
-            <button type="button" class="del-wish-btn px-2.5 py-1 rounded-lg bg-[#e11d48] text-white text-[10px] font-extrabold shrink-0">Delete</button>
-          </div>
-          ${w.voiceNoteDataUrl ? `<audio controls class="w-full h-7" src="${w.voiceNoteDataUrl}"></audio>` : ''}
-        `;
-        row.querySelector('.del-wish-btn').addEventListener('click', async () => {
-          if (fbApi && fbDb) {
-            await fbApi.deleteDoc(fbApi.doc(fbDb, 'wishes', w.id));
-            showToast('Wish deleted from cloud.');
-          }
-        });
-        box.appendChild(row);
-      });
-    }
-
-    /* ---------------------------------------------------------------------
-       8. FIREBASE MODULAR SDK v10 INITIALIZATION
-       --------------------------------------------------------------------- */
-    let fbApi = null;
-    let fbDb = null;
-
-    function setCloudBadge(text, online) {
-      const el = document.getElementById('fbStatusBadge');
-      el.textContent = text;
-      el.className = online
-        ? 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300'
-        : 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300';
-    }
-
-    async function initFirebase() {
-      try {
-        const [appMod, authMod, fsMod] = await Promise.all([
-          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
-          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
-          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
-        ]);
-
-        const app = appMod.initializeApp(firebaseConfig);
-        const auth = authMod.getAuth(app);
-        const db = fsMod.getFirestore(app);
-        await authMod.signInAnonymously(auth);
-
-        fbApi = fsMod;
-        fbDb = db;
-        setCloudBadge('Connected (Cloud Sync)', true);
-
-        fsMod.onSnapshot(fsMod.collection(db, 'wishes'), (snap) => {
-          const items = [];
-          snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
-          items.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-          state.wishes = items;
-          renderTree();
-          renderMasterModeration();
-        });
-
-        fsMod.onSnapshot(fsMod.doc(db, 'settings', 'trackOrder_v2'), (snap) => {
-          if (snap.exists() && Array.isArray(snap.data().tracks) && snap.data().tracks.length === 6) {
-            state.playlist = snap.data().tracks;
-            renderCassetteDeck();
-            renderSongOrderFixer();
-          }
-        });
-      } catch (err) {
-        console.warn('Firebase offline fallback:', err);
-        setCloudBadge('Offline Mode', false);
-      }
-    }
-
     /* ---------------------------------------------------------------------
        9. EVENT WIRING & BOOT
        --------------------------------------------------------------------- */
     function bindEvents() {
-      // 5-tap Moon Trigger within 4 seconds
+      // 5-tap Moon Trigger within 4s -> PIN 2512
       let moonTaps = 0, moonTimer = null;
-      document.getElementById('moonTrigger').addEventListener('click', () => {
+      document.getElementById("moonTrigger").addEventListener("click", () => {
         moonTaps++;
         clearTimeout(moonTimer);
         moonTimer = setTimeout(() => { moonTaps = 0; }, 4000);
@@ -2121,88 +2232,106 @@
           if (state.masterUnlocked) {
             renderSongOrderFixer();
             renderMasterModeration();
-            document.getElementById('masterControlModal').classList.remove('hidden');
+            document.getElementById("masterControlModal").classList.remove("hidden");
           } else {
-            document.getElementById('masterPinInput').value = '';
-            document.getElementById('masterPinModal').classList.remove('hidden');
+            document.getElementById("masterPinInput").value = "";
+            document.getElementById("pinErrorMsg").classList.add("hidden");
+            document.getElementById("masterPinModal").classList.remove("hidden");
           }
         }
       });
 
       // Cassette Deck
-      document.getElementById('cassettePlayBtn').addEventListener('click', () => audioEngine.togglePlay());
-      document.getElementById('cassettePrevBtn').addEventListener('click', () => audioEngine.selectTrack(state.currentTrackIdx - 1, true));
-      document.getElementById('cassetteNextBtn').addEventListener('click', () => audioEngine.selectTrack(state.currentTrackIdx + 1, true));
-      document.getElementById('toggleMixtapeDrawerBtn').addEventListener('click', () => document.getElementById('mixtapeDrawer').classList.toggle('hidden'));
-      document.getElementById('cassetteScrubber').addEventListener('input', (e) => {
+      document.getElementById("cassettePlayBtn").addEventListener("click", () => audioEngine.togglePlay());
+      document.getElementById("cassettePrevBtn").addEventListener("click", () => audioEngine.selectTrack(state.currentTrackIdx - 1, true));
+      document.getElementById("cassetteNextBtn").addEventListener("click", () => audioEngine.selectTrack(state.currentTrackIdx + 1, true));
+      document.getElementById("toggleMixtapeDrawerBtn").addEventListener("click", () => document.getElementById("mixtapeDrawer").classList.toggle("hidden"));
+      document.getElementById("cassetteScrubber").addEventListener("input", (e) => {
         const pct = Number(e.target.value) / 100;
         if (cassetteAudioEl.duration && !isNaN(cassetteAudioEl.duration)) {
           cassetteAudioEl.currentTime = pct * cassetteAudioEl.duration;
         }
       });
-      document.getElementById('hearthBtn').addEventListener('click', (e) => {
+      document.getElementById("hearthBtn").addEventListener("click", (e) => {
         const on = audioEngine.toggleHearth();
-        e.currentTarget.classList.toggle('bg-[#e11d48]', on);
-        e.currentTarget.classList.toggle('bg-white/15', !on);
+        e.currentTarget.classList.toggle("bg-[#e11d48]", on);
+        e.currentTarget.classList.toggle("bg-white/15", !on);
       });
-      document.getElementById('snowToggleBtn').addEventListener('click', () => {
+      document.getElementById("snowToggleBtn").addEventListener("click", () => {
         snowEnabled = !snowEnabled;
-        document.getElementById('snowModeLabel').textContent = snowEnabled ? 'Snow On' : 'Snow Off';
+        document.getElementById("snowModeLabel").textContent = snowEnabled ? "Snow On" : "Snow Off";
         if (!snowEnabled) snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
       });
 
-      // Snowman Arena Buttons
-      document.getElementById('throwIceBallBtn').addEventListener('click', () => snowmanGame.launchRandomAtSnowman());
-      document.getElementById('rapidFlurryBtn').addEventListener('click', () => snowmanGame.launchRapidFlurry());
-      document.getElementById('resetSnowmanBtn').addEventListener('click', () => snowmanGame.reset());
+      // Snowman Game Controls
+      document.getElementById("throwIceBallBtn").addEventListener("click", () => snowmanGame.launchRandomAtSnowman());
+      document.getElementById("rapidFlurryBtn").addEventListener("click", () => snowmanGame.launchRapidFlurry());
+      document.getElementById("resetSnowmanBtn").addEventListener("click", () => snowmanGame.reset());
+
+      // Wax-Sealed Letter Controls
+      document.getElementById("breakSealBtn").addEventListener("click", () => {
+        document.getElementById("letterFoldedState").classList.add("hidden");
+        document.getElementById("letterUnfoldedState").classList.remove("hidden");
+        document.getElementById("toggleLetterSealBtn").classList.remove("hidden");
+      });
+      document.getElementById("toggleLetterSealBtn").addEventListener("click", () => {
+        document.getElementById("letterUnfoldedState").classList.add("hidden");
+        document.getElementById("toggleLetterSealBtn").classList.add("hidden");
+        document.getElementById("letterFoldedState").classList.remove("hidden");
+      });
 
       // Tutorial Accordion
-      document.getElementById('toggleTutorialBtn').addEventListener('click', () => {
-        const panel = document.getElementById('tutorialAccordion');
-        const chev = document.getElementById('tutorialChevron');
-        const isHidden = panel.classList.toggle('hidden');
-        chev.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      document.getElementById("toggleTutorialBtn").addEventListener("click", () => {
+        const panel = document.getElementById("tutorialAccordion");
+        const chev = document.getElementById("tutorialChevron");
+        const isHidden = panel.classList.toggle("hidden");
+        chev.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
       });
 
-      // Live Payload Meter Updates on Text Input
-      document.getElementById('fName').addEventListener('input', updatePayloadMeter);
-      document.getElementById('fMessage').addEventListener('input', updatePayloadMeter);
+      // Friend Form Inputs & Live Payload Gauge
+      document.getElementById("fName").addEventListener("input", updatePayloadMeter);
+      document.getElementById("fMessage").addEventListener("input", updatePayloadMeter);
 
-      // Custom PNG Ornament & Auto-Compressed Photo
-      document.getElementById('fUploadOrnPng').addEventListener('change', async (e) => {
+      document.getElementById("fUploadOrnImg").addEventListener("change", async (e) => {
         const f = e.target.files[0];
         if (!f) return;
-        state.fCustomOrnPng = await compressPngOrnament(f, 180);
-        document.getElementById('fClearOrnPngBtn').classList.remove('hidden');
+        state.fCustomOrnData = await compressCircularOrnament(f, 128);
+        document.getElementById("fClearOrnImgBtn").classList.remove("hidden");
+        const note = document.getElementById("fOrnPreviewNote");
+        note.textContent = `Custom ornament ready (~${Math.round(state.fCustomOrnData.length / 1024)} KB)`;
+        note.classList.remove("hidden");
         renderOrnamentStyleSelector();
         updatePayloadMeter();
       });
-      document.getElementById('fClearOrnPngBtn').addEventListener('click', () => {
-        state.fCustomOrnPng = '';
-        document.getElementById('fClearOrnPngBtn').classList.add('hidden');
+      document.getElementById("fClearOrnImgBtn").addEventListener("click", () => {
+        state.fCustomOrnData = "";
+        document.getElementById("fUploadOrnImg").value = "";
+        document.getElementById("fClearOrnImgBtn").classList.add("hidden");
+        document.getElementById("fOrnPreviewNote").classList.add("hidden");
         renderOrnamentStyleSelector();
         updatePayloadMeter();
       });
 
-      document.getElementById('fPhotoInput').addEventListener('change', async (e) => {
+      document.getElementById("fPhotoInput").addEventListener("change", async (e) => {
         const f = e.target.files[0];
         if (!f) return;
-        showToast('Compressing photo...');
-        state.fPhotoData = await compressPhotoUnderTarget(f, 900, 350 * 1024);
-        document.getElementById('fPhotoPreviewImg').src = state.fPhotoData;
-        document.getElementById('fPhotoSizeInfo').textContent = `Compressed to ~${Math.round(state.fPhotoData.length / 1024)} KB`;
-        document.getElementById('fPhotoPreviewWrap').classList.remove('hidden');
+        showToast("Compressing photo...");
+        state.fPhotoData = await compressPhotoUnderTarget(f, 960, 240 * 1024);
+        document.getElementById("fPhotoPreviewImg").src = state.fPhotoData;
+        document.getElementById("fPhotoSizeInfo").textContent = `Compressed to ~${Math.round(state.fPhotoData.length / 1024)} KB`;
+        document.getElementById("fPhotoPreviewWrap").classList.remove("hidden");
         updatePayloadMeter();
       });
-      document.getElementById('fRemovePhotoBtn').addEventListener('click', () => {
-        state.fPhotoData = '';
-        document.getElementById('fPhotoPreviewWrap').classList.add('hidden');
+      document.getElementById("fRemovePhotoBtn").addEventListener("click", () => {
+        state.fPhotoData = "";
+        document.getElementById("fPhotoInput").value = "";
+        document.getElementById("fPhotoPreviewWrap").classList.add("hidden");
         updatePayloadMeter();
       });
 
       // 20-Second Voice Note Recorder
       let mediaRecorder = null, chunks = [], recInt = null, recSec = 0;
-      document.getElementById('recStartBtn').addEventListener('click', async () => {
+      document.getElementById("recStartBtn").addEventListener("click", async () => {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
           mediaRecorder = new MediaRecorder(stream);
@@ -2213,194 +2342,245 @@
             const reader = new FileReader();
             reader.onloadend = () => {
               state.fVoiceData = reader.result;
-              document.getElementById('recPreviewPlayer').src = state.fVoiceData;
-              document.getElementById('recPreviewWrap').classList.remove('hidden');
+              document.getElementById("recPreviewPlayer").src = state.fVoiceData;
+              document.getElementById("recPreviewWrap").classList.remove("hidden");
               updatePayloadMeter();
             };
-            reader.readAsDataURL(new Blob(chunks, { type: 'audio/webm' }));
+            reader.readAsDataURL(new Blob(chunks, { type: "audio/webm" }));
           };
           mediaRecorder.start();
-          document.getElementById('recStartBtn').classList.add('hidden');
-          document.getElementById('recStopBtn').classList.remove('hidden');
+          document.getElementById("recStartBtn").classList.add("hidden");
+          document.getElementById("recStopBtn").classList.remove("hidden");
           recInt = setInterval(() => {
             recSec++;
-            document.getElementById('recTimer').textContent = `0:${String(recSec).padStart(2, '0')}`;
-            if (recSec >= 20) document.getElementById('recStopBtn').click();
+            document.getElementById("recTimer").textContent = `0:${String(recSec).padStart(2, "0")}`;
+            if (recSec >= 20) document.getElementById("recStopBtn").click();
           }, 1000);
         } catch {
-          showToast('Microphone access is unavailable.');
+          showToast("Microphone permission is unavailable.");
         }
       });
-      document.getElementById('recStopBtn').addEventListener('click', () => {
+      document.getElementById("recStopBtn").addEventListener("click", () => {
         clearInterval(recInt);
-        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-        document.getElementById('recStopBtn').classList.add('hidden');
-        document.getElementById('recStartBtn').classList.remove('hidden');
+        if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+        document.getElementById("recStopBtn").classList.add("hidden");
+        document.getElementById("recStartBtn").classList.remove("hidden");
       });
-      document.getElementById('recClearBtn').addEventListener('click', () => {
-        state.fVoiceData = '';
-        document.getElementById('recPreviewWrap').classList.add('hidden');
+      document.getElementById("recClearBtn").addEventListener("click", () => {
+        state.fVoiceData = "";
+        document.getElementById("recPreviewWrap").classList.add("hidden");
         updatePayloadMeter();
       });
 
-      // Friend Form Submission with Strict < 950 KB Enforcement
-      document.getElementById('friendWishForm').addEventListener('submit', async (e) => {
+      // Friend Form Submission
+      document.getElementById("friendWishForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        if (estimatePayloadBytes() >= MAX_PAYLOAD_BYTES) {
-          showToast('Upload exceeds the 1 MB limit. Lower photo size or shorten the voice note.');
+        const errBox = document.getElementById("fSubmitErrorBox");
+        errBox.classList.add("hidden");
+
+        if (estimatePayloadBytes() > MAX_PAYLOAD_BYTES) {
+          errBox.textContent = "Your combined upload exceeds the 950 KB limit. Please lower your photo size or shorten your voice note.";
+          errBox.classList.remove("hidden");
           return;
         }
-        const btn = document.getElementById('fSubmitBtn');
+        if (!db) {
+          errBox.textContent = "Database connection is not ready. Please refresh and try again.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        const btn = document.getElementById("fSubmitBtn");
         btn.disabled = true;
-        btn.textContent = 'Hanging Ornament...';
+        btn.textContent = "Hanging Ornament...";
+
         const st = ORNAMENT_STYLES.find((o) => o.id === state.fOrnStyle) || ORNAMENT_STYLES[0];
         const wish = {
-          name: document.getElementById('fName').value.trim(),
-          message: document.getElementById('fMessage').value.trim(),
+          name: document.getElementById("fName").value.trim(),
+          message: document.getElementById("fMessage").value.trim(),
           ornamentStyle: state.fOrnStyle,
           ornamentColor: st.color,
-          customOrnamentDataUrl: state.fCustomOrnPng || '',
-          photoDataUrl: state.fPhotoData || '',
-          voiceNoteDataUrl: state.fVoiceData || '',
+          customOrnamentDataUrl: state.fCustomOrnData || "",
+          photoDataUrl: state.fPhotoData || "",
+          voiceNoteDataUrl: state.fVoiceData || "",
           createdAt: Date.now()
         };
+
         try {
-          if (fbApi && fbDb) {
-            await fbApi.addDoc(fbApi.collection(fbDb, 'wishes'), wish);
-          } else {
-            state.wishes.push({ id: 'local-' + Date.now(), ...wish });
-            renderTree();
-          }
-          document.getElementById('friendWishForm').classList.add('hidden');
-          document.getElementById('friendThankYouCard').classList.remove('hidden');
-          showToast('Your ornament is now on the tree!');
-        } catch {
-          showToast('Could not save wish. Please lower photo size and try again.');
+          await db.collection("wishes").add(wish);
+          document.getElementById("friendWishForm").classList.add("hidden");
+          document.getElementById("friendThankYouCard").classList.remove("hidden");
+          showToast("Ornament hung on the tree!");
+        } catch (err) {
+          errBox.textContent = `Upload failed [${err.code || "error"}]: ${err.message}`;
+          errBox.classList.remove("hidden");
         } finally {
           btn.disabled = false;
-          btn.textContent = 'Hang My Ornament on the Tree';
+          btn.textContent = "Hang My Ornament on the Tree";
         }
       });
 
-      document.getElementById('addAnotherBtn').addEventListener('click', () => {
-        document.getElementById('friendWishForm').reset();
-        state.fCustomOrnPng = ''; state.fPhotoData = ''; state.fVoiceData = '';
-        document.getElementById('fPhotoPreviewWrap').classList.add('hidden');
-        document.getElementById('recPreviewWrap').classList.add('hidden');
-        document.getElementById('friendThankYouCard').classList.add('hidden');
-        document.getElementById('friendWishForm').classList.remove('hidden');
+      document.getElementById("addAnotherBtn").addEventListener("click", () => {
+        document.getElementById("friendWishForm").reset();
+        state.fCustomOrnData = "";
+        state.fPhotoData = "";
+        state.fVoiceData = "";
+        document.getElementById("fClearOrnImgBtn").classList.add("hidden");
+        document.getElementById("fOrnPreviewNote").classList.add("hidden");
+        document.getElementById("fPhotoPreviewWrap").classList.add("hidden");
+        document.getElementById("recPreviewWrap").classList.add("hidden");
+        document.getElementById("friendThankYouCard").classList.add("hidden");
+        document.getElementById("friendWishForm").classList.remove("hidden");
+        renderOrnamentStyleSelector();
         updatePayloadMeter();
       });
 
-      // Jobro & Notebook Modals
-      document.getElementById('openJobroSurpriseBtn').addEventListener('click', openJobroShowcase);
-      document.getElementById('closeJobroModalBtn').addEventListener('click', () => document.getElementById('jobroModal').classList.add('hidden'));
-      document.getElementById('closeLightboxBtn').addEventListener('click', () => document.getElementById('photoLightbox').classList.add('hidden'));
-      document.getElementById('openNotebookBtn').addEventListener('click', () => {
+      // Modals
+      document.getElementById("closeSealedNoticeBtn").addEventListener("click", () => document.getElementById("sealedNoticeModal").classList.add("hidden"));
+      document.getElementById("closeWishDetailBtn").addEventListener("click", () => {
+        document.getElementById("wishDetailAudio").pause();
+        document.getElementById("wishDetailModal").classList.add("hidden");
+      });
+      document.getElementById("closeLightboxBtn").addEventListener("click", () => document.getElementById("photoLightbox").classList.add("hidden"));
+      document.getElementById("openNotebookBtn").addEventListener("click", () => {
         state.currentPageIdx = 0;
         renderNotebookPage();
-        document.getElementById('notebookModal').classList.remove('hidden');
+        document.getElementById("notebookModal").classList.remove("hidden");
       });
-      document.getElementById('closeNotebookBtn').addEventListener('click', () => document.getElementById('notebookModal').classList.add('hidden'));
-      document.getElementById('prevPageBtn').addEventListener('click', () => flipNotebookPage('prev'));
-      document.getElementById('nextPageBtn').addEventListener('click', () => flipNotebookPage('next'));
+      document.getElementById("closeNotebookBtn").addEventListener("click", () => document.getElementById("notebookModal").classList.add("hidden"));
+      document.getElementById("prevPageBtn").addEventListener("click", () => flipNotebookPage("prev"));
+      document.getElementById("nextPageBtn").addEventListener("click", () => flipNotebookPage("next"));
 
       let touchStartX = 0;
-      const nbStage = document.getElementById('notebookStage');
-      nbStage.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
-      nbStage.addEventListener('touchend', (e) => {
+      const nbStage = document.getElementById("notebookStage");
+      nbStage.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      nbStage.addEventListener("touchend", (e) => {
         const dx = e.changedTouches[0].clientX - touchStartX;
-        if (dx < -45) flipNotebookPage('next');
-        else if (dx > 45) flipNotebookPage('prev');
+        if (dx < -45) flipNotebookPage("next");
+        else if (dx > 45) flipNotebookPage("prev");
       }, { passive: true });
 
-      // Master Control Events
-      document.getElementById('closePinModalBtn').addEventListener('click', () => document.getElementById('masterPinModal').classList.add('hidden'));
-      document.getElementById('masterPinForm').addEventListener('submit', (e) => {
+      // VIP Preview Banner Exit
+      document.getElementById("exitVipPreviewBtn").addEventListener("click", () => {
+        state.vipPreview = false;
+        syncVaultUI();
+      });
+
+      // Master Control PIN & Panel
+      document.getElementById("closePinModalBtn").addEventListener("click", () => document.getElementById("masterPinModal").classList.add("hidden"));
+      document.getElementById("masterPinForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        if (document.getElementById('masterPinInput').value.trim() === MASTER_PIN) {
+        const errEl = document.getElementById("pinErrorMsg");
+        if (document.getElementById("masterPinInput").value.trim() === MASTER_PIN) {
           state.masterUnlocked = true;
-          document.getElementById('masterPinModal').classList.add('hidden');
+          errEl.classList.add("hidden");
+          document.getElementById("masterPinModal").classList.add("hidden");
           renderSongOrderFixer();
           renderMasterModeration();
-          document.getElementById('masterControlModal').classList.remove('hidden');
+          document.getElementById("masterControlModal").classList.remove("hidden");
         } else {
-          showToast('Incorrect PIN.');
-        }
-      });
-      document.getElementById('closeMasterModalBtn').addEventListener('click', () => document.getElementById('masterControlModal').classList.add('hidden'));
-
-      document.getElementById('testCloudWriteBtn').addEventListener('click', async () => {
-        if (!fbApi || !fbDb) { showToast('Offline mode active.'); return; }
-        try {
-          await fbApi.setDoc(fbApi.doc(fbDb, 'settings', '_ping'), { ts: Date.now() });
-          await fbApi.deleteDoc(fbApi.doc(fbDb, 'settings', '_ping'));
-          showToast('Firebase Cloud Write succeeded!');
-        } catch {
-          showToast('Cloud write blocked. Check Firestore rules.');
+          errEl.textContent = "Incorrect PIN. Please try again.";
+          errEl.classList.remove("hidden");
         }
       });
 
-      document.getElementById('modeFriendBtn').addEventListener('click', () => {
-        setViewMode('friend');
-        document.getElementById('masterControlModal').classList.add('hidden');
-      });
-      document.getElementById('modeVipBtn').addEventListener('click', () => {
-        setViewMode('vip');
-        document.getElementById('masterControlModal').classList.add('hidden');
-      });
-      document.getElementById('masterPreviewJobroBtn').addEventListener('click', () => {
-        document.getElementById('masterControlModal').classList.add('hidden');
-        openJobroShowcase();
+      document.getElementById("closeMasterModalBtn").addEventListener("click", () => {
+        adminPreviewAudioEl.pause();
+        state.adminPreviewIdx = -1;
+        document.getElementById("masterControlModal").classList.add("hidden");
       });
 
-      document.getElementById('copyFriendLinkBtn').addEventListener('click', () => {
-        const base = window.location.origin + window.location.pathname;
-        copyToClipboard(`${base}?mode=friend`, 'Friend Link');
-      });
-      document.getElementById('copyVipLinkBtn').addEventListener('click', () => {
-        const base = window.location.origin + window.location.pathname;
-        copyToClipboard(`${base}?mode=vip`, 'Akansha VIP Link');
-      });
+      // Test Cloud Write with Dedicated Inline Diagnostic Box
+      document.getElementById("testCloudWriteBtn").addEventListener("click", async () => {
+        const diagBox = document.getElementById("testWriteDiagnosticBox");
+        diagBox.classList.remove("hidden");
+        diagBox.className = "rounded-xl p-2.5 text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 break-words";
+        diagBox.textContent = "Testing write...";
 
-      document.getElementById('savePlaylistCloudBtn').addEventListener('click', async () => {
-        if (!fbApi || !fbDb) { showToast('Saved locally (offline).'); return; }
+        if (!db) {
+          diagBox.className = "rounded-xl p-2.5 text-xs font-bold bg-rose-500/25 text-rose-200 border border-rose-400/50 break-words";
+          diagBox.textContent = "ERROR [no-db]: Firestore instance is not initialized.";
+          return;
+        }
+
         try {
-          await fbApi.setDoc(fbApi.doc(fbDb, 'settings', 'trackOrder_v2'), { tracks: state.playlist, updatedAt: Date.now() });
+          const docRef = await db.collection("wishes").add({
+            name: "Master Control Test",
+            message: "Cloud write verification test. You can delete this entry below.",
+            ornamentStyle: "golden-star",
+            ornamentColor: "#f59e0b",
+            isTestWrite: true,
+            createdAt: Date.now()
+          });
+          updateCloudStatus(true);
+          diagBox.className = "rounded-xl p-2.5 text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 break-words";
+          diagBox.textContent = `SUCCESS: Cloud write verified! Doc ID: ${docRef.id}`;
+        } catch (err) {
+          updateCloudStatus(false, `ERROR [${err.code || "unknown"}]: ${err.message}`);
+          diagBox.className = "rounded-xl p-2.5 text-xs font-bold bg-rose-500/25 text-rose-200 border border-rose-400/50 break-words";
+          diagBox.textContent = `ERROR [${err.code || "unknown"}]: ${err.message}`;
+        }
+      });
+
+      document.getElementById("toggleVipPreviewBtn").addEventListener("click", () => {
+        state.vipPreview = !state.vipPreview;
+        syncVaultUI();
+        document.getElementById("masterControlModal").classList.add("hidden");
+      });
+
+      document.getElementById("masterPreviewJobroBtn").addEventListener("click", () => {
+        state.vipPreview = true;
+        syncVaultUI();
+        document.getElementById("masterControlModal").classList.add("hidden");
+        setTimeout(() => {
+          document.getElementById("jobroSurpriseSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 100);
+      });
+
+      document.getElementById("copyFriendLinkBtn").addEventListener("click", () => {
+        const base = window.location.origin + window.location.pathname;
+        copyTextToClipboard(base, document.getElementById("copyLinkStatus"), "Friend Link");
+      });
+
+      document.getElementById("copyVipLinkBtn").addEventListener("click", () => {
+        const base = window.location.origin + window.location.pathname;
+        copyTextToClipboard(`${base}?mode=vip`, document.getElementById("copyLinkStatus"), "VIP Link");
+      });
+
+      document.getElementById("savePlaylistCloudBtn").addEventListener("click", async () => {
+        const statusBox = document.getElementById("songSaveStatusBox");
+        statusBox.classList.remove("hidden");
+        statusBox.className = "rounded-xl p-2 text-xs font-bold text-center bg-amber-500/20 text-amber-200";
+        statusBox.textContent = "Saving track order to cloud...";
+
+        try {
+          await db.collection("config").doc("mixtape").set({
+            tracks: state.playlist,
+            updatedAt: Date.now()
+          });
           renderCassetteDeck();
-          showToast('Track order saved to cloud for everyone!');
-        } catch {
-          showToast('Failed to save track order.');
+          statusBox.className = "rounded-xl p-2 text-xs font-bold text-center bg-emerald-500/25 text-emerald-200";
+          statusBox.textContent = "Saved! Track order is now live for all visitors.";
+        } catch (err) {
+          statusBox.className = "rounded-xl p-2 text-xs font-bold text-center bg-rose-500/25 text-rose-200";
+          statusBox.textContent = `ERROR [${err.code || "unknown"}]: ${err.message}`;
         }
-      });
-
-      document.getElementById('resetPlaylistDefaultBtn').addEventListener('click', async () => {
-        state.playlist = DEFAULT_PLAYLIST.map((t) => ({ ...t }));
-        renderCassetteDeck();
-        renderSongOrderFixer();
-        if (fbApi && fbDb) {
-          await fbApi.setDoc(fbApi.doc(fbDb, 'settings', 'trackOrder_v2'), { tracks: state.playlist, updatedAt: Date.now() });
-        }
-        showToast('Track order reset to default.');
       });
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener("DOMContentLoaded", () => {
       bindEvents();
       renderOrnamentStyleSelector();
       renderCassetteDeck();
+      renderVipJobroAndLetter();
       updatePayloadMeter();
+      syncVaultUI();
       resizeSnow();
-      window.addEventListener('resize', resizeSnow);
+      window.addEventListener("resize", resizeSnow);
       requestAnimationFrame(tickSnow);
       snowmanGame.init();
-
-      const initialMode = (urlMode === 'vip' || (urlMode !== 'friend' && isDec25MidnightIST())) ? 'vip' : 'friend';
-      setViewMode(initialMode);
       updateCountdown();
       setInterval(updateCountdown, 1000);
-
-      initFirebase();
+      startFirestoreSync();
     });
   </script>
 </body>
