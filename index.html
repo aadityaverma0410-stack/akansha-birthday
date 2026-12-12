@@ -560,13 +560,17 @@
       box-shadow: -12px 0 32px rgba(15, 23, 42, 0.35);
     }
     .sheet-face {
-      position: absolute;
-      inset: 0;
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100%;
+      height: 100%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       border-radius: 0.75rem;
       overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
     .sheet-back {
       transform: rotateY(180deg);
@@ -1500,10 +1504,10 @@
        MODAL 2: AKANSHA'S 3D PAGE-FLIPPING NOTEBOOK + STAMP & SHARE KIT
        ===================================================================== -->
   <div id="notebookModal" class="hidden modal-backdrop z-50 flex flex-col items-center justify-start p-3 sm:p-5">
-    <div class="w-full max-w-lg flex items-center justify-between mb-2 px-1 mt-1">
+    <div class="w-full max-w-lg flex items-center justify-between mb-2 px-1 mt-1 shrink-0">
       <div>
         <span class="text-xs font-extrabold text-[#ffd166] block">Akansha's Birthday Notebook 🎀</span>
-        <span class="text-[10px] text-[#e0f2fe]/85">Flip pages with Prev/Next or swipe • Tap a stamp to ink this page</span>
+        <span class="text-[10px] text-[#e0f2fe]/85">Scroll inside page to read &amp; view photo • Swipe or tap Prev/Next to flip</span>
       </div>
       <button id="closeNotebookBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166] shrink-0">
         Close
@@ -1511,12 +1515,12 @@
     </div>
 
     <!-- 3D Flipping Notebook Stage -->
-    <div class="notebook-cover w-full max-w-lg rounded-2xl p-2 sm:p-2.5 relative">
-      <div id="notebookStage" class="notebook-stage relative w-full h-[52vh] min-h-[340px] max-h-[470px]">
-        <div id="notebookUnderPage" class="absolute inset-0 ruled-paper rounded-xl p-4 sm:p-5 overflow-y-auto"></div>
+    <div class="notebook-cover w-full max-w-lg rounded-2xl p-2 sm:p-2.5 relative shrink-0 overflow-hidden">
+      <div id="notebookStage" class="notebook-stage relative w-full h-[56vh] min-h-[360px] max-h-[500px]">
+        <div id="notebookUnderPage" class="absolute inset-0 ruled-paper rounded-xl p-4 sm:p-5 overflow-y-auto overflow-x-hidden"></div>
         <div id="notebookCurlShadow" class="page-curl-shadow"></div>
         <div id="notebookTopPage" class="turning-sheet">
-          <div id="notebookFrontFace" class="sheet-face ruled-paper p-4 sm:p-5 relative"></div>
+          <div id="notebookFrontFace" class="sheet-face ruled-paper p-4 sm:p-5"></div>
           <div class="sheet-face sheet-back flex flex-col items-center justify-center gap-1">
             <span class="text-2xl opacity-35">🎀</span>
             <span class="font-display text-lg text-[#be123c]/30">Akansha The Alpha</span>
@@ -1527,7 +1531,7 @@
     </div>
 
     <!-- Page Navigation Bar -->
-    <div class="w-full max-w-lg flex items-center justify-between mt-2.5 px-1 gap-2">
+    <div class="w-full max-w-lg flex items-center justify-between mt-2.5 px-1 gap-2 shrink-0">
       <button id="prevPageBtn" type="button" class="px-4 py-2 rounded-xl bg-[#1c2c6b] text-white text-xs font-extrabold border border-[#ffd166]/60 active:scale-95 transition-transform">
         Prev Page
       </button>
@@ -1538,7 +1542,7 @@
     </div>
 
     <!-- AKANSHA'S STAMP KIT & SHARE-TO-FRIENDS TRAY -->
-    <div class="aurora-card w-full max-w-lg rounded-2xl p-3.5 mt-3 mb-4 space-y-3">
+    <div class="aurora-card w-full max-w-lg rounded-2xl p-3.5 mt-3 mb-6 space-y-3 shrink-0">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div>
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ffd166]">Akansha's Stamp Kit 💅🏻</span>
@@ -2237,9 +2241,22 @@
     const adminPreviewAudioEl = document.getElementById("adminPreviewAudioEl");
 
     function buildAudioFallbacks(primaryPath) {
-      const clean = primaryPath.replace(/^\.\//, "");
-      const fileName = clean.split("/").pop();
-      return Array.from(new Set([clean, `./${clean}`, fileName]));
+      const clean = String(primaryPath || "").trim().replace(/^\/+/, "").replace(/^\.\//, "");
+      const parts = clean.split("/");
+      const fileName = parts.pop() || "";
+      const dir = parts.join("/");
+      const capFile = fileName ? fileName.charAt(0).toUpperCase() + fileName.slice(1) : "";
+      const lowerFile = fileName.toLowerCase();
+      const upperExt = fileName.replace(/\.mp3$/i, ".MP3");
+      const withDir = (f) => (dir ? `${dir}/${f}` : f);
+      const raw = [
+        clean,
+        withDir(lowerFile),
+        withDir(capFile),
+        withDir(upperExt),
+        fileName
+      ].filter(Boolean);
+      return Array.from(new Set(raw.map((p) => encodeURI(p))));
     }
 
     const audioEngine = {
@@ -2374,7 +2391,7 @@
         this.playing = false;
         pill.textContent = "MISSING FILE";
         renderCassetteDeck();
-        showToast(`${primaryFile} not found. Check Master Control > Check All 6 MP3s.`);
+        showToast(`${primaryFile} not found. Check exact filename in GitHub songs/ folder.`);
       },
 
       selectTrack(idx, autoPlay) {
@@ -3412,7 +3429,7 @@
 
           <p class="font-hand text-[23px] leading-[29px] text-slate-800 whitespace-pre-line relative z-[2]">${escapeHtml(w.message)}</p>
 
-          ${w.photoData ? `<img data-src="${w.photoData}" data-cap="Memory from ${escapeHtml(w.name)}" src="${w.photoData}" class="nb-photo w-full h-40 object-cover rounded-xl border-2 border-[#ffd166] cursor-pointer relative z-[2]" alt="Memory" />` : ""}
+          ${w.photoData ? `<div class="relative z-[2] pt-1"><img data-src="${w.photoData}" data-cap="Memory from ${escapeHtml(w.name)}" src="${w.photoData}" class="nb-photo w-full max-h-56 object-contain bg-amber-50/80 rounded-xl border-2 border-[#ffd166] shadow-sm cursor-pointer block" alt="Memory" /><span class="block text-[10px] font-bold text-slate-500 text-center mt-1">Tap photo to view full size</span></div>` : ""}
 
           ${w.voiceData ? `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2 relative z-[2]"><div class="text-[11px] font-extrabold text-emerald-700 mb-1">Voice Note</div><audio controls class="w-full h-8" src="${w.voiceData}"></audio></div>` : ""}
 
