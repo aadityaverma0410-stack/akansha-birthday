@@ -1,0 +1,2795 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>For Akansha The Alpha</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Storybook Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ANDROID 60FPS SCROLL & TOUCH STABILITY (Zero backdrop-filter, zero SVG filters) */
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      touch-action: pan-y;
+      background: linear-gradient(180deg, #171b47 0%, #272364 46%, #392a70 84%, #1d2252 100%);
+      color: #fff9ee;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .stationery-card {
+      background: #fff9ee;
+      color: #362117;
+      border: 2.5px solid #f5b82e;
+      box-shadow: 0 12px 26px rgba(10, 12, 38, 0.36), inset 0 0 0 4px rgba(200, 35, 51, 0.1);
+    }
+
+    .velvet-card {
+      background: #22235c;
+      color: #fff9ee;
+      border: 2px solid rgba(245, 184, 46, 0.65);
+      box-shadow: 0 12px 26px rgba(10, 12, 38, 0.42);
+    }
+
+    /* Tilted Double-Bordered Holiday Sticker Badge */
+    .santa-sticker {
+      background: linear-gradient(135deg, #c82333 0%, #a61b46 100%);
+      color: #fff9ee;
+      border: 3px solid #fff9ee;
+      box-shadow: 0 8px 20px rgba(200, 35, 51, 0.45), 0 0 0 2.5px #f5b82e;
+      transform: rotate(-1.5deg);
+    }
+
+    /* Vintage Stereo Cassette Deck */
+    .cassette-shell {
+      background: linear-gradient(180deg, #4b2e20 0%, #321d13 100%);
+      border: 2.5px solid #f5b82e;
+      box-shadow: 0 10px 24px rgba(10, 12, 38, 0.45);
+    }
+    .cassette-label {
+      background: #fff9ee;
+      color: #362117;
+      border: 1.5px solid #d97706;
+    }
+
+    @keyframes reelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .reel-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: reelSpin 3.6s linear infinite;
+      animation-play-state: paused;
+    }
+    .cassette-playing .reel-spin {
+      animation-play-state: running;
+    }
+
+    /* Lightweight GPU Scene Animations */
+    @keyframes ornamentSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    .ornament-hang {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: ornamentSway 4s ease-in-out infinite;
+    }
+
+    @keyframes lightTwinkle {
+      0%, 100% { opacity: 0.48; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    .fairy-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: lightTwinkle 2s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    .star-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes waxBreak {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: scale(1.85) rotate(16deg); opacity: 0; }
+    }
+    .wax-breaking {
+      animation: waxBreak 0.6s ease-out forwards;
+    }
+
+    @keyframes giftUnwrap {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-24px) rotate(-12deg); opacity: 0; }
+    }
+    .gift-opening .gift-lid {
+      transform-box: fill-box;
+      transform-origin: left bottom;
+      animation: giftUnwrap 0.42s ease-out forwards;
+    }
+
+    /* Aaditya's Best Jobro 7-Item Pop-Up Animations & Interactive 3D Collector Card */
+    @keyframes jobroCardEnter {
+      0% { opacity: 0; transform: scale(0.75) translateY(28px); }
+      70% { opacity: 1; transform: scale(1.03) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .jobro-anim-card {
+      opacity: 0;
+      animation: jobroCardEnter 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .flip-card-scene {
+      perspective: 1100px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-scene.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+    }
+
+    @keyframes jobroLetterUnfold {
+      0% { opacity: 0; transform: perspective(900px) rotateX(-50deg) scaleY(0.65) translateY(22px); }
+      70% { opacity: 1; transform: perspective(900px) rotateX(5deg) scaleY(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: perspective(900px) rotateX(0deg) scaleY(1) translateY(0); }
+    }
+    .jobro-anim-letter {
+      opacity: 0;
+      transform-origin: top center;
+      animation: jobroLetterUnfold 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes jobroPhotoPop {
+      0% { opacity: 0; transform: scale(0.45) translateY(34px) rotate(0deg); }
+      70% { opacity: 1; transform: scale(1.05) translateY(-4px) rotate(var(--tilt, 0deg)); }
+      100% { opacity: 1; transform: scale(1) translateY(0) rotate(var(--tilt, 0deg)); }
+    }
+    .jobro-anim-photo {
+      opacity: 0;
+      animation: jobroPhotoPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .jobro-gold-card {
+      background: linear-gradient(145deg, #fff8e7 0%, #fde6a8 48%, #fff8e7 100%);
+      color: #362117;
+      border: 3px solid #f5b82e;
+      box-shadow: 0 14px 30px rgba(8, 10, 34, 0.5), inset 0 0 0 3px #c82333;
+    }
+
+    /* 3D Page-Turning Scrapbook */
+    .scrapbook-cover {
+      background: linear-gradient(145deg, #c82333 0%, #8c1421 100%);
+      border: 3px solid #f5b82e;
+      box-shadow: 0 18px 36px rgba(10, 12, 40, 0.55);
+    }
+    .notebook-stage {
+      perspective: 1400px;
+      touch-action: pan-y;
+    }
+    .ruled-paper {
+      background-color: #fff9ee;
+      background-image:
+        linear-gradient(90deg, rgba(200, 35, 51, 0.15) 0px, rgba(200, 35, 51, 0.04) 16px, transparent 28px),
+        repeating-linear-gradient(transparent, transparent 27px, rgba(54, 33, 23, 0.1) 28px);
+      color: #362117;
+      box-shadow: inset 10px 0 18px -8px rgba(54, 33, 23, 0.22);
+    }
+    .turning-sheet {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      z-index: 20;
+    }
+    .sheet-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0.75rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sheet-back {
+      transform: rotateY(180deg);
+      background: #f5e6cf;
+      overflow: hidden;
+    }
+    .washi-tape {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 72px;
+      height: 16px;
+      background: rgba(181, 23, 92, 0.45);
+      border-left: 2px dotted rgba(255, 255, 255, 0.8);
+      border-right: 2px dotted rgba(255, 255, 255, 0.8);
+    }
+
+    @keyframes stampSlam {
+      0% { transform: translate(-50%, -50%) scale(1.8) rotate(var(--rot, -6deg)); opacity: 0.3; }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(var(--rot, -6deg)); opacity: 0.94; }
+    }
+    .placed-stamp {
+      position: absolute;
+      pointer-events: none;
+      transform: translate(-50%, -50%) rotate(var(--rot, -6deg));
+      z-index: 15;
+    }
+    .stamp-slam {
+      animation: stampSlam 0.24s ease-out forwards;
+    }
+
+    .polaroid-card {
+      background: #fffdf8;
+      color: #362117;
+      padding: 8px 8px 18px 8px;
+      border-radius: 6px;
+      box-shadow: 0 8px 18px rgba(10, 12, 40, 0.35);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: rgba(14, 18, 54, 0.94);
+    }
+
+    .paused-anims .ornament-hang,
+    .paused-anims .fairy-dot,
+    .paused-anims .star-pulse {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- LIGHTWEIGHT 36-FLAKE SNOWFALL CANVAS (DPR = 1) -->
+  <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- CONFETTI BURST CANVAS (FOR WAX SEAL UNLOCK) -->
+  <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[70] hidden"></canvas>
+
+  <!-- HIDDEN DEVELOPER MASTER TRIGGER: GOLDEN CRESCENT MOON (Tap 5 times quickly) -->
+  <button id="moonTrigger" type="button" aria-label="Golden Crescent Moon" class="fixed top-3 right-3 sm:top-5 sm:right-6 z-30 w-14 h-14 flex items-center justify-center cursor-pointer focus:outline-none">
+    <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="26" fill="#f5b82e" fill-opacity="0.18" />
+      <path d="M38 14C28.5 16 21.5 24.2 21.5 34.2C21.5 45.5 30.7 54.5 42 54.5C45.5 54.5 48.7 53.6 51.5 52C48.2 54.6 44 56.2 39.5 56.2C28 56.2 18.7 46.9 18.7 35.4C18.7 24.8 26.6 16 36.8 14.8C37.2 14.5 37.6 14.2 38 14Z" fill="#fff3c4" />
+    </svg>
+  </button>
+
+  <!-- TWINKLING GOLDEN VECTOR STARS -->
+  <svg class="fixed top-0 left-0 right-0 w-full h-56 pointer-events-none z-0" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="#fff9ee">
+      <polygon points="44,24 46,30 52,32 46,34 44,40 42,34 36,32 42,30" opacity="0.85" />
+      <polygon points="145,16 146.5,20 151,21.5 146.5,23 145,27 143.5,23 139,21.5 143.5,20" fill="#f5b82e" opacity="0.95" />
+      <polygon points="272,26 274,32 280,34 274,36 272,42 270,36 264,34 270,32" opacity="0.8" />
+      <polygon points="86,74 87.5,78 92,79.5 87.5,81 86,85 84.5,81 80,79.5 84.5,78" fill="#f5b82e" opacity="0.8" />
+      <polygon points="318,78 319.5,82 324,83.5 319.5,85 318,89 316.5,85 312,83.5 316.5,82" opacity="0.75" />
+      <circle cx="28" cy="58" r="1.5" opacity="0.75" />
+      <circle cx="204" cy="14" r="1.6" fill="#f5b82e" opacity="0.85" />
+      <circle cx="352" cy="64" r="1.5" opacity="0.75" />
+    </g>
+  </svg>
+
+  <!-- SNOWY HILLS & GLOWING WINTER COTTAGES HORIZON -->
+  <svg class="fixed bottom-0 left-0 right-0 w-full h-28 sm:h-36 pointer-events-none z-0" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 138 Q280 84 560 128 T1080 104 T1440 138 L1440 200 L0 200 Z" fill="#233266" />
+    <path d="M0 138 Q280 84 560 128 T1080 104 T1440 138" fill="none" stroke="#fff9ee" stroke-opacity="0.45" stroke-width="2.5" />
+    <path d="M0 168 L54 128 L96 162 L148 118 L194 164 L260 134 L315 168 L395 140 L460 172 L560 152 L660 174 L770 156 L880 176 L980 146 L1060 168 L1145 126 L1200 164 L1270 122 L1330 166 L1400 130 L1440 158 L1440 200 L0 200 Z" fill="#161f47" />
+    <g transform="translate(260, 146)">
+      <polygon points="0,12 18,0 36,12" fill="#c82333" />
+      <rect x="4" y="12" width="28" height="20" fill="#1c2552" />
+      <rect x="9" y="16" width="6.5" height="6.5" rx="1" fill="#f5b82e" />
+      <rect x="21" y="16" width="6.5" height="6.5" rx="1" fill="#f5b82e" />
+    </g>
+    <g transform="translate(1110, 148)">
+      <polygon points="0,12 20,0 40,12" fill="#1e6b43" />
+      <rect x="5" y="12" width="30" height="20" fill="#1c2552" />
+      <rect x="10" y="16" width="6.5" height="6.5" rx="1" fill="#f5b82e" />
+      <rect x="23" y="16" width="6.5" height="6.5" rx="1" fill="#f5b82e" />
+    </g>
+  </svg>
+
+  <!-- =====================================================================
+       MAIN SCROLLABLE PAGE CONTAINER
+       ===================================================================== -->
+  <main class="relative z-10 max-w-xl mx-auto px-4 sm:px-6 pt-4 pb-24 flex flex-col space-y-6">
+
+    <!-- 1. VINTAGE STEREO CASSETTE DECK (ALWAYS ACCESSIBLE TOP BAR) -->
+    <header class="pr-12">
+      <div id="cassetteDeck" class="cassette-shell rounded-2xl p-2.5 sm:p-3 relative">
+        <!-- 4 Corner Screws -->
+        <span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-[#c9ad86] border border-[#1d110b]"></span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#c9ad86] border border-[#1d110b]"></span>
+        <span class="absolute bottom-1.5 left-1.5 w-2 h-2 rounded-full bg-[#c9ad86] border border-[#1d110b]"></span>
+        <span class="absolute bottom-1.5 right-1.5 w-2 h-2 rounded-full bg-[#c9ad86] border border-[#1d110b]"></span>
+
+        <div class="flex items-center justify-between gap-1.5 px-2 pb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded bg-[#f5b82e] text-[#362117] text-[9px] font-extrabold tracking-wider">SIDE A</span>
+            <span class="text-[9px] font-extrabold tracking-[0.14em] text-[#ffe9b8]/85">STEREO CASSETTE</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="hearthBtn" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold flex items-center gap-1 bg-white/10 text-[#fff9ee]">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22c4.4 0 8-3.2 8-7.5 0-3.3-2-6.2-4.6-8.3-.5 2-1.8 3.2-3.4 3.5.7-2.6-.1-5.6-2.4-7.7C8.2 5.4 4 8.9 4 14.5 4 18.8 7.6 22 12 22z"/></svg>
+              <span>Hearth</span>
+            </button>
+            <button id="snowToggleBtn" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold flex items-center gap-1 bg-[#33b8c8] text-[#1a1f4c]">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+              <span id="snowModeLabel">Snow On</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cassette-label rounded-xl p-2.5 space-y-2 relative overflow-hidden">
+          <div class="h-1.5 -mx-2.5 -mt-2.5 bg-gradient-to-r from-[#c82333] via-[#f5b82e] to-[#1e6b43]"></div>
+
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span id="cassetteTrackBadge" class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#c82333] text-[#fff9ee]">
+                  Track 01 of 06
+                </span>
+                <span id="cassetteTypeBadge" class="text-[9px] font-extrabold text-[#1e6b43]">
+                  Jobro Mixtape
+                </span>
+              </div>
+              <div id="cassetteTitle" class="font-display text-sm sm:text-base font-bold text-[#362117] truncate mt-0.5">
+                Lovers Rock
+              </div>
+              <div id="cassetteArtist" class="text-[10px] font-bold text-[#6e4735] truncate">
+                TV Girl
+              </div>
+            </div>
+            <button id="toggleMixtapeDrawerBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#362117] text-[#f5b82e] text-[10px] font-extrabold shrink-0">
+              Mixtape List
+            </button>
+          </div>
+
+          <!-- Smoked-Amber Window with 2 Rotating Toothed Reels -->
+          <div class="bg-[#1b120e] rounded-lg px-3 py-1.5 border border-[#8c5b32] flex items-center justify-between gap-2.5">
+            <svg width="32" height="32" viewBox="0 0 40 40" class="shrink-0">
+              <circle cx="20" cy="20" r="17" fill="#362117" stroke="#f5b82e" stroke-width="1.3" />
+              <g class="reel-spin">
+                <circle cx="20" cy="20" r="9" fill="#fff9ee" stroke="#c82333" stroke-width="1.4" />
+                <rect x="18.7" y="9" width="2.6" height="4" fill="#362117" />
+                <rect x="18.7" y="27" width="2.6" height="4" fill="#362117" />
+                <rect x="9" y="18.7" width="4" height="2.6" fill="#362117" />
+                <rect x="27" y="18.7" width="4" height="2.6" fill="#362117" />
+                <circle cx="20" cy="20" r="3" fill="#362117" />
+              </g>
+            </svg>
+
+            <div class="flex-1 space-y-1">
+              <div class="h-2 rounded bg-[#2e1e17] border border-[#6b442a] overflow-hidden">
+                <div id="cassetteProgressBar" class="h-full bg-gradient-to-r from-[#f5b82e] to-[#c82333]" style="width: 10%;"></div>
+              </div>
+              <input id="cassetteScrubber" type="range" min="0" max="100" value="0" aria-label="Tape scrubber" class="w-full h-1 accent-[#f5b82e] cursor-pointer block" />
+            </div>
+
+            <svg width="32" height="32" viewBox="0 0 40 40" class="shrink-0">
+              <circle cx="20" cy="20" r="15" fill="#362117" stroke="#f5b82e" stroke-width="1.3" />
+              <g class="reel-spin">
+                <circle cx="20" cy="20" r="9" fill="#fff9ee" stroke="#c82333" stroke-width="1.4" />
+                <rect x="18.7" y="9" width="2.6" height="4" fill="#362117" />
+                <rect x="18.7" y="27" width="2.6" height="4" fill="#362117" />
+                <rect x="9" y="18.7" width="4" height="2.6" fill="#362117" />
+                <rect x="27" y="18.7" width="4" height="2.6" fill="#362117" />
+                <circle cx="20" cy="20" r="3" fill="#362117" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Walkman Transport Buttons -->
+          <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+            <button id="cassettePrevBtn" type="button" class="py-1.5 rounded-lg bg-[#ebd6b7] text-[#362117] text-[11px] font-extrabold flex items-center justify-center gap-1 border border-[#c4a67c]">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="11 19 2 12 11 5 11 19"/><polygon points="22 19 13 12 22 5 22 19"/></svg>
+              <span>Prev</span>
+            </button>
+            <button id="cassettePlayBtn" type="button" class="py-1.5 rounded-lg bg-[#1e6b43] text-[#fff9ee] text-[11px] font-extrabold flex items-center justify-center gap-1.5 border border-[#f5b82e]">
+              <svg id="cassettePlayIcon" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span id="cassettePlayLabel">Play</span>
+            </button>
+            <button id="cassetteNextBtn" type="button" class="py-1.5 rounded-lg bg-[#ebd6b7] text-[#362117] text-[11px] font-extrabold flex items-center justify-center gap-1 border border-[#c4a67c]">
+              <span>Next</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 19 22 12 13 5 13 19"/><polygon points="2 19 11 12 2 5 2 19"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable J-Card Mixtape Tracklist Drawer -->
+        <div id="mixtapeDrawer" class="hidden mt-2 rounded-xl bg-[#fff9ee] text-[#362117] border-2 border-[#f5b82e] p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between border-b border-[#362117]/15 pb-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#c82333]">Cassette Mixtape J-Card</span>
+            <span class="text-[10px] font-bold text-[#5c3d2e]">Tap a track to play</span>
+          </div>
+          <div id="mixtapeTracklistItems" class="space-y-1 max-h-40 overflow-y-auto"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. HERO HEADER & STICKER BADGE -->
+    <section class="text-center space-y-2.5">
+      <div class="inline-block santa-sticker px-5 py-2 rounded-2xl text-sm sm:text-base font-extrabold tracking-wide">
+        Happpyyy birthday santa 🤬🩷
+      </div>
+      <h1 class="font-display text-3xl sm:text-5xl text-[#fff9ee] leading-tight">
+        For <span class="text-[#f5b82e]">Akansha The Alpha</span>
+      </h1>
+      <p class="text-xs sm:text-sm font-extrabold tracking-wide text-[#ffe9b8]">
+        For Akansha The Alpha • December 25, 2026
+      </p>
+      <p id="wishCounterLine" class="text-xs font-bold text-[#ffe9b8]/85">
+        0 friends have hung ornaments on the tree so far.
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         VIEW A: PRE-DEC 25 COUNTDOWN GATE & FRIEND CTA + DEC 25 CONSTELLATION LOCK
+         =================================================================== -->
+    <section id="viewCountdown" class="flex flex-col items-center space-y-5">
+      <div class="w-36 h-36 flex items-center justify-center">
+        <svg viewBox="0 0 180 180" class="w-full h-full">
+          <circle cx="90" cy="94" r="70" fill="#f5b82e" fill-opacity="0.16" />
+          <polygon points="90,26 52,86 128,86" fill="#1e6b43" />
+          <polygon points="90,56 40,122 140,122" fill="#175736" />
+          <polygon points="90,88 30,152 150,152" fill="#11452a" />
+          <rect x="81" y="152" width="18" height="18" rx="3" fill="#6b3e26" />
+          <polygon points="90,10 94,20 105,21 96,28 99,38 90,32 81,38 84,28 75,21 86,20" fill="#f5b82e" class="star-pulse" />
+          <circle cx="76" cy="74" r="3.8" fill="#f5b82e" class="fairy-dot" />
+          <circle cx="106" cy="80" r="3.8" fill="#b5175c" class="fairy-dot" />
+          <circle cx="68" cy="112" r="3.8" fill="#33b8c8" class="fairy-dot" />
+          <circle cx="112" cy="114" r="3.8" fill="#f5b82e" class="fairy-dot" />
+          <circle cx="90" cy="136" r="3.8" fill="#c82333" class="fairy-dot" />
+        </svg>
+      </div>
+
+      <!-- Live Countdown Card (Shown before Dec 25 Midnight IST) -->
+      <div id="countdownCard" class="w-full stationery-card rounded-3xl p-5 text-center space-y-3">
+        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c82333]">
+          Unlocks on Christmas Midnight IST
+        </p>
+        <div class="grid grid-cols-4 gap-2.5">
+          <div class="bg-[#c82333]/10 rounded-2xl py-3 border border-[#c82333]/25">
+            <div id="cdDays" class="font-display text-2xl sm:text-3xl text-[#c82333]">00</div>
+            <div class="text-[11px] font-bold text-[#5c3d2e] mt-0.5">Days</div>
+          </div>
+          <div class="bg-[#1e6b43]/10 rounded-2xl py-3 border border-[#1e6b43]/25">
+            <div id="cdHours" class="font-display text-2xl sm:text-3xl text-[#1e6b43]">00</div>
+            <div class="text-[11px] font-bold text-[#5c3d2e] mt-0.5">Hours</div>
+          </div>
+          <div class="bg-[#b5175c]/10 rounded-2xl py-3 border border-[#b5175c]/25">
+            <div id="cdMins" class="font-display text-2xl sm:text-3xl text-[#b5175c]">00</div>
+            <div class="text-[11px] font-bold text-[#5c3d2e] mt-0.5">Mins</div>
+          </div>
+          <div class="bg-[#33b8c8]/15 rounded-2xl py-3 border border-[#33b8c8]/35">
+            <div id="cdSecs" class="font-display text-2xl sm:text-3xl text-[#127c8a]">00</div>
+            <div class="text-[11px] font-bold text-[#5c3d2e] mt-0.5">Secs</div>
+          </div>
+        </div>
+        <p class="text-xs text-[#5c3d2e] leading-relaxed pt-1">
+          Everything unlocks right at midnight on December 25, 2026. Come back when the clock strikes twelve to light up your tree and open every surprise.
+        </p>
+      </div>
+
+      <!-- Friend Contribution CTA (Automatically hides on Dec 25 Midnight IST) -->
+      <div id="friendCtaBox" class="w-full space-y-2 text-center">
+        <button id="openFriendStudioBtn" type="button" class="w-full py-4 px-6 rounded-2xl bg-[#1e6b43] hover:bg-[#175736] text-[#fff9ee] font-extrabold text-sm tracking-wide border-2 border-[#f5b82e] shadow-lg flex items-center justify-center gap-2.5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5b82e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="14" r="7" />
+            <path d="M9 7h6" />
+            <path d="M12 3v4" />
+          </svg>
+          <span>Hang an Ornament and Add Your Wish</span>
+        </button>
+        <p class="text-[11px] font-semibold text-[#ffe9b8]/85">
+          Friends can design an ornament, write a letter, attach a photo or 20-second voice note, and wrap an Open When present.
+        </p>
+      </div>
+
+      <!-- Secret 3-Star Constellation Lock (Shown on Dec 25 Midnight IST or Developer Preview) -->
+      <div id="starLockCard" class="hidden w-full velvet-card rounded-3xl p-5 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#f5b82e]">
+            Secret 3-Star Constellation Lock
+          </span>
+          <button id="toggleStarHintBtn" type="button" class="text-xs font-bold text-[#ffe9b8] underline underline-offset-4">
+            Hint
+          </button>
+        </div>
+        <p class="text-xs text-[#fff9ee]/90 leading-relaxed">
+          Tap the 3 glowing stars in order (1 → 2 → 3) to break the crimson wax seal and unlock Akansha's Birthday Vault.
+        </p>
+        <p id="starHintBox" class="hidden text-xs font-bold text-[#362117] bg-[#f5b82e] rounded-xl px-3.5 py-2">
+          Tap Star 1, then Star 2, then Star 3 in order.
+        </p>
+
+        <div class="relative w-full h-56 rounded-2xl bg-[#141742] border-2 border-[#f5b82e]/40 overflow-hidden">
+          <svg id="constellationSvg" viewBox="0 0 360 220" class="w-full h-full">
+            <g stroke="#f5b82e" stroke-opacity="0.2" fill="none">
+              <circle cx="180" cy="110" r="44" stroke-dasharray="3 4" />
+              <circle cx="180" cy="110" r="88" />
+              <circle cx="180" cy="110" r="128" stroke-dasharray="3 5" />
+            </g>
+            <g id="starLinesGroup" stroke="#f5b82e" stroke-width="2.5" stroke-linecap="round"></g>
+            <g id="starNodesGroup"></g>
+          </svg>
+
+          <!-- Crimson Wax Seal -->
+          <div id="waxSealGraphic" class="absolute bottom-3 right-3 w-14 h-14 pointer-events-none">
+            <svg viewBox="0 0 64 64" class="w-full h-full">
+              <circle cx="32" cy="32" r="28" fill="#c82333" stroke="#f5b82e" stroke-width="2.5" />
+              <circle cx="32" cy="32" r="21" fill="none" stroke="#fff9ee" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="3 2" />
+              <text x="32" y="40" text-anchor="middle" fill="#fff9ee" font-family="Playfair Display, Georgia, serif" font-size="24" font-weight="800">A</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-[#ffe9b8]">
+          <span id="starProgressText">Tap stars in order: 0 of 3</span>
+          <button id="resetStarsBtn" type="button" class="font-bold underline">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW B: AKANSHA'S UNLOCKED BIRTHDAY VAULT
+         =================================================================== -->
+    <section id="viewUnlocked" class="hidden flex-col space-y-7">
+      <div class="text-center">
+        <p id="treeInstructionPill" class="inline-block text-xs font-extrabold text-[#362117] bg-[#f5b82e] rounded-full px-4 py-1.5 shadow">
+          Tap the glowing Top Star to light up your tree
+        </p>
+      </div>
+
+      <!-- A) AADITYA'S "BEST JOBRO" 7-ITEM DEDICATION CARD -->
+      <div class="jobro-gold-card rounded-3xl p-4 sm:p-5 space-y-3 relative overflow-hidden">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#c82333] text-[#fff9ee] text-[10px] font-extrabold uppercase tracking-wider">
+              The Alpha • Best Jobro Edition
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl text-[#362117] leading-snug">
+              Aaditya's Best Jobro Surprise
+            </h2>
+          </div>
+          <svg width="36" height="36" viewBox="0 0 48 48" class="shrink-0">
+            <circle cx="24" cy="24" r="21" fill="#c82333" stroke="#f5b82e" stroke-width="2.5" />
+            <polygon points="24,10 27.5,19 37,20 29.5,26.5 32,36 24,30.5 16,36 18.5,26.5 11,20 20.5,19" fill="#f5b82e" />
+          </svg>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold text-[#4a2e20] leading-relaxed">
+          Created by Aaditya for her best Jobro — will never regret being stuck for so long in that balkeshwar wala jam and noticing you.
+        </p>
+        <button id="openJobroSurpriseBtn" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#c82333] to-[#a61b46] text-[#fff9ee] font-extrabold text-sm border-2 border-[#f5b82e] shadow-lg flex items-center justify-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5b82e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span>Open Aaditya's Best Jobro Surprise (7 Memories)</span>
+        </button>
+      </div>
+
+      <!-- B) 6-TIER ILLUSTRATED STORYBOOK CHRISTMAS TREE -->
+      <div class="flex flex-col items-center">
+        <div class="w-full max-w-md">
+          <svg id="christmasTreeSvg" viewBox="0 0 420 560" class="w-full h-auto">
+            <!-- Crimson & Gold Tree Skirt -->
+            <ellipse cx="210" cy="518" rx="168" ry="30" fill="#a61b29" stroke="#f5b82e" stroke-width="3" />
+            <ellipse cx="210" cy="515" rx="135" ry="20" fill="#c82333" />
+            <ellipse cx="210" cy="513" rx="95" ry="12" fill="#f5b82e" fill-opacity="0.25" />
+
+            <!-- Trunk -->
+            <rect x="190" y="458" width="40" height="58" rx="6" fill="#6e3b23" />
+            <rect x="206" y="458" width="14" height="58" rx="4" fill="#8c4f32" opacity="0.65" />
+
+            <!-- 6 Scalloped Evergreen Bough Tiers -->
+            <path d="M210 355 L46 472 Q86 492 128 476 Q170 496 210 480 Q250 496 292 476 Q334 492 374 472 Z" fill="#125e34" stroke="#0c3d24" stroke-width="1.5" />
+            <path d="M52 470 Q68 462 82 472 M368 470 Q352 462 338 472" stroke="#fff9ee" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9" />
+
+            <path d="M210 296 L64 416 Q102 434 140 420 Q175 438 210 424 Q245 438 280 420 Q318 434 356 416 Z" fill="#166e3d" stroke="#0e4a2c" stroke-width="1.5" />
+            <path d="M70 414 Q86 406 98 416 M350 414 Q334 406 322 416" stroke="#fff9ee" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9" />
+
+            <path d="M210 240 L84 358 Q118 374 152 362 Q182 378 210 366 Q238 378 268 362 Q302 374 336 358 Z" fill="#197d46" stroke="#115734" stroke-width="1.5" />
+            <path d="M90 356 Q106 348 118 358 M330 356 Q314 348 302 358" stroke="#fff9ee" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.9" />
+
+            <path d="M210 186 L106 298 Q136 312 166 302 Q188 314 210 304 Q232 314 254 302 Q284 312 314 298 Z" fill="#1d8c4f" stroke="#14633c" stroke-width="1.5" />
+            <path d="M112 296 Q126 290 136 298 M308 296 Q294 290 284 298" stroke="#fff9ee" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.9" />
+
+            <path d="M210 132 L130 236 Q156 248 182 238 Q210 250 238 238 Q264 248 290 236 Z" fill="#219c58" stroke="#197a4b" stroke-width="1.5" />
+            <path d="M136 234 Q148 228 158 236 M284 234 Q272 228 262 236" stroke="#fff9ee" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.92" />
+
+            <path d="M210 78 L154 172 Q182 184 210 176 Q238 184 266 172 Z" fill="#25ab61" stroke="#1d8c4f" stroke-width="1.5" />
+
+            <!-- Golden Bead Garlands -->
+            <g fill="none" stroke="#f5b82e" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 8" opacity="0.9">
+              <path d="M158 164 Q210 190 262 164" />
+              <path d="M132 226 Q210 262 288 226" />
+              <path d="M108 290 Q210 330 312 290" />
+              <path d="M84 352 Q210 396 336 352" />
+              <path d="M62 414 Q210 462 358 414" />
+            </g>
+
+            <!-- Fairy Lights Layer -->
+            <g id="treeFairyLightsLayer"></g>
+
+            <!-- Hanging Friend Ornaments Layer -->
+            <g id="treeOrnamentsLayer"></g>
+
+            <!-- Glowing Top Star -->
+            <g id="treeTopStar" class="cursor-pointer star-pulse" role="button" tabindex="0">
+              <circle cx="210" cy="56" r="36" fill="#f5b82e" fill-opacity="0.22" />
+              <polygon points="210,18 220,44 248,46 226,62 234,88 210,72 186,88 194,62 172,46 200,44" fill="#f5b82e" stroke="#fff9ee" stroke-width="2" />
+              <polygon points="210,30 215,48 232,49 218,59 223,74 210,64 197,74 202,59 188,49 205,48" fill="#fff9ee" opacity="0.8" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="emptyTreeNotice" class="hidden w-full stationery-card rounded-2xl p-5 text-center space-y-2 mt-2">
+          <p class="font-display text-lg text-[#c82333]">Your Tree Is Ready for Wishes</p>
+          <p class="text-xs text-[#5c3d2e] leading-relaxed">
+            No ornaments have been hung on the tree yet. Once friends add their wishes, every ornament will shine right here.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+          <button id="openScrapbookBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#c82333] text-[#fff9ee] font-extrabold text-sm border-2 border-[#f5b82e] shadow-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Open 3D Scrapbook</span>
+          </button>
+          <a href="#polaroidSection" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#1e6b43] text-[#fff9ee] font-extrabold text-sm border-2 border-[#f5b82e] shadow-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg>
+            <span>Polaroid Wall</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- C) WRAPPED "OPEN WHEN" PRESENTS UNDER THE TREE -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="font-display text-xl text-[#f5b82e]">Wrapped "Open When" Presents</h2>
+          <span class="text-xs font-bold text-[#ffe9b8]">Tap a gift box to unwrap</span>
+        </div>
+        <div id="presentsGrid" class="grid grid-cols-2 gap-3.5"></div>
+      </section>
+
+      <!-- D) IN-PAGE POLAROID WALL -->
+      <section id="polaroidSection" class="space-y-4 pt-2">
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <h2 class="font-display text-xl text-[#f5b82e]">In-Page Polaroid Wall</h2>
+            <p class="text-xs text-[#ffe9b8]">Tap any Polaroid to zoom in</p>
+          </div>
+          <button id="exportKeepsakeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#1e6b43] text-[#fff9ee] text-xs font-extrabold border border-[#f5b82e]">
+            Download Keepsake
+          </button>
+        </div>
+
+        <svg viewBox="0 0 400 22" class="w-full h-5 overflow-visible" aria-hidden="true">
+          <path d="M0 5 Q100 20 200 10 T400 6" fill="none" stroke="#f5b82e" stroke-width="1.6" opacity="0.65" />
+          <circle cx="52" cy="12" r="4" fill="#c82333" /><circle cx="132" cy="14" r="4" fill="#f5b82e" />
+          <circle cx="212" cy="10" r="4" fill="#33b8c8" /><circle cx="292" cy="13" r="4" fill="#b5175c" />
+          <circle cx="362" cy="9" r="4" fill="#1e6b43" />
+        </svg>
+
+        <div id="polaroidGrid" class="grid grid-cols-2 gap-4"></div>
+        <p id="emptyPolaroidsNotice" class="hidden text-xs text-center text-[#ffe9b8] velvet-card rounded-2xl py-4 px-3">
+          No friend photos attached yet. Every photo uploaded by friends will appear right here.
+        </p>
+      </section>
+    </section>
+
+    <!-- ===================================================================
+         VIEW C: ISOLATED FRIEND SUBMISSION STUDIO
+         =================================================================== -->
+    <section id="viewFriendStudio" class="hidden flex-col space-y-5">
+      <div class="flex items-center justify-between">
+        <button id="backFromFriendBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 text-[#fff9ee] text-xs font-extrabold">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Back</span>
+        </button>
+        <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#1e6b43] text-[#fff9ee] border border-[#f5b82e]">
+          Isolated Friend Studio
+        </span>
+      </div>
+
+      <form id="friendWishForm" class="stationery-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="text-center space-y-1">
+          <h2 class="font-display text-2xl text-[#c82333]">Hang Your Ornament</h2>
+          <p class="text-xs text-[#5c3d2e]">Your wish stays completely private until December 25 midnight.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#c82333] mb-1">Friend's Name *</label>
+          <input id="fName" type="text" required maxlength="40" placeholder="Enter your name" class="w-full rounded-xl bg-white border-2 border-[#e6d2b5] px-4 py-3 text-sm text-[#362117]" />
+        </div>
+
+        <!-- Ornament Style Picker -->
+        <div class="space-y-2">
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#c82333]">Ornament Style</label>
+          <div class="bg-white rounded-2xl p-3 border-2 border-[#e6d2b5] space-y-2.5">
+            <div class="flex items-center gap-3">
+              <div id="fOrnamentPreview" class="w-16 h-16 rounded-2xl bg-[#1a1f4c] border-2 border-[#f5b82e] flex items-center justify-center shrink-0 overflow-hidden"></div>
+              <div class="flex-1 space-y-2">
+                <div id="fOrnamentStyles" class="flex flex-wrap gap-1.5"></div>
+                <div id="fOrnamentColors" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <label class="flex-1 text-center py-2 px-3 rounded-xl bg-[#1e6b43]/15 text-[#1e6b43] text-xs font-extrabold cursor-pointer">
+                Upload Custom PNG Ornament
+                <input id="fUploadOrnPng" type="file" accept="image/png,image/webp,image/jpeg" class="hidden" />
+              </label>
+              <button id="fClearOrnPngBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-[#c82333]/15 text-[#c82333] text-xs font-extrabold">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Birthday Wish / Letter -->
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#c82333] mb-1">Birthday Wish / Letter *</label>
+          <textarea id="fLetter" required rows="4" maxlength="1200" placeholder="Write a warm memory, inside joke, or birthday wish for Akansha..." class="w-full rounded-xl bg-white border-2 border-[#e6d2b5] px-4 py-3 text-sm text-[#362117]"></textarea>
+        </div>
+
+        <!-- Optional Dedicated Song Title -->
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#c82333] mb-1">Dedicated Song Title (Optional)</label>
+          <input id="fSongTitle" type="text" maxlength="60" placeholder="e.g. Stand By Me - Ben E. King" class="w-full rounded-xl bg-white border-2 border-[#e6d2b5] px-4 py-3 text-sm text-[#362117]" />
+        </div>
+
+        <!-- Optional Photo Upload (Compressed via Canvas max 640px, JPEG 0.72) -->
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#c82333] mb-1">Photo Upload (Optional)</label>
+          <label class="flex items-center justify-center w-full rounded-xl border-2 border-dashed border-[#c82333]/45 bg-white px-4 py-3 text-xs font-extrabold text-[#c82333] cursor-pointer">
+            <span>Choose a Photo from Your Device</span>
+            <input id="fPhotoInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <div id="fPhotoPreviewWrap" class="hidden mt-2 relative w-28 h-28 rounded-xl overflow-hidden border-2 border-[#f5b82e]">
+            <img id="fPhotoPreviewImg" class="w-full h-full object-cover" alt="Selected memory" />
+            <button type="button" id="fRemovePhotoBtn" class="absolute top-1 right-1 bg-[#c82333] text-white text-xs font-bold rounded-full w-6 h-6">X</button>
+          </div>
+        </div>
+
+        <!-- Optional 20-Second Voice Note Recorder -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#c82333]">Voice Note (Optional, max 20 sec)</label>
+          <div class="bg-white rounded-2xl p-3 border-2 border-[#e6d2b5] space-y-2">
+            <div class="flex items-center gap-2">
+              <button type="button" id="recStartBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-[#b5175c] text-white text-xs font-extrabold">
+                Record Voice Note
+              </button>
+              <button type="button" id="recStopBtn" class="hidden flex-1 py-2.5 px-3 rounded-xl bg-[#c82333] text-white text-xs font-extrabold">
+                Stop Recording (<span id="recTimer">0:00</span>)
+              </button>
+            </div>
+            <div id="recPreviewWrap" class="hidden flex items-center gap-2">
+              <audio id="recPreviewPlayer" controls class="w-full h-8"></audio>
+              <button type="button" id="recClearBtn" class="text-xs font-extrabold text-[#c82333]">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional "Open When..." Gift Title & Hidden Note -->
+        <div class="bg-white rounded-2xl p-3.5 border-2 border-[#e6d2b5] space-y-3">
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input id="fGiftToggle" type="checkbox" class="w-4 h-4 accent-[#c82333]" />
+            <span class="text-sm font-extrabold text-[#362117]">Wrap an "Open When..." Gift under the tree</span>
+          </label>
+          <div id="fGiftFields" class="hidden space-y-2.5">
+            <input id="fGiftPrompt" type="text" maxlength="60" placeholder="e.g. Open when you need a laugh" class="w-full rounded-xl bg-[#fff9ee] border-2 border-[#e6d2b5] px-3.5 py-2.5 text-xs font-bold text-[#362117]" />
+            <textarea id="fGiftNote" rows="3" maxlength="600" placeholder="Write your hidden note for that moment..." class="w-full rounded-xl bg-[#fff9ee] border-2 border-[#e6d2b5] px-3.5 py-2.5 text-xs text-[#362117]"></textarea>
+          </div>
+        </div>
+
+        <button id="fSubmitBtn" type="submit" class="w-full py-3.5 rounded-2xl bg-[#c82333] text-[#fff9ee] font-extrabold text-sm border-2 border-[#f5b82e] shadow-lg">
+          Hang My Ornament on the Tree
+        </button>
+      </form>
+
+      <!-- Thank-You Confirmation -->
+      <div id="friendThankYouCard" class="hidden stationery-card rounded-3xl p-7 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-[#1e6b43] border-4 border-[#f5b82e] flex items-center justify-center text-white">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 class="font-display text-2xl text-[#c82333]">Your Ornament Is Hanging!</h2>
+        <p class="text-sm text-[#5c3d2e] leading-relaxed">
+          Thank you for leaving your wish for <strong class="text-[#c82333]">Akansha The Alpha</strong>. Everything stays sealed safely until December 25 midnight.
+        </p>
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button id="addAnotherBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#1e6b43] text-white text-xs font-extrabold">
+            Add Another Wish
+          </button>
+          <button id="thankYouBackBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#c82333] text-white text-xs font-extrabold">
+            Back to Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Plaque -->
+    <footer class="pt-4 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#141742]/80 border border-[#f5b82e]/35 text-[11px] font-bold text-[#ffe9b8]">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="#f5b82e"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Created by Aaditya for her best Jobro</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       MODAL 1: AADITYA'S "BEST JOBRO" 7-ITEM POP-UP SHOWCASE
+       ===================================================================== -->
+  <div id="jobroModal" class="hidden modal-backdrop z-50 flex flex-col items-center p-3 sm:p-5">
+    <div class="w-full max-w-lg space-y-4 my-auto pb-8">
+      <div class="flex items-center justify-between gap-2">
+        <button id="replayJobroAnimBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#f5b82e] text-[#362117] text-xs font-extrabold flex items-center gap-1.5 shadow">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>Replay Animation</span>
+        </button>
+        <button id="closeJobroModalBtn" type="button" class="px-4 py-1.5 rounded-full bg-[#c82333] text-white text-xs font-extrabold border border-[#f5b82e]">
+          Close
+        </button>
+      </div>
+
+      <div class="velvet-card rounded-3xl p-4 sm:p-5 text-center space-y-2 border-2 border-[#f5b82e]">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-[#c82333] text-[#fff9ee] text-[10px] font-extrabold uppercase tracking-wider">
+          Balkeshwar Edition Keepsake
+        </span>
+        <p class="font-display text-base sm:text-lg text-[#ffe9b8] leading-relaxed">
+          "Created by Aaditya for her best Jobro — will never regret being stuck for so long in that balkeshwar wala jam and noticing you."
+        </p>
+      </div>
+
+      <div id="jobroShowcaseContainer" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: ORNAMENT STATIONERY CARD MODAL (WHEN CLICKING A TREE ORNAMENT)
+       ===================================================================== -->
+  <div id="ornamentCardModal" class="hidden modal-backdrop z-50 flex items-center justify-center p-4">
+    <div class="stationery-card w-full max-w-sm rounded-3xl p-6 space-y-4 relative my-auto">
+      <button id="closeOrnCardBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#c82333]/15 text-[#c82333] font-extrabold">X</button>
+      <div id="ornCardBody" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: 3D PAGE-TURNING SCRAPBOOK & 5 VINTAGE RUBBER STAMPS
+       ===================================================================== -->
+  <div id="scrapbookModal" class="hidden modal-backdrop z-50 flex flex-col items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-md flex items-center justify-between mb-2 px-1">
+      <span class="text-xs font-bold text-[#f5b82e]">Tap Prev/Next to flip pages</span>
+      <button id="closeScrapbookBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#c82333] text-white text-xs font-extrabold border border-[#f5b82e]">
+        Close
+      </button>
+    </div>
+
+    <div class="scrapbook-cover w-full max-w-md rounded-2xl p-2 sm:p-2.5 relative">
+      <div class="absolute -top-1 right-6 w-4 h-10 bg-[#f5b82e] rounded-b-sm shadow z-30 pointer-events-none"></div>
+
+      <div id="notebookStage" class="notebook-stage relative w-full h-[56vh] max-h-[480px]">
+        <div id="notebookUnderPage" class="absolute inset-0 ruled-paper rounded-xl p-5 overflow-y-auto"></div>
+        <div id="notebookTopPage" class="turning-sheet">
+          <div id="notebookFrontFace" class="sheet-face ruled-paper p-5"></div>
+          <div class="sheet-face sheet-back flex items-center justify-center">
+            <span class="font-display text-lg text-[#c82333]/25">Akansha The Alpha</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full max-w-md flex items-center justify-between mt-2.5 px-1">
+      <button id="prevPageBtn" type="button" class="px-4 py-2 rounded-xl bg-[#22235c] text-[#fff9ee] text-xs font-extrabold border border-[#f5b82e]/50">
+        Prev Page
+      </button>
+      <span id="pageNumberLabel" class="text-xs font-extrabold text-[#ffe9b8]">Page 1 of 1</span>
+      <button id="nextPageBtn" type="button" class="px-4 py-2 rounded-xl bg-[#22235c] text-[#fff9ee] text-xs font-extrabold border border-[#f5b82e]/50">
+        Next Page
+      </button>
+    </div>
+
+    <!-- 5 Clickable Vintage Rubber Stamps -->
+    <div class="w-full max-w-md mt-2.5 rounded-2xl bg-[#4b2e20] border-2 border-[#f5b82e] p-2.5 space-y-2 shadow-xl">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-extrabold text-[#ffe9b8]">Tap a stamp, then tap the page</span>
+        <div class="flex items-center gap-1.5">
+          <button id="quickStampBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#f5b82e] text-[#362117] text-[11px] font-extrabold">
+            Stamp Now
+          </button>
+          <button id="undoStampBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 text-[#fff9ee] text-[11px] font-bold">
+            Undo
+          </button>
+        </div>
+      </div>
+      <div id="stampTrayGrid" class="grid grid-cols-5 gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: UNWRAPPED "OPEN WHEN" PRESENT CARD
+       ===================================================================== -->
+  <div id="giftModal" class="hidden modal-backdrop z-50 flex items-center justify-center p-4">
+    <div class="stationery-card w-full max-w-sm rounded-3xl p-6 space-y-4 relative my-auto">
+      <button id="closeGiftModalBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#c82333]/15 text-[#c82333] font-extrabold">X</button>
+      <p class="text-xs font-extrabold uppercase tracking-wider text-[#c82333]">Unwrapped Present</p>
+      <h3 id="giftModalTitle" class="font-display text-xl text-[#362117]"></h3>
+      <p id="giftModalNote" class="font-hand text-2xl text-[#362117] leading-relaxed whitespace-pre-line"></p>
+      <div class="pt-2.5 border-t border-[#362117]/15 flex items-center justify-between text-xs font-bold text-[#5c3d2e]">
+        <span>From <strong id="giftModalSender"></strong></span>
+        <span>December 25, 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: FULL-SCREEN IN-PAGE PHOTO LIGHTBOX
+       ===================================================================== -->
+  <div id="photoLightbox" class="hidden modal-backdrop z-[65] flex flex-col items-center justify-center p-4">
+    <button id="closeLightboxBtn" type="button" class="self-end mb-3 px-4 py-1.5 rounded-full bg-[#c82333] text-white text-xs font-extrabold border border-[#f5b82e]">
+      Close
+    </button>
+    <img id="lightboxImg" src="" alt="Birthday memory" class="max-w-full max-h-[75vh] rounded-2xl border-4 border-[#fff9ee] shadow-2xl object-contain" />
+    <p id="lightboxCaption" class="mt-3 font-hand text-2xl text-[#ffe9b8] text-center"></p>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 6: DEVELOPER MASTER PIN GATE (PIN: 2512)
+       ===================================================================== -->
+  <div id="masterPinModal" class="hidden modal-backdrop z-[55] flex items-center justify-center p-4">
+    <form id="masterPinForm" class="velvet-card w-full max-w-xs rounded-3xl p-6 text-center space-y-4 relative my-auto">
+      <button type="button" id="closePinModalBtn" class="absolute top-3.5 right-3.5 text-[#ffe9b8] text-xs font-extrabold">X</button>
+      <h3 class="font-display text-xl text-[#f5b82e]">Developer Master Gate</h3>
+      <p class="text-xs text-[#fff9ee]/85">Enter your 4-digit PIN to open Master Control.</p>
+      <input id="masterPinInput" type="password" inputmode="numeric" maxlength="8" required placeholder="PIN" class="w-full text-center tracking-[0.35em] rounded-xl bg-[#141742] border-2 border-[#f5b82e]/50 px-4 py-3 text-lg font-extrabold text-[#fff9ee]" />
+      <button type="submit" class="w-full py-3 rounded-xl bg-[#f5b82e] text-[#362117] font-extrabold text-sm">
+        Unlock Master Control
+      </button>
+    </form>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 7: DEVELOPER MASTER CONTROL (AADITYA)
+       ===================================================================== -->
+  <div id="masterControlModal" class="hidden modal-backdrop z-[55] flex items-start justify-center p-3 sm:p-5">
+    <div class="velvet-card w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-5 my-4 relative">
+      <div class="flex items-center justify-between border-b border-white/15 pb-3">
+        <h3 class="font-display text-xl text-[#f5b82e]">Developer Master Control</h3>
+        <button id="closeMasterModalBtn" type="button" class="px-3 py-1 rounded-lg bg-[#c82333] text-white text-xs font-extrabold">Close</button>
+      </div>
+
+      <!-- Live Firebase Cloud Status + Test Cloud Write -->
+      <div class="bg-[#141742] rounded-2xl p-3.5 border border-[#f5b82e]/40 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#f5b82e]">Firebase Cloud Status</span>
+          <span id="fbStatusBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300">Connecting...</span>
+        </div>
+        <div class="text-[11px] text-[#ffe9b8]/90">
+          Project: <strong class="text-white">akansha-birthday-e7b0c</strong> • Wishes: <strong id="fbWishCount" class="text-[#33b8c8]">0</strong>
+        </div>
+        <button id="testCloudWriteBtn" type="button" class="w-full py-2 rounded-xl bg-[#1e6b43] text-white text-xs font-extrabold border border-[#f5b82e]/60">
+          Test Cloud Write
+        </button>
+      </div>
+
+      <!-- Role / View Switcher -->
+      <div class="space-y-2.5">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#f5b82e]">Role / View Switcher</h4>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="modeCountdownBtn" type="button" class="py-2 rounded-xl bg-white/10 text-xs font-extrabold">Countdown View</button>
+          <button id="modeFriendBtn" type="button" class="py-2 rounded-xl bg-[#c82333] text-xs font-extrabold">Friend Submission Studio</button>
+          <button id="modeStarLockBtn" type="button" class="py-2 rounded-xl bg-[#7c3aed] text-xs font-extrabold">Dec 25 Constellation Lock</button>
+          <button id="modeUnlockedBtn" type="button" class="py-2 rounded-xl bg-[#1e6b43] text-xs font-extrabold">Unlocked VIP Vault</button>
+        </div>
+
+        <button id="masterPreviewJobroBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#f5b82e] to-[#d97706] text-[#362117] text-xs font-extrabold flex items-center justify-center gap-2 shadow">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Preview Aaditya's 7-Item Jobro Surprise</span>
+        </button>
+
+        <label class="flex items-center justify-between gap-3 bg-[#141742] p-3 rounded-xl border border-white/10 cursor-pointer">
+          <div>
+            <div class="text-xs font-extrabold text-[#33b8c8]">Load Sample Wishes (Layout Test)</div>
+            <div class="text-[11px] text-[#ffe9b8]/80">Local preview only. Does not modify Firestore.</div>
+          </div>
+          <input id="cfgSampleWishes" type="checkbox" class="w-4 h-4 accent-[#33b8c8]" />
+        </label>
+      </div>
+
+      <!-- Quick-Copy Links & Keepsake Export -->
+      <div class="space-y-2 pt-2 border-t border-white/15">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#f5b82e]">Share Links & Keepsake</h4>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="copyFriendLinkBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#33b8c8] text-[#1a1f4c] text-xs font-extrabold">
+            Copy Friend Invite Link
+          </button>
+          <button id="copyVipLinkBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#f5b82e] text-[#362117] text-xs font-extrabold">
+            Copy VIP Link
+          </button>
+        </div>
+        <button id="masterDownloadKeepsakeBtn" type="button" class="w-full py-2 rounded-xl bg-white/15 text-[#fff9ee] text-xs font-extrabold">
+          Download HTML Keepsake
+        </button>
+      </div>
+
+      <!-- Shared Vintage Cassette Mixtape Studio -->
+      <div class="space-y-2.5 pt-2 border-t border-white/15">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#f5b82e]">Shared Vintage Cassette Mixtape Studio</h4>
+        <div class="bg-[#141742] p-3 rounded-2xl space-y-2 border border-[#f5b82e]/30">
+          <input id="cfgTrackTitle" type="text" maxlength="50" placeholder="Song Title" class="w-full rounded-xl bg-[#1d2059] border border-white/15 px-3 py-2 text-xs text-white" />
+          <input id="cfgTrackArtist" type="text" maxlength="45" placeholder="Artist Name" class="w-full rounded-xl bg-[#1d2059] border border-white/15 px-3 py-2 text-xs text-white" />
+          <input id="cfgTrackUrl" type="text" placeholder="Direct MP3 URL or path (e.g. songs/song7.mp3)" class="w-full rounded-xl bg-[#1d2059] border border-white/15 px-3 py-2 text-xs text-white" />
+          <button id="addTrackBtn" type="button" class="w-full py-2 rounded-xl bg-[#1e6b43] text-white text-xs font-extrabold border border-[#f5b82e]">
+            Add Track to Shared Cassette
+          </button>
+          <div id="masterTrackList" class="space-y-1.5 max-h-36 overflow-y-auto pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Wish & Photo Moderation List -->
+      <div class="space-y-2 pt-2 border-t border-white/15">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#f5b82e]">Wish & Photo Moderation</h4>
+        <div id="masterSubmissionsList" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated HTML5 Audio Element -->
+  <audio id="cassetteAudioEl" playsinline preload="none" class="hidden"></audio>
+
+  <!-- Toast Notification -->
+  <div id="toastWrap" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[75] pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastMsg" class="px-5 py-2.5 rounded-full bg-[#f5b82e] text-[#362117] text-xs font-extrabold shadow-xl"></div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT (Synchronous DOM Boot First, Dynamic Firebase Async)
+       ===================================================================== -->
+  <script>
+    /* ---------------------------------------------------------------------
+       1. PRE-WIRED FIREBASE CONFIG & EXACT 6-SONG CASSETTE ORDER
+       --------------------------------------------------------------------- */
+    const manualConfig = {
+      apiKey: "AIzaSyB0Ce_swKZy03RnlzfcNf3KcDIztf9fqYM",
+      authDomain: "akansha-birthday-e7b0c.firebaseapp.com",
+      projectId: "akansha-birthday-e7b0c",
+      storageBucket: "akansha-birthday-e7b0c.firebasestorage.app",
+      messagingSenderId: "363948914257",
+      appId: "1:363948914257:web:6072b8a07fde15cdea6a70"
+    };
+
+    const DEFAULT_CASSETTE_SONGS = [
+      { title: "Lovers Rock", artist: "TV Girl", url: "songs/song1.mp3", melody: "Silent Night" },
+      { title: "Stand By Me", artist: "Ben E. King", url: "songs/song2.mp3", melody: "We Wish You a Merry Christmas" },
+      { title: "Pyramids", artist: "Frank Ocean", url: "songs/song3.mp3", melody: "Jingle Bells" },
+      { title: "Last Christmas", artist: "Wham!", url: "songs/song4.mp3", melody: "Deck the Halls" },
+      { title: "O Saki Saki", artist: "Neha Kakkar, Tulsi Kumar", url: "songs/song5.mp3", melody: "Silent Night" },
+      { title: "NOKIA", artist: "PARTYNEXTDOOR, Drake", url: "songs/song6.mp3", melody: "We Wish You a Merry Christmas" }
+    ];
+
+    const JOBRO_SHOWCASE_ITEMS = [
+      {
+        type: 'card',
+        title: 'THE ALPHA • BEST JOBRO EDITION',
+        src: 'photos/aaditya1.jpg',
+        caption: 'Akansha The Alpha & Aaditya',
+        backMessage: 'To my best Jobro: Out of every unexpected turn, getting stuck for so long in that balkeshwar wala jam and noticing you is a moment I will never regret. Wishing you the happiest Christmas birthday ever!'
+      },
+      {
+        type: 'letter',
+        title: 'From That Balkeshwar Wala Jam to Today',
+        src: 'photos/aaditya2.jpg',
+        retrySrc: 'photos/aaditya2 .jpg',
+        body: 'Dear Akansha,\n\nCreated by Aaditya for her best Jobro — will never regret being stuck for so long in that balkeshwar wala jam and noticing you.\n\nThank you for all the laughter, the endless conversations, and for always carrying that unstoppable Alpha energy. Have the most magical Christmas birthday.\n\nAlways cheering for you,\nAaditya'
+      },
+      { type: 'photo', src: 'photos/aaditya3.jpg', caption: 'Memory 03 • Best Jobro Energy', tilt: -4 },
+      { type: 'photo', src: 'photos/aaditya4.jpg', caption: 'Memory 04 • Unforgettable Laughs', tilt: 3 },
+      { type: 'photo', src: 'photos/aaditya5.jpg', caption: 'Memory 05 • Always Got Your Back', tilt: -3 },
+      { type: 'photo', src: 'photos/aaditya6.jpg', caption: 'Memory 06 • Christmas Midnight Cheer', tilt: 4 },
+      { type: 'photo', src: 'photos/aaditya7.jpg', caption: 'Memory 07 • Here Is to Many More Years', tilt: -2 }
+    ];
+
+    const TREE_COORDINATES = [
+      { x: 186, y: 156 }, { x: 234, y: 162 }, { x: 162, y: 214 }, { x: 258, y: 218 },
+      { x: 210, y: 210 }, { x: 138, y: 278 }, { x: 282, y: 282 }, { x: 184, y: 274 },
+      { x: 236, y: 276 }, { x: 114, y: 342 }, { x: 306, y: 344 }, { x: 164, y: 338 },
+      { x: 256, y: 340 }, { x: 210, y: 332 }, { x: 92, y: 404 },  { x: 328, y: 406 },
+      { x: 146, y: 400 }, { x: 274, y: 402 }, { x: 210, y: 396 }, { x: 76, y: 462 },
+      { x: 344, y: 464 }, { x: 134, y: 458 }, { x: 286, y: 460 }, { x: 210, y: 454 }
+    ];
+
+    const CONSTELLATION_STARS = [
+      { id: 1, label: 'Star 1', x: 95, y: 148 },
+      { id: 2, label: 'Star 2', x: 180, y: 54 },
+      { id: 3, label: 'Star 3', x: 268, y: 144 }
+    ];
+
+    const ORNAMENT_TYPES = [
+      { id: 'bauble', label: 'Classic Bauble' },
+      { id: 'star', label: 'Star' },
+      { id: 'candycane', label: 'Candy Cane' },
+      { id: 'snowflake', label: 'Snowflake' }
+    ];
+
+    const ORNAMENT_COLORS = ['#c82333', '#f5b82e', '#1e6b43', '#b5175c', '#33b8c8', '#7c3aed'];
+
+    const GIFT_BOX_THEMES = [
+      { box: '#c82333', lid: '#a31a28', ribbon: '#f5b82e' },
+      { box: '#1e6b43', lid: '#155232', ribbon: '#f5b82e' },
+      { box: '#b5175c', lid: '#911149', ribbon: '#fff9ee' },
+      { box: '#272462', lid: '#1a184a', ribbon: '#33b8c8' }
+    ];
+
+    const RUBBER_STAMPS = [
+      {
+        id: 'bestie',
+        label: 'BESTIE APPROVED',
+        svg: `<svg viewBox="0 0 92 92" class="w-20 h-20"><circle cx="46" cy="46" r="40" fill="rgba(200,35,51,0.14)" stroke="#c82333" stroke-width="3" stroke-dasharray="5 3"/><text x="46" y="42" text-anchor="middle" fill="#a31a28" font-size="10" font-weight="800">BESTIE</text><text x="46" y="55" text-anchor="middle" fill="#a31a28" font-size="8.5" font-weight="800">APPROVED</text></svg>`
+      },
+      {
+        id: 'vip',
+        label: 'DEC 25 VIP',
+        svg: `<svg viewBox="0 0 92 92" class="w-20 h-20"><rect x="8" y="18" width="76" height="56" rx="12" fill="rgba(245,184,46,0.18)" stroke="#d97706" stroke-width="3"/><text x="46" y="43" text-anchor="middle" fill="#b45309" font-size="11" font-weight="800">DEC 25</text><text x="46" y="57" text-anchor="middle" fill="#b45309" font-size="12" font-weight="800">VIP</text></svg>`
+      },
+      {
+        id: 'alpha',
+        label: 'ALPHA ENERGY',
+        svg: `<svg viewBox="0 0 92 92" class="w-20 h-20"><polygon points="46,6 55,24 75,20 67,38 83,50 65,58 69,78 50,70 37,84 32,65 13,66 23,48 11,33 30,29" fill="rgba(181,23,92,0.16)" stroke="#b5175c" stroke-width="2.5"/><text x="46" y="44" text-anchor="middle" fill="#911149" font-size="10" font-weight="800">ALPHA</text><text x="46" y="56" text-anchor="middle" fill="#911149" font-size="9.5" font-weight="800">ENERGY</text></svg>`
+      },
+      {
+        id: 'core',
+        label: 'CORE MEMORY',
+        svg: `<svg viewBox="0 0 92 92" class="w-20 h-20"><circle cx="46" cy="46" r="39" fill="rgba(30,107,67,0.14)" stroke="#1e6b43" stroke-width="3.5" stroke-dasharray="8 4"/><text x="46" y="43" text-anchor="middle" fill="#155232" font-size="11" font-weight="800">CORE</text><text x="46" y="56" text-anchor="middle" fill="#155232" font-size="9.5" font-weight="800">MEMORY</text></svg>`
+      },
+      {
+        id: 'forever',
+        label: 'KEEP FOREVER',
+        svg: `<svg viewBox="0 0 92 92" class="w-20 h-20"><rect x="6" y="22" width="80" height="48" rx="24" fill="rgba(51,184,200,0.18)" stroke="#0e8a9a" stroke-width="3"/><text x="46" y="43" text-anchor="middle" fill="#0b6d7a" font-size="10.5" font-weight="800">KEEP</text><text x="46" y="57" text-anchor="middle" fill="#0b6d7a" font-size="10" font-weight="800">FOREVER</text></svg>`
+      }
+    ];
+
+    const SAMPLE_WISHES_PREVIEW = [
+      {
+        id: 'sample-1',
+        name: 'Meera',
+        style: 'bauble',
+        color: '#c82333',
+        letter: 'Happy Birthday on the brightest night of the year, Akansha The Alpha! Wishing you warmth, laughter, and an unforgettable year ahead.',
+        photo: 'https://placehold.co/600x450/1e6b43/fff9ee?text=Winter+Celebration',
+        songTitle: 'Last Christmas - Wham!',
+        openWhenPrompt: 'Open when you miss your friends',
+        openWhenNote: 'No matter how busy life gets, one text is all it takes and we are right there with you.',
+        stamps: []
+      },
+      {
+        id: 'sample-2',
+        name: 'Aarav',
+        style: 'star',
+        color: '#f5b82e',
+        letter: 'Two celebrations in one night because one was never enough for you. Thank you for always bringing calm, joyful energy wherever you go.',
+        photo: 'https://placehold.co/600x450/c82333/fff9ee?text=Midnight+Toast',
+        songTitle: 'Stand By Me - Ben E. King',
+        openWhenPrompt: 'Open on your next big win',
+        openWhenNote: 'You earned every bit of this moment. Celebrate loudly and keep shining just as brightly as tonight.',
+        stamps: []
+      }
+    ];
+
+    /* ---------------------------------------------------------------------
+       2. APPLICATION STATE & LOCALSTORAGE MIRROR
+       --------------------------------------------------------------------- */
+    const STORAGE_KEY = 'akansha_alpha_xmas_v6';
+    const MASTER_PIN = '2512';
+    const params = new URLSearchParams(window.location.search);
+    const isFriendParam = params.get('mode') === 'friend';
+    const isMasterParam = params.get('master') === '1';
+
+    const state = {
+      customTracks: [],
+      currentTrackIdx: 0,
+      masterUnlocked: false,
+      forceShowStarLock: false,
+      sampleWishesMode: false,
+      treeLit: false,
+      realWishes: [],
+      tappedStars: [],
+      currentPageIdx: 0,
+      selectedStampId: 'bestie',
+      fStyle: 'bauble',
+      fColor: '#c82333',
+      fCustomOrnPng: '',
+      fPhotoData: '',
+      fVoiceData: ''
+    };
+
+    function getAllCassetteSongs() {
+      return [...DEFAULT_CASSETTE_SONGS, ...state.customTracks];
+    }
+
+    function getActiveWishes() {
+      return state.sampleWishesMode ? [...state.realWishes, ...SAMPLE_WISHES_PREVIEW] : state.realWishes;
+    }
+
+    function isChristmasMidnightIST() {
+      return Date.now() >= new Date('2026-12-25T00:00:00+05:30').getTime();
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (Array.isArray(d.customTracks)) state.customTracks = d.customTracks;
+        if (Array.isArray(d.realWishes)) state.realWishes = d.realWishes;
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          customTracks: state.customTracks,
+          realWishes: state.realWishes
+        }));
+      } catch (e) { /* ignore quota issues */ }
+    }
+
+    /* ---------------------------------------------------------------------
+       3. VINTAGE CASSETTE & WEB AUDIO CELESTA FALLBACK (WITH DUCKING)
+       --------------------------------------------------------------------- */
+    const MELODIES = {
+      'Silent Night': [
+        [392.0, 261.63, 1.5], [440.0, 261.63, 0.5], [392.0, 261.63, 1.0], [329.63, 261.63, 2.2],
+        [587.33, 293.66, 2.0], [587.33, 293.66, 1.0], [493.88, 246.94, 2.2], [523.25, 261.63, 2.0]
+      ],
+      'We Wish You a Merry Christmas': [
+        [261.63, 130.81, 1.0], [349.23, 174.61, 1.0], [349.23, 174.61, 0.5], [392.0, 196.0, 0.5],
+        [349.23, 174.61, 0.5], [329.63, 164.81, 0.5], [293.66, 146.83, 1.0], [293.66, 146.83, 1.0]
+      ],
+      'Jingle Bells': [
+        [329.63, 130.81, 1.0], [329.63, 130.81, 1.0], [329.63, 130.81, 2.0],
+        [329.63, 130.81, 1.0], [392.0, 196.0, 1.0], [261.63, 130.81, 1.5], [293.66, 146.83, 0.5], [329.63, 130.81, 2.0]
+      ],
+      'Deck the Halls': [
+        [392.0, 196.0, 1.5], [349.23, 174.61, 0.5], [329.63, 164.81, 1.0], [293.66, 146.83, 1.0],
+        [261.63, 130.81, 1.0], [293.66, 146.83, 1.0], [329.63, 164.81, 1.0], [261.63, 130.81, 1.5]
+      ]
+    };
+
+    const cassetteAudioEl = document.getElementById('cassetteAudioEl');
+
+    const audioEngine = {
+      ctx: null,
+      masterGain: null,
+      musicGain: null,
+      fireGain: null,
+      playing: false,
+      fireOn: false,
+      ducked: false,
+      volume: 0.7,
+      usingFallbackSynth: false,
+      melodyName: 'Silent Night',
+      noteIdx: 0,
+      noteTimer: null,
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AC();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.volume;
+          this.masterGain.connect(this.ctx.destination);
+
+          this.musicGain = this.ctx.createGain();
+          this.musicGain.gain.value = 0.25;
+          this.musicGain.connect(this.masterGain);
+
+          this.fireGain = this.ctx.createGain();
+          this.fireGain.gain.value = 0;
+          this.fireGain.connect(this.masterGain);
+
+          this.buildHearthNoise();
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+      },
+
+      playCelesta(freq, bass, durSec) {
+        if (!this.ctx || !freq) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.connect(g);
+        g.connect(this.musicGain);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.4, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + durSec + 0.35);
+        osc.start(now);
+        osc.stop(now + durSec + 0.4);
+
+        if (bass) {
+          const bOsc = this.ctx.createOscillator();
+          const bG = this.ctx.createGain();
+          bOsc.type = 'triangle';
+          bOsc.frequency.setValueAtTime(bass, now);
+          bOsc.connect(bG);
+          bG.connect(this.musicGain);
+          bG.gain.setValueAtTime(0.001, now);
+          bG.gain.linearRampToValueAtTime(0.18, now + 0.03);
+          bG.gain.exponentialRampToValueAtTime(0.001, now + durSec + 0.45);
+          bOsc.start(now);
+          bOsc.stop(now + durSec + 0.5);
+        }
+      },
+
+      stepMelody() {
+        clearTimeout(this.noteTimer);
+        if (!this.playing || !this.usingFallbackSynth) return;
+        const seq = MELODIES[this.melodyName] || MELODIES['Silent Night'];
+        const [freq, bass, beats] = seq[this.noteIdx % seq.length];
+        if (!this.ducked) this.playCelesta(freq, bass, beats * 0.44);
+        this.noteIdx = (this.noteIdx + 1) % seq.length;
+        const pct = Math.max(8, Math.round(((this.noteIdx % seq.length) / seq.length) * 100));
+        document.getElementById('cassetteProgressBar').style.width = `${pct}%`;
+        document.getElementById('cassetteScrubber').value = pct;
+        this.noteTimer = setTimeout(() => this.stepMelody(), beats * 440);
+      },
+
+      startFallbackSynth(melody) {
+        this.usingFallbackSynth = true;
+        this.melodyName = melody || 'Silent Night';
+        this.ensureContext();
+        this.stepMelody();
+      },
+
+      selectTrack(idx, autoPlay) {
+        const songs = getAllCassetteSongs();
+        state.currentTrackIdx = (idx + songs.length) % songs.length;
+        const track = songs[state.currentTrackIdx];
+        clearTimeout(this.noteTimer);
+        this.usingFallbackSynth = false;
+
+        if (track.url) {
+          cassetteAudioEl.src = track.url;
+          cassetteAudioEl.volume = this.ducked ? 0.08 : this.volume;
+          if (autoPlay) {
+            this.playing = true;
+            cassetteAudioEl.play().catch(() => {
+              this.startFallbackSynth(track.melody);
+            });
+          }
+        } else {
+          cassetteAudioEl.pause();
+          cassetteAudioEl.removeAttribute('src');
+          if (autoPlay) {
+            this.playing = true;
+            this.startFallbackSynth(track.melody);
+          }
+        }
+        renderCassetteDeck();
+      },
+
+      togglePlay() {
+        if (this.playing) {
+          this.playing = false;
+          clearTimeout(this.noteTimer);
+          cassetteAudioEl.pause();
+          renderCassetteDeck();
+        } else {
+          this.selectTrack(state.currentTrackIdx, true);
+        }
+      },
+
+      setDucked(isDucked) {
+        this.ducked = isDucked;
+        if (!this.usingFallbackSynth) {
+          cassetteAudioEl.volume = isDucked ? 0.08 : this.volume;
+        }
+        if (this.ctx && this.musicGain) {
+          this.musicGain.gain.value = isDucked ? 0.03 : 0.25;
+        }
+      },
+
+      buildHearthNoise() {
+        const len = this.ctx.sampleRate * 2;
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          d[i] = (last + 0.02 * w) / 1.02;
+          last = d[i];
+          d[i] *= 2;
+          if (Math.random() > 0.9994) d[i] += (Math.random() - 0.5) * 1.1;
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const lp = this.ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 360;
+        src.connect(lp);
+        lp.connect(this.fireGain);
+        src.start();
+      },
+
+      toggleHearth() {
+        this.ensureContext();
+        this.fireOn = !this.fireOn;
+        this.fireGain.gain.value = this.fireOn ? 0.26 : 0;
+        return this.fireOn;
+      },
+
+      playPageFlip() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.1);
+        g.gain.setValueAtTime(0.08, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(g);
+        g.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      }
+    };
+
+    function renderCassetteDeck() {
+      const songs = getAllCassetteSongs();
+      const idx = state.currentTrackIdx % songs.length;
+      const track = songs[idx];
+
+      document.getElementById('cassetteDeck').classList.toggle('cassette-playing', audioEngine.playing);
+      document.getElementById('cassettePlayLabel').textContent = audioEngine.playing ? 'Pause' : 'Play';
+      document.getElementById('cassettePlayIcon').innerHTML = audioEngine.playing
+        ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+        : '<polygon points="6 4 20 12 6 20 6 4"/>';
+
+      document.getElementById('cassetteTrackBadge').textContent = `Track ${String(idx + 1).padStart(2, '0')} of ${String(songs.length).padStart(2, '0')}`;
+      document.getElementById('cassetteTypeBadge').textContent = audioEngine.usingFallbackSynth ? 'Music Box Fallback' : 'Jobro Mixtape';
+      document.getElementById('cassetteTitle').textContent = track.title;
+      document.getElementById('cassetteArtist').textContent = track.artist || 'Akansha Mixtape';
+
+      const listEl = document.getElementById('mixtapeTracklistItems');
+      listEl.innerHTML = '';
+      songs.forEach((s, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const active = i === idx;
+        btn.className = `w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 text-xs ${active ? 'bg-[#c82333] text-[#fff9ee] font-extrabold' : 'hover:bg-[#362117]/10 text-[#362117] font-bold'}`;
+        btn.innerHTML = `<span class="truncate">${String(i + 1).padStart(2, '0')}. ${escapeHtml(s.title)}</span><span class="text-[10px] opacity-80 shrink-0">${escapeHtml(s.artist || '')}</span>`;
+        btn.addEventListener('click', () => audioEngine.selectTrack(i, true));
+        listEl.appendChild(btn);
+      });
+    }
+
+    cassetteAudioEl.addEventListener('error', () => {
+      if (audioEngine.playing) {
+        const songs = getAllCassetteSongs();
+        const track = songs[state.currentTrackIdx % songs.length];
+        audioEngine.startFallbackSynth(track && track.melody);
+        renderCassetteDeck();
+      }
+    });
+    cassetteAudioEl.addEventListener('timeupdate', () => {
+      if (!cassetteAudioEl.duration || isNaN(cassetteAudioEl.duration)) return;
+      const pct = Math.min(100, Math.round((cassetteAudioEl.currentTime / cassetteAudioEl.duration) * 100));
+      document.getElementById('cassetteProgressBar').style.width = `${Math.max(4, pct)}%`;
+      document.getElementById('cassetteScrubber').value = pct;
+    });
+    cassetteAudioEl.addEventListener('ended', () => audioEngine.selectTrack(state.currentTrackIdx + 1, true));
+
+    /* ---------------------------------------------------------------------
+       4. LIGHTWEIGHT 36-FLAKE SNOWFALL CANVAS (DPR = 1) & CONFETTI BURST
+       --------------------------------------------------------------------- */
+    const snowCanvas = document.getElementById('snowCanvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    let snowEnabled = true;
+    let snowPaused = false;
+    let snowRaf = null;
+    let snowflakes = [];
+
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      snowflakes = Array.from({ length: 36 }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.2 + 1.4,
+        vy: Math.random() * 0.7 + 0.45,
+        vx: (Math.random() - 0.5) * 0.4
+      }));
+    }
+
+    function tickSnow() {
+      if (!snowEnabled || snowPaused || document.hidden) {
+        snowRaf = null;
+        return;
+      }
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCtx.fillStyle = 'rgba(255, 249, 238, 0.85)';
+      snowCtx.beginPath();
+      for (let i = 0; i < snowflakes.length; i++) {
+        const f = snowflakes[i];
+        f.y += f.vy;
+        f.x += f.vx;
+        if (f.y > snowCanvas.height) {
+          f.y = -6;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        snowCtx.moveTo(f.x + f.r, f.y);
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      snowCtx.fill();
+      snowRaf = requestAnimationFrame(tickSnow);
+    }
+
+    function launchConfetti() {
+      const c = document.getElementById('confettiCanvas');
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      c.classList.remove('hidden');
+      const ctx = c.getContext('2d');
+      const colors = ['#f5b82e', '#c82333', '#33b8c8', '#fff9ee', '#b5175c', '#4ade80'];
+      const pieces = Array.from({ length: 55 }, () => ({
+        x: c.width / 2,
+        y: c.height / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -12 - 4,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function step() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+        });
+        frames++;
+        if (frames < 65) requestAnimationFrame(step);
+        else c.classList.add('hidden');
+      }
+      requestAnimationFrame(step);
+    }
+
+    function setScenePaused(paused) {
+      snowPaused = paused;
+      document.body.classList.toggle('paused-anims', paused);
+      if (!paused && snowEnabled && !snowRaf) {
+        snowRaf = requestAnimationFrame(tickSnow);
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       5. AADITYA'S "BEST JOBRO" 7-ITEM POP-UP SHOWCASE
+       --------------------------------------------------------------------- */
+    function getJobroFallbackSvg(idx) {
+      const palettes = [
+        { bg: '#c82333', accent: '#f5b82e', label: 'THE ALPHA • BEST JOBRO' },
+        { bg: '#1e6b43', accent: '#f5b82e', label: 'Balkeshwar Keepsake' },
+        { bg: '#272462', accent: '#33b8c8', label: 'Memory Frame 03' },
+        { bg: '#b5175c', accent: '#f5b82e', label: 'Memory Frame 04' },
+        { bg: '#1e6b43', accent: '#fff9ee', label: 'Memory Frame 05' },
+        { bg: '#c82333', accent: '#33b8c8', label: 'Memory Frame 06' },
+        { bg: '#d97706', accent: '#fff9ee', label: 'Memory Frame 07' }
+      ];
+      const p = palettes[idx % palettes.length];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" fill="${p.bg}"/><circle cx="200" cy="122" r="56" fill="none" stroke="${p.accent}" stroke-width="5"/><polygon points="200,82 211,110 241,112 217,130 225,158 200,141 175,158 183,130 159,112 189,110" fill="${p.accent}"/><text x="200" y="216" text-anchor="middle" fill="#fff9ee" font-family="Georgia,serif" font-size="20" font-weight="bold">${p.label}</text><text x="200" y="244" text-anchor="middle" fill="${p.accent}" font-family="sans-serif" font-size="13" font-weight="bold">Akansha The Alpha &amp; Aaditya</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function openJobroShowcase() {
+      document.getElementById('jobroModal').classList.remove('hidden');
+      setScenePaused(true);
+      renderJobroShowcaseItems();
+    }
+
+    function renderJobroShowcaseItems() {
+      const container = document.getElementById('jobroShowcaseContainer');
+      container.innerHTML = '';
+
+      // ITEM 1: Special Gold-Foil Collector's Card with 3D Tap-to-Flip
+      const cardItem = JOBRO_SHOWCASE_ITEMS[0];
+      const fallback1 = getJobroFallbackSvg(0);
+      const cardScene = document.createElement('div');
+      cardScene.className = 'jobro-anim-card flip-card-scene cursor-pointer';
+      cardScene.style.animationDelay = '0.08s';
+      cardScene.innerHTML = `
+        <div class="flip-card-inner">
+          <div class="flip-card-face jobro-gold-card rounded-3xl p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-[#c82333] text-[#fff9ee] text-[10px] font-extrabold uppercase tracking-wider">
+                THE ALPHA • BEST JOBRO EDITION
+              </span>
+              <span class="text-xs font-extrabold text-[#b45309]">Tap to Flip</span>
+            </div>
+            <div class="rounded-2xl overflow-hidden border-2 border-[#f5b82e] bg-[#1a1f4c]">
+              <img src="${cardItem.src}" alt="${escapeHtml(cardItem.title)}" class="w-full h-56 object-cover" />
+            </div>
+            <div class="pt-3 flex items-center justify-between">
+              <div>
+                <h3 class="font-display text-lg text-[#362117]">${escapeHtml(cardItem.caption)}</h3>
+                <p class="text-[11px] font-bold text-[#6e4735]">Special Collector Card 01</p>
+              </div>
+              <button type="button" class="zoom-card-btn px-2.5 py-1 rounded-lg bg-[#c82333] text-[#fff9ee] text-[10px] font-extrabold">Zoom</button>
+            </div>
+          </div>
+          <div class="flip-card-face flip-card-back jobro-gold-card rounded-3xl p-6 flex flex-col items-center justify-center text-center space-y-3">
+            <span class="px-3 py-1 rounded-full bg-[#c82333] text-[#fff9ee] text-[10px] font-extrabold uppercase tracking-wider">
+              Aaditya's Tribute
+            </span>
+            <p class="font-hand text-2xl sm:text-3xl text-[#362117] leading-relaxed">${escapeHtml(cardItem.backMessage)}</p>
+            <span class="text-xs font-extrabold text-[#b45309]">Tap again to flip back</span>
+          </div>
+        </div>
+      `;
+      const img1 = cardScene.querySelector('img');
+      img1.onerror = () => { img1.onerror = null; img1.src = fallback1; };
+      cardScene.querySelector('.zoom-card-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(img1.src, cardItem.title);
+      });
+      cardScene.addEventListener('click', () => {
+        cardScene.classList.toggle('is-flipped');
+        audioEngine.playPageFlip();
+      });
+      container.appendChild(cardScene);
+
+      // ITEM 2: Special Unfolding Wax-Sealed Letter (with automatic aaditya2 .jpg retry)
+      const letterItem = JOBRO_SHOWCASE_ITEMS[1];
+      const fallback2 = getJobroFallbackSvg(1);
+      const letterEl = document.createElement('div');
+      letterEl.className = 'jobro-anim-letter ruled-paper rounded-3xl p-5 sm:p-6 border-2 border-[#f5b82e] shadow-xl relative space-y-3';
+      letterEl.style.animationDelay = '0.32s';
+      letterEl.innerHTML = `
+        <div class="flex items-center justify-between border-b-2 border-[#c82333]/20 pb-2.5">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#c82333]">Special Letter 02</span>
+            <h3 class="font-display text-lg sm:text-xl text-[#362117]">${escapeHtml(letterItem.title)}</h3>
+          </div>
+          <svg width="40" height="40" viewBox="0 0 64 64" class="shrink-0">
+            <circle cx="32" cy="32" r="28" fill="#c82333" stroke="#f5b82e" stroke-width="2.5" />
+            <text x="32" y="40" text-anchor="middle" fill="#fff9ee" font-family="Playfair Display, Georgia, serif" font-size="22" font-weight="800">J</text>
+          </svg>
+        </div>
+        <div class="rounded-xl overflow-hidden border-2 border-[#e6d2b5] cursor-pointer">
+          <img src="${letterItem.src}" alt="Balkeshwar Memory" class="w-full h-44 object-cover" />
+        </div>
+        <p class="font-hand text-[23px] leading-[29px] text-[#362117] whitespace-pre-line">${escapeHtml(letterItem.body)}</p>
+      `;
+      const img2 = letterEl.querySelector('img');
+      let triedSpaceVariant = false;
+      img2.onerror = () => {
+        if (!triedSpaceVariant && letterItem.retrySrc) {
+          triedSpaceVariant = true;
+          img2.src = letterItem.retrySrc;
+        } else {
+          img2.onerror = null;
+          img2.src = fallback2;
+        }
+      };
+      img2.addEventListener('click', () => openLightbox(img2.src, letterItem.title));
+      container.appendChild(letterEl);
+
+      // ITEMS 3 to 7: Five Popping Tilted Polaroids
+      const gridWrap = document.createElement('div');
+      gridWrap.className = 'grid grid-cols-2 gap-3.5 pt-2';
+
+      JOBRO_SHOWCASE_ITEMS.slice(2).forEach((photoItem, idx) => {
+        const realIdx = idx + 2;
+        const fallback = getJobroFallbackSvg(realIdx);
+        const frame = document.createElement('div');
+        frame.className = `jobro-anim-photo polaroid-card relative cursor-pointer ${idx === 4 ? 'col-span-2 max-w-[75%] mx-auto w-full' : ''}`;
+        frame.style.setProperty('--tilt', `${photoItem.tilt}deg`);
+        frame.style.animationDelay = `${0.54 + idx * 0.16}s`;
+        frame.innerHTML = `
+          <div class="washi-tape"></div>
+          <img src="${photoItem.src}" alt="${escapeHtml(photoItem.caption)}" class="w-full h-36 object-cover rounded-sm" />
+          <p class="font-hand text-lg font-bold text-[#362117] leading-tight mt-2">${escapeHtml(photoItem.caption)}</p>
+          <p class="text-[10px] font-extrabold text-[#c82333] mt-0.5">From Aaditya</p>
+        `;
+        const im = frame.querySelector('img');
+        im.onerror = () => { im.onerror = null; im.src = fallback; };
+        frame.addEventListener('click', () => openLightbox(im.src, photoItem.caption));
+        gridWrap.appendChild(frame);
+      });
+
+      container.appendChild(gridWrap);
+    }
+
+    /* ---------------------------------------------------------------------
+       6. VECTOR GRAPHICS HELPERS (ORNAMENTS & WRAPPED GIFT BOXES)
+       --------------------------------------------------------------------- */
+    function getOrnamentSvg(style, color) {
+      switch (style) {
+        case 'star':
+          return `<polygon points="0,-13 3.5,-4 13,-3 6,3 8,12 0,7 -8,12 -6,3 -13,-3 -3.5,-4" fill="${color}" stroke="#fff9ee" stroke-width="1.2"/>`;
+        case 'snowflake':
+          return `<g stroke="${color}" stroke-width="2.4" stroke-linecap="round"><line x1="0" y1="-12" x2="0" y2="12"/><line x1="-10.5" y1="-6" x2="10.5" y2="6"/><line x1="10.5" y1="-6" x2="-10.5" y2="6"/><circle cx="0" cy="0" r="3" fill="#fff9ee"/></g>`;
+        case 'candycane':
+          return `<path d="M-3,11 L-3,-5 C-3,-12 7,-12 7,-5" fill="none" stroke="#fff9ee" stroke-width="5.5" stroke-linecap="round"/><path d="M-3,11 L-3,-5 C-3,-12 7,-12 7,-5" fill="none" stroke="${color}" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="3.5 4"/>`;
+        case 'bauble':
+        default:
+          return `<rect x="-3.5" y="-14" width="7" height="3.5" rx="1" fill="#f5b82e"/><circle cx="0" cy="0" r="11.5" fill="${color}" stroke="#fff9ee" stroke-width="1.2"/><path d="M-9,1 Q0,-5 9,1" fill="none" stroke="#f5b82e" stroke-width="1.8"/>`;
+      }
+    }
+
+    function getGiftBoxSvg(idx) {
+      const t = GIFT_BOX_THEMES[idx % GIFT_BOX_THEMES.length];
+      return `
+        <svg viewBox="0 0 120 100" class="w-24 h-20 overflow-visible">
+          <ellipse cx="60" cy="94" rx="44" ry="4.5" fill="#0d0f2e" opacity="0.4" />
+          <rect x="20" y="40" width="80" height="52" rx="7" fill="${t.box}" stroke="#fff9ee" stroke-opacity="0.4" stroke-width="1.2" />
+          <rect x="53" y="40" width="14" height="52" fill="${t.ribbon}" />
+          <g class="gift-lid">
+            <rect x="14" y="25" width="92" height="16" rx="5" fill="${t.lid}" stroke="#fff9ee" stroke-opacity="0.45" stroke-width="1.2" />
+            <rect x="53" y="25" width="14" height="16" fill="${t.ribbon}" />
+            <path d="M56 25 C36 6 22 18 46 25" fill="${t.ribbon}" />
+            <path d="M64 25 C84 6 98 18 74 25" fill="${t.ribbon}" />
+            <rect x="54" y="20" width="12" height="8" rx="3" fill="${t.ribbon}" stroke="#fff9ee" stroke-width="1" />
+          </g>
+        </svg>`;
+    }
+
+    /* ---------------------------------------------------------------------
+       7. VIEW ROUTING, COUNTDOWN & 1 -> 2 -> 3 CONSTELLATION LOCK
+       --------------------------------------------------------------------- */
+    function showMainView(viewName) {
+      document.getElementById('viewCountdown').classList.toggle('hidden', viewName !== 'countdown');
+      document.getElementById('viewUnlocked').classList.toggle('hidden', viewName !== 'unlocked');
+      document.getElementById('viewFriendStudio').classList.toggle('hidden', viewName !== 'friend');
+    }
+
+    function updateCountdownDisplay() {
+      const dec25 = isChristmasMidnightIST();
+      const showStarLock = dec25 || state.forceShowStarLock;
+
+      document.getElementById('countdownCard').classList.toggle('hidden', showStarLock);
+      document.getElementById('starLockCard').classList.toggle('hidden', !showStarLock);
+      document.getElementById('friendCtaBox').classList.toggle('hidden', dec25);
+
+      const target = new Date('2026-12-25T00:00:00+05:30').getTime();
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+
+    function renderConstellation() {
+      const nodesG = document.getElementById('starNodesGroup');
+      const linesG = document.getElementById('starLinesGroup');
+      nodesG.innerHTML = '';
+      linesG.innerHTML = '';
+
+      for (let i = 0; i < state.tappedStars.length - 1; i++) {
+        const a = CONSTELLATION_STARS.find((s) => s.id === state.tappedStars[i]);
+        const b = CONSTELLATION_STARS.find((s) => s.id === state.tappedStars[i + 1]);
+        if (a && b) {
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+          line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+          linesG.appendChild(line);
+        }
+      }
+
+      CONSTELLATION_STARS.forEach((st) => {
+        const active = state.tappedStars.includes(st.id);
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'cursor-pointer');
+        const r = active ? 13 : 10;
+        g.innerHTML = `
+          <circle cx="${st.x}" cy="${st.y}" r="${active ? 22 : 17}" fill="${active ? 'rgba(245,184,46,0.3)' : 'rgba(255,255,255,0.08)'}" />
+          <path d="M${st.x} ${st.y - r} L${st.x + r * 0.28} ${st.y - r * 0.28} L${st.x + r} ${st.y} L${st.x + r * 0.28} ${st.y + r * 0.28} L${st.x} ${st.y + r} L${st.x - r * 0.28} ${st.y + r * 0.28} L${st.x - r} ${st.y} L${st.x - r * 0.28} ${st.y - r * 0.28} Z" fill="${active ? '#f5b82e' : '#fff9ee'}" />
+          <text x="${st.x}" y="${st.y + 28}" text-anchor="middle" fill="${active ? '#f5b82e' : '#ffe9b8'}" font-size="11.5" font-weight="800">${st.label}</text>
+        `;
+        g.addEventListener('click', () => onStarTap(st.id));
+        nodesG.appendChild(g);
+      });
+
+      document.getElementById('starProgressText').textContent = `Tap stars in order: ${state.tappedStars.length} of 3`;
+    }
+
+    function onStarTap(id) {
+      const expected = state.tappedStars.length + 1;
+      if (id !== expected) {
+        showToast('Tap Star 1, then Star 2, then Star 3 in order.');
+        state.tappedStars = [];
+        renderConstellation();
+        return;
+      }
+      state.tappedStars.push(id);
+      renderConstellation();
+
+      if (state.tappedStars.length === 3) {
+        const seal = document.getElementById('waxSealGraphic');
+        seal.classList.add('wax-breaking');
+        launchConfetti();
+        showToast('Wax seal broken! Welcome to your Birthday Vault.');
+        setTimeout(() => {
+          seal.classList.remove('wax-breaking');
+          state.tappedStars = [];
+          renderConstellation();
+          showMainView('unlocked');
+          igniteTree();
+        }, 650);
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       8. CHRISTMAS TREE LIGHTS, ORNAMENTS & WRAPPED PRESENTS
+       --------------------------------------------------------------------- */
+    function renderTreeLights() {
+      const g = document.getElementById('treeFairyLightsLayer');
+      g.innerHTML = '';
+      if (!state.treeLit) return;
+
+      const colors = ['#f5b82e', '#fff3c4', '#c82333', '#33b8c8', '#fde047'];
+      const bulbCoords = [
+        [182, 150], [210, 140], [238, 154], [156, 212], [192, 204], [232, 208], [266, 218],
+        [136, 274], [176, 268], [216, 276], [256, 268], [292, 280], [110, 336], [154, 334],
+        [200, 342], [248, 334], [294, 342], [326, 344], [88, 404], [136, 408], [186, 412],
+        [236, 412], [286, 406], [336, 402], [74, 464], [140, 468], [210, 470], [280, 468], [346, 464]
+      ];
+
+      bulbCoords.forEach(([x, y], i) => {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', x);
+        c.setAttribute('cy', y);
+        c.setAttribute('r', '4');
+        c.setAttribute('fill', colors[i % colors.length]);
+        c.setAttribute('class', 'fairy-dot');
+        c.style.animationDelay = `${(i % 5) * 0.25}s`;
+        g.appendChild(c);
+      });
+    }
+
+    function igniteTree() {
+      if (state.treeLit) return;
+      state.treeLit = true;
+      renderTreeLights();
+      document.getElementById('treeInstructionPill').textContent = 'Tap any ornament on the tree to read their wish';
+    }
+
+    function openOrnamentCard(wish) {
+      const body = document.getElementById('ornCardBody');
+      body.innerHTML = `
+        <p class="text-xs font-extrabold uppercase tracking-wider text-[#c82333]">Birthday Ornament Wish</p>
+        <h3 class="font-display text-2xl text-[#362117]">From ${escapeHtml(wish.name)}</h3>
+        <p class="font-hand text-2xl text-[#362117] leading-relaxed whitespace-pre-line">${escapeHtml(wish.letter)}</p>
+        ${wish.photo ? `<img src="${wish.photo}" alt="Memory" class="w-full h-44 object-cover rounded-xl border-2 border-[#f5b82e] cursor-pointer orn-photo-zoom" onerror="this.src='https://placehold.co/400x300/1e6b43/fff9ee?text=Holiday+Memory'" />` : ''}
+        ${wish.songTitle ? `<div class="rounded-xl bg-[#22235c] text-[#fff9ee] px-3 py-2 text-xs font-bold border border-[#f5b82e]">Dedicated Song: <span class="text-[#f5b82e]">${escapeHtml(wish.songTitle)}</span></div>` : ''}
+        ${wish.voiceData ? `<div class="rounded-xl bg-[#1e6b43]/15 p-2.5 space-y-1"><div class="text-[11px] font-extrabold text-[#1e6b43]">Voice Note</div><audio controls class="duck-on-play w-full h-8" src="${wish.voiceData}"></audio></div>` : ''}
+      `;
+      const ph = body.querySelector('.orn-photo-zoom');
+      if (ph) ph.addEventListener('click', () => openLightbox(wish.photo, `Memory from ${wish.name}`));
+      body.querySelectorAll('.duck-on-play').forEach((el) => {
+        el.addEventListener('play', () => audioEngine.setDucked(true));
+        el.addEventListener('pause', () => audioEngine.setDucked(false));
+        el.addEventListener('ended', () => audioEngine.setDucked(false));
+      });
+      document.getElementById('ornamentCardModal').classList.remove('hidden');
+      setScenePaused(true);
+    }
+
+    function renderTreeOrnaments() {
+      const layer = document.getElementById('treeOrnamentsLayer');
+      layer.innerHTML = '';
+
+      const wishes = getActiveWishes();
+      const realCount = state.realWishes.length;
+      document.getElementById('wishCounterLine').textContent =
+        realCount === 1
+          ? '1 friend has hung an ornament on the tree so far.'
+          : `${realCount} friends have hung ornaments on the tree so far.`;
+      document.getElementById('fbWishCount').textContent = String(realCount);
+
+      document.getElementById('emptyTreeNotice').classList.toggle('hidden', wishes.length > 0);
+
+      wishes.forEach((item, idx) => {
+        const coord = TREE_COORDINATES[idx % TREE_COORDINATES.length];
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('transform', `translate(${coord.x}, ${coord.y})`);
+        g.setAttribute('class', 'cursor-pointer');
+
+        const swing = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        swing.setAttribute('class', 'ornament-hang');
+        swing.style.animationDelay = `${(idx % 4) * 0.5}s`;
+
+        const body = item.customPng
+          ? `<image href="${item.customPng}" x="-15" y="-15" width="30" height="30" preserveAspectRatio="xMidYMid meet" />`
+          : getOrnamentSvg(item.style, item.color);
+
+        const label = item.name.length > 11 ? item.name.slice(0, 10) + '..' : item.name;
+        swing.innerHTML = `
+          <line x1="0" y1="-19" x2="0" y2="-11" stroke="#f5b82e" stroke-width="1.5" />
+          ${body}
+          <rect x="-25" y="15" width="50" height="14" rx="4" fill="#fff9ee" stroke="#f5b82e" stroke-width="1" />
+          <text x="0" y="25" text-anchor="middle" fill="#362117" font-size="8.5" font-weight="800">${escapeHtml(label)}</text>
+        `;
+
+        g.appendChild(swing);
+        g.addEventListener('click', () => {
+          if (!state.treeLit) igniteTree();
+          openOrnamentCard(item);
+        });
+        layer.appendChild(g);
+      });
+    }
+
+    function renderPresentsUnderTree() {
+      const grid = document.getElementById('presentsGrid');
+      grid.innerHTML = '';
+
+      const friendPresents = getActiveWishes().filter((w) => w.openWhenPrompt && w.openWhenNote);
+      if (!friendPresents.length) {
+        grid.innerHTML = `<p class="col-span-2 text-xs text-center text-[#ffe9b8] velvet-card rounded-2xl py-4 px-3">Wrapped "Open When" presents from friends will appear here beneath the tree.</p>`;
+        return;
+      }
+
+      friendPresents.forEach((gift, i) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'velvet-card rounded-2xl p-3.5 flex flex-col items-center space-y-2';
+        card.innerHTML = `
+          ${getGiftBoxSvg(i)}
+          <div class="w-full bg-[#fff9ee] text-[#362117] px-2.5 py-1.5 rounded-lg font-hand text-base font-bold leading-tight text-center">
+            ${escapeHtml(gift.openWhenPrompt)}
+          </div>
+          <span class="text-[11px] font-bold text-[#f5b82e]">${escapeHtml(gift.name)}</span>
+        `;
+
+        card.addEventListener('click', () => {
+          card.classList.add('gift-opening');
+          audioEngine.playPageFlip();
+          setTimeout(() => {
+            card.classList.remove('gift-opening');
+            document.getElementById('giftModalTitle').textContent = gift.openWhenPrompt;
+            document.getElementById('giftModalNote').textContent = gift.openWhenNote;
+            document.getElementById('giftModalSender').textContent = gift.name;
+            document.getElementById('giftModal').classList.remove('hidden');
+            setScenePaused(true);
+          }, 420);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+       9. 3D PAGE-TURNING SCRAPBOOK & 5 VINTAGE RUBBER STAMPS
+       --------------------------------------------------------------------- */
+    function buildScrapbookPageHtml(wish) {
+      if (!wish) {
+        return `<div class="h-full flex flex-col items-center justify-center text-center p-4 space-y-2"><p class="font-display text-lg text-[#c82333]">Scrapbook Ready</p><p class="text-xs text-[#5c3d2e]">Letters from friends will appear here as soon as ornaments are hung on the tree.</p></div>`;
+      }
+
+      const stamps = Array.isArray(wish.stamps) ? wish.stamps : [];
+      return `
+        <div class="relative min-h-full pb-6 space-y-3.5">
+          ${stamps.map((st) => {
+            const def = RUBBER_STAMPS.find((r) => r.id === st.stampId) || RUBBER_STAMPS[0];
+            return `<div class="placed-stamp ${st.justPlaced ? 'stamp-slam' : ''}" style="left:${st.x}%; top:${st.y}%; --rot:${st.rot}deg;">${def.svg}</div>`;
+          }).join('')}
+
+          <div class="border-b-2 border-[#c82333]/20 pb-2">
+            <h3 class="font-display text-lg text-[#c82333] leading-tight">${escapeHtml(wish.name)}</h3>
+            <p class="text-[11px] font-bold text-[#5c3d2e]">Christmas Birthday Letter</p>
+          </div>
+
+          <p class="font-hand text-[23px] leading-[28px] text-[#362117] whitespace-pre-line">${escapeHtml(wish.letter)}</p>
+
+          ${wish.photo ? `
+            <div class="relative mx-auto w-48 pt-2">
+              <div class="washi-tape"></div>
+              <img data-src="${wish.photo}" data-cap="Memory from ${escapeHtml(wish.name)}" src="${wish.photo}" alt="Memory" class="page-photo-thumb w-full h-36 object-cover rounded-md border-4 border-white shadow-md cursor-pointer" onerror="this.src='https://placehold.co/400x300/1e6b43/fff9ee?text=Holiday+Memory'" />
+            </div>
+          ` : ''}
+
+          ${wish.voiceData ? `
+            <div class="bg-[#1e6b43]/10 border-2 border-[#1e6b43]/30 rounded-xl p-2.5 space-y-1">
+              <div class="text-[11px] font-extrabold text-[#1e6b43]">Voice Note</div>
+              <audio controls class="duck-on-play w-full h-8" src="${wish.voiceData}"></audio>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function openScrapbookAt(index) {
+      const wishes = getActiveWishes();
+      state.currentPageIdx = wishes.length ? Math.max(0, Math.min(index, wishes.length - 1)) : 0;
+      document.getElementById('scrapbookModal').classList.remove('hidden');
+      setScenePaused(true);
+      renderScrapbookView();
+    }
+
+    function renderScrapbookView() {
+      audioEngine.setDucked(false);
+      document.querySelectorAll('#notebookFrontFace audio').forEach((a) => { a.pause(); a.currentTime = 0; });
+
+      const wishes = getActiveWishes();
+      const idx = state.currentPageIdx;
+      const front = document.getElementById('notebookFrontFace');
+      const under = document.getElementById('notebookUnderPage');
+      const topSheet = document.getElementById('notebookTopPage');
+
+      topSheet.style.transition = 'none';
+      topSheet.style.transform = 'rotateY(0deg)';
+      front.innerHTML = buildScrapbookPageHtml(wishes[idx]);
+      under.innerHTML = idx + 1 < wishes.length
+        ? buildScrapbookPageHtml(wishes[idx + 1])
+        : '<div class="h-full flex items-center justify-center font-display text-[#c82333]/40">End of Scrapbook</div>';
+
+      document.getElementById('pageNumberLabel').textContent = wishes.length ? `Page ${idx + 1} of ${wishes.length}` : 'Page 0 of 0';
+
+      front.querySelectorAll('.page-photo-thumb').forEach((img) => {
+        img.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openLightbox(img.dataset.src, img.dataset.cap);
+        });
+      });
+
+      front.querySelectorAll('.duck-on-play').forEach((el) => {
+        el.addEventListener('play', () => audioEngine.setDucked(true));
+        el.addEventListener('pause', () => audioEngine.setDucked(false));
+        el.addEventListener('ended', () => audioEngine.setDucked(false));
+      });
+
+      front.onclick = (e) => {
+        if (e.target.closest('button, audio, img')) return;
+        const rect = front.getBoundingClientRect();
+        const xPct = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+        const yPct = Math.round(((e.clientY - rect.top + front.scrollTop) / front.scrollHeight) * 100);
+        applyRubberStamp(Math.max(16, Math.min(84, xPct)), Math.max(16, Math.min(84, yPct)));
+      };
+    }
+
+    async function applyRubberStamp(xPct, yPct) {
+      const wish = getActiveWishes()[state.currentPageIdx];
+      if (!wish) return;
+      if (!Array.isArray(wish.stamps)) wish.stamps = [];
+      const rot = Math.floor(Math.random() * 20) - 10;
+      wish.stamps.push({ stampId: state.selectedStampId, x: xPct, y: yPct, rot, justPlaced: true });
+      renderScrapbookView();
+      wish.stamps.forEach((s) => (s.justPlaced = false));
+      saveLocalState();
+
+      if (fbApi && fbDb && !String(wish.id).startsWith('sample-')) {
+        try {
+          await fbApi.updateDoc(fbApi.doc(fbDb, 'wishes', wish.id), { stamps: wish.stamps });
+        } catch (e) { /* ignore offline sync error */ }
+      }
+    }
+
+    function renderStampTray() {
+      const grid = document.getElementById('stampTrayGrid');
+      grid.innerHTML = '';
+      RUBBER_STAMPS.forEach((st) => {
+        const active = state.selectedStampId === st.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `rounded-xl p-1.5 text-center border-2 ${active ? 'bg-[#fff9ee] border-[#f5b82e] text-[#362117]' : 'bg-[#362117]/60 border-transparent text-[#ffe9b8]'}`;
+        btn.innerHTML = `<span class="text-[9px] font-extrabold leading-tight block">${st.label}</span>`;
+        btn.addEventListener('click', () => { state.selectedStampId = st.id; renderStampTray(); });
+        grid.appendChild(btn);
+      });
+    }
+
+    function flipScrapbookPage(dir) {
+      const total = getActiveWishes().length;
+      const topSheet = document.getElementById('notebookTopPage');
+      if (dir === 'next' && state.currentPageIdx < total - 1) {
+        audioEngine.playPageFlip();
+        topSheet.style.transition = 'transform 0.4s ease-out';
+        topSheet.style.transform = 'rotateY(-180deg)';
+        setTimeout(() => {
+          state.currentPageIdx++;
+          renderScrapbookView();
+        }, 400);
+      } else if (dir === 'prev' && state.currentPageIdx > 0) {
+        audioEngine.playPageFlip();
+        state.currentPageIdx--;
+        renderScrapbookView();
+        topSheet.style.transition = 'none';
+        topSheet.style.transform = 'rotateY(-180deg)';
+        requestAnimationFrame(() => {
+          topSheet.style.transition = 'transform 0.4s ease-out';
+          topSheet.style.transform = 'rotateY(0deg)';
+        });
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       10. IN-PAGE POLAROID WALL & CANVAS IMAGE COMPRESSION (640px, JPEG 0.72)
+       --------------------------------------------------------------------- */
+    function compressImage(file, maxDim = 640, mime = 'image/jpeg', quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(mime === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPolaroidWall() {
+      const grid = document.getElementById('polaroidGrid');
+      grid.innerHTML = '';
+
+      const wishPhotos = getActiveWishes().filter((w) => w.photo);
+      document.getElementById('emptyPolaroidsNotice').classList.toggle('hidden', wishPhotos.length > 0);
+      wishPhotos.forEach((p, idx) => {
+        const tilt = idx % 2 === 0 ? '-rotate-2' : 'rotate-2';
+        const card = document.createElement('div');
+        card.className = `polaroid-card cursor-pointer ${tilt}`;
+        card.innerHTML = `
+          <img src="${p.photo}" alt="Polaroid" class="w-full h-36 object-cover rounded-sm" onerror="this.src='https://placehold.co/400x400/1e6b43/fff9ee?text=Holiday+Snapshot'" />
+          <p class="font-hand text-lg font-bold text-[#362117] leading-tight mt-2">Memory from ${escapeHtml(p.name)}</p>
+        `;
+        card.addEventListener('click', () => openLightbox(p.photo, `Memory from ${p.name}`));
+        grid.appendChild(card);
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+       11. ISOLATED FRIEND SUBMISSION STUDIO PICKERS
+       --------------------------------------------------------------------- */
+    function renderFriendPickers() {
+      const stylesBox = document.getElementById('fOrnamentStyles');
+      const colorsBox = document.getElementById('fOrnamentColors');
+      stylesBox.innerHTML = '';
+      colorsBox.innerHTML = '';
+
+      ORNAMENT_TYPES.forEach((t) => {
+        const active = !state.fCustomOrnPng && state.fStyle === t.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = t.label;
+        btn.className = `px-2 py-1 rounded-lg text-[11px] font-extrabold border ${active ? 'bg-[#c82333] text-white border-[#c82333]' : 'bg-[#fff9ee] text-[#362117] border-[#e6d2b5]'}`;
+        btn.addEventListener('click', () => {
+          state.fCustomOrnPng = '';
+          state.fStyle = t.id;
+          document.getElementById('fClearOrnPngBtn').classList.add('hidden');
+          renderFriendPickers();
+        });
+        stylesBox.appendChild(btn);
+      });
+
+      ORNAMENT_COLORS.forEach((hex) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-6 h-6 rounded-full border-2 ${state.fColor === hex ? 'border-[#362117] scale-110' : 'border-transparent'}`;
+        btn.style.backgroundColor = hex;
+        btn.addEventListener('click', () => { state.fColor = hex; renderFriendPickers(); });
+        colorsBox.appendChild(btn);
+      });
+
+      const prev = document.getElementById('fOrnamentPreview');
+      prev.innerHTML = state.fCustomOrnPng
+        ? `<img src="${state.fCustomOrnPng}" class="w-12 h-12 object-contain" alt="Custom Ornament" />`
+        : `<svg viewBox="-18 -18 36 36" class="w-12 h-12">${getOrnamentSvg(state.fStyle, state.fColor)}</svg>`;
+    }
+
+    /* ---------------------------------------------------------------------
+       12. DEVELOPER MASTER CONTROL (5-TAP MOON OR ?master=1, PIN: 2512)
+       --------------------------------------------------------------------- */
+    function openMasterGate() {
+      if (state.masterUnlocked) {
+        openMasterDashboard();
+        return;
+      }
+      document.getElementById('masterPinInput').value = '';
+      document.getElementById('masterPinModal').classList.remove('hidden');
+      setScenePaused(true);
+    }
+
+    function openMasterDashboard() {
+      renderMasterTracks();
+      renderMasterModeration();
+      document.getElementById('masterControlModal').classList.remove('hidden');
+      setScenePaused(true);
+    }
+
+    function renderMasterTracks() {
+      const box = document.getElementById('masterTrackList');
+      box.innerHTML = '';
+      const songs = getAllCassetteSongs();
+      songs.forEach((song, idx) => {
+        const isCustom = idx >= DEFAULT_CASSETTE_SONGS.length;
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 bg-[#1d2059] px-3 py-2 rounded-xl border border-white/10';
+        row.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-extrabold text-[#fff9ee] truncate">${String(idx + 1).padStart(2, '0')}. ${escapeHtml(song.title)}</div>
+            <div class="text-[10px] text-[#ffe9b8]/75 truncate">${escapeHtml(song.artist || '')}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" class="play-btn px-2 py-1 rounded-lg bg-[#f5b82e] text-[#362117] text-[10px] font-extrabold">Play</button>
+            ${isCustom ? `<button type="button" class="del-btn px-2 py-1 rounded-lg bg-[#c82333] text-white text-[10px] font-bold">Remove</button>` : ''}
+          </div>
+        `;
+        row.querySelector('.play-btn').addEventListener('click', () => audioEngine.selectTrack(idx, true));
+        if (isCustom) {
+          row.querySelector('.del-btn').addEventListener('click', async () => {
+            if (fbApi && fbDb && song.id) {
+              await fbApi.deleteDoc(fbApi.doc(fbDb, 'cassette_tracks', song.id));
+            } else {
+              state.customTracks = state.customTracks.filter((t) => t !== song);
+              saveLocalState();
+              renderCassetteDeck();
+              renderMasterTracks();
+            }
+            showToast('Custom track removed.');
+          });
+        }
+        box.appendChild(row);
+      });
+    }
+
+    function renderMasterModeration() {
+      const wList = document.getElementById('masterSubmissionsList');
+      wList.innerHTML = '';
+      if (!state.realWishes.length) {
+        wList.innerHTML = '<p class="text-xs text-[#ffe9b8]/70">No submitted wishes yet.</p>';
+        return;
+      }
+      state.realWishes.forEach((w) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 bg-[#141742] px-3 py-2 rounded-xl border border-white/10';
+        row.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-extrabold truncate">${escapeHtml(w.name)}</div>
+            <div class="text-[10px] text-[#ffe9b8]/75 truncate">${escapeHtml(w.letter)}</div>
+          </div>
+          <button type="button" class="px-2.5 py-1 rounded-lg bg-[#c82333] text-white text-[10px] font-bold shrink-0">Delete</button>
+        `;
+        row.querySelector('button').addEventListener('click', async () => {
+          if (fbApi && fbDb) {
+            await fbApi.deleteDoc(fbApi.doc(fbDb, 'wishes', w.id));
+          } else {
+            state.realWishes = state.realWishes.filter((x) => x.id !== w.id);
+            saveLocalState();
+            renderAllViews();
+          }
+          renderMasterModeration();
+          showToast('Wish deleted.');
+        });
+        wList.appendChild(row);
+      });
+    }
+
+    function copyTextFallback(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} copied.`);
+      } catch {
+        showToast('Could not copy link.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadKeepsakeFile() {
+      const wishes = getActiveWishes();
+      const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Keepsake for Akansha The Alpha</title><style>body{font-family:Georgia,serif;background:#fff9ee;color:#362117;padding:24px;max-width:680px;margin:auto}h1{color:#c82333}.card{border:2px solid #f5b82e;border-radius:16px;padding:18px;margin-top:16px;background:#fff}</style></head><body><h1>Christmas Birthday Keepsake for Akansha The Alpha</h1><p><em>Created by Aaditya for her best Jobro — will never regret being stuck for so long in that balkeshwar wala jam and noticing you.</em></p>${wishes.length ? wishes.map((w) => `<div class="card"><h2>From ${escapeHtml(w.name)}</h2><p>${escapeHtml(w.letter)}</p>${w.openWhenPrompt ? `<p><strong>${escapeHtml(w.openWhenPrompt)}:</strong> ${escapeHtml(w.openWhenNote)}</p>` : ''}</div>`).join('') : '<p>No wishes saved yet.</p>'}</body></html>`;
+      const blob = new Blob([html], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Akansha_The_Alpha_Christmas_Keepsake.html';
+      a.click();
+    }
+
+    /* ---------------------------------------------------------------------
+       13. ASYNC FIREBASE MODULAR SDK v10.12.2 INITIALIZATION
+       --------------------------------------------------------------------- */
+    let fbApi = null;
+    let fbDb = null;
+
+    function setCloudBadge(text, isOnline) {
+      const el = document.getElementById('fbStatusBadge');
+      if (!el) return;
+      el.textContent = text;
+      el.className = isOnline
+        ? 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300'
+        : 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300';
+    }
+
+    async function initFirebaseAsync() {
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+        ]);
+
+        const app = appMod.initializeApp(manualConfig);
+        const auth = authMod.getAuth(app);
+        const db = fsMod.getFirestore(app);
+        await authMod.signInAnonymously(auth);
+
+        fbApi = fsMod;
+        fbDb = db;
+        setCloudBadge('Connected (Cloud Sync)', true);
+
+        fsMod.onSnapshot(fsMod.collection(db, 'wishes'), (snap) => {
+          const items = [];
+          snap.forEach((docSnap) => items.push({ id: docSnap.id, ...docSnap.data() }));
+          items.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          state.realWishes = items;
+          saveLocalState();
+          renderAllViews();
+          renderMasterModeration();
+        });
+
+        fsMod.onSnapshot(fsMod.collection(db, 'cassette_tracks'), (snap) => {
+          const tracks = [];
+          snap.forEach((docSnap) => tracks.push({ id: docSnap.id, ...docSnap.data() }));
+          tracks.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          state.customTracks = tracks;
+          saveLocalState();
+          renderCassetteDeck();
+          renderMasterTracks();
+        });
+      } catch (err) {
+        console.warn('Firebase offline fallback active:', err);
+        setCloudBadge('Offline / Local Mirror', false);
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       14. UI EVENT WIRING & UTILITIES
+       --------------------------------------------------------------------- */
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      document.getElementById('photoLightbox').classList.remove('hidden');
+      setScenePaused(true);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastWrap').classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => document.getElementById('toastWrap').classList.add('opacity-0'), 2400);
+    }
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderAllViews() {
+      renderTreeOrnaments();
+      renderPresentsUnderTree();
+      renderPolaroidWall();
+      updateCountdownDisplay();
+    }
+
+    function bindAllEvents() {
+      // Hidden 5-tap Golden Crescent Moon trigger
+      let moonTaps = 0, moonTimer = null;
+      document.getElementById('moonTrigger').addEventListener('click', () => {
+        moonTaps++;
+        clearTimeout(moonTimer);
+        moonTimer = setTimeout(() => { moonTaps = 0; }, 1800);
+        if (moonTaps >= 5) {
+          moonTaps = 0;
+          openMasterGate();
+        }
+      });
+
+      // Cassette Deck
+      document.getElementById('cassettePlayBtn').addEventListener('click', () => audioEngine.togglePlay());
+      document.getElementById('cassettePrevBtn').addEventListener('click', () => audioEngine.selectTrack(state.currentTrackIdx - 1, true));
+      document.getElementById('cassetteNextBtn').addEventListener('click', () => audioEngine.selectTrack(state.currentTrackIdx + 1, true));
+      document.getElementById('toggleMixtapeDrawerBtn').addEventListener('click', () => document.getElementById('mixtapeDrawer').classList.toggle('hidden'));
+      document.getElementById('cassetteScrubber').addEventListener('input', (e) => {
+        const pct = Number(e.target.value) / 100;
+        if (!audioEngine.usingFallbackSynth && cassetteAudioEl.duration && !isNaN(cassetteAudioEl.duration)) {
+          cassetteAudioEl.currentTime = pct * cassetteAudioEl.duration;
+        }
+        document.getElementById('cassetteProgressBar').style.width = `${Math.max(4, Math.round(pct * 100))}%`;
+      });
+      document.getElementById('hearthBtn').addEventListener('click', (e) => {
+        const on = audioEngine.toggleHearth();
+        e.currentTarget.classList.toggle('bg-[#c82333]', on);
+        e.currentTarget.classList.toggle('bg-white/10', !on);
+      });
+      document.getElementById('snowToggleBtn').addEventListener('click', () => {
+        snowEnabled = !snowEnabled;
+        document.getElementById('snowModeLabel').textContent = snowEnabled ? 'Snow On' : 'Snow Off';
+        if (!snowEnabled) snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        else if (!snowRaf) snowRaf = requestAnimationFrame(tickSnow);
+      });
+
+      // Jobro 7-Item Showcase
+      document.getElementById('openJobroSurpriseBtn').addEventListener('click', openJobroShowcase);
+      document.getElementById('masterPreviewJobroBtn').addEventListener('click', () => {
+        document.getElementById('masterControlModal').classList.add('hidden');
+        openJobroShowcase();
+      });
+      document.getElementById('replayJobroAnimBtn').addEventListener('click', renderJobroShowcaseItems);
+      document.getElementById('closeJobroModalBtn').addEventListener('click', () => {
+        document.getElementById('jobroModal').classList.add('hidden');
+        setScenePaused(false);
+      });
+
+      // Navigation & Countdown
+      document.getElementById('openFriendStudioBtn').addEventListener('click', () => showMainView('friend'));
+      document.getElementById('backFromFriendBtn').addEventListener('click', () => showMainView('countdown'));
+      document.getElementById('thankYouBackBtn').addEventListener('click', () => showMainView('countdown'));
+      document.getElementById('toggleStarHintBtn').addEventListener('click', () => document.getElementById('starHintBox').classList.toggle('hidden'));
+      document.getElementById('resetStarsBtn').addEventListener('click', () => { state.tappedStars = []; renderConstellation(); });
+
+      // Tree, Ornament Card & Scrapbook
+      document.getElementById('treeTopStar').addEventListener('click', igniteTree);
+      document.getElementById('openScrapbookBtn').addEventListener('click', () => openScrapbookAt(0));
+      document.getElementById('exportKeepsakeBtn').addEventListener('click', downloadKeepsakeFile);
+
+      document.getElementById('closeOrnCardBtn').addEventListener('click', () => {
+        audioEngine.setDucked(false);
+        document.querySelectorAll('#ornCardBody audio').forEach((a) => a.pause());
+        document.getElementById('ornamentCardModal').classList.add('hidden');
+        setScenePaused(false);
+      });
+
+      document.getElementById('closeScrapbookBtn').addEventListener('click', () => {
+        audioEngine.setDucked(false);
+        document.querySelectorAll('#notebookFrontFace audio').forEach((a) => a.pause());
+        document.getElementById('scrapbookModal').classList.add('hidden');
+        setScenePaused(false);
+      });
+      document.getElementById('prevPageBtn').addEventListener('click', () => flipScrapbookPage('prev'));
+      document.getElementById('nextPageBtn').addEventListener('click', () => flipScrapbookPage('next'));
+      document.getElementById('quickStampBtn').addEventListener('click', () => applyRubberStamp(72, 24));
+      document.getElementById('undoStampBtn').addEventListener('click', async () => {
+        const wish = getActiveWishes()[state.currentPageIdx];
+        if (!wish || !Array.isArray(wish.stamps) || !wish.stamps.length) return;
+        wish.stamps.pop();
+        renderScrapbookView();
+        saveLocalState();
+        if (fbApi && fbDb && !String(wish.id).startsWith('sample-')) {
+          await fbApi.updateDoc(fbApi.doc(fbDb, 'wishes', wish.id), { stamps: wish.stamps });
+        }
+      });
+
+      // Modals
+      document.getElementById('closeGiftModalBtn').addEventListener('click', () => {
+        document.getElementById('giftModal').classList.add('hidden');
+        setScenePaused(false);
+      });
+      document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+        document.getElementById('photoLightbox').classList.add('hidden');
+        if (document.getElementById('jobroModal').classList.contains('hidden') &&
+            document.getElementById('scrapbookModal').classList.contains('hidden') &&
+            document.getElementById('ornamentCardModal').classList.contains('hidden')) {
+          setScenePaused(false);
+        }
+      });
+
+      // Friend Form Inputs & 20s Voice Recorder
+      let mediaRecorder = null, audioChunks = [], recTimer = null, recSeconds = 0;
+      document.getElementById('recStartBtn').addEventListener('click', async () => {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          recSeconds = 0;
+          mediaRecorder.ondataavailable = (ev) => audioChunks.push(ev.data);
+          mediaRecorder.onstop = () => {
+            stream.getTracks().forEach((t) => t.stop());
+            const blob = new Blob(audioChunks, { type: 'audio/webm' });
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              state.fVoiceData = reader.result;
+              document.getElementById('recPreviewPlayer').src = state.fVoiceData;
+              document.getElementById('recPreviewWrap').classList.remove('hidden');
+            };
+            reader.readAsDataURL(blob);
+          };
+          mediaRecorder.start();
+          document.getElementById('recStartBtn').classList.add('hidden');
+          document.getElementById('recStopBtn').classList.remove('hidden');
+          recTimer = setInterval(() => {
+            recSeconds++;
+            document.getElementById('recTimer').textContent = `0:${String(recSeconds).padStart(2, '0')}`;
+            if (recSeconds >= 20) document.getElementById('recStopBtn').click();
+          }, 1000);
+        } catch {
+          showToast('Microphone permission unavailable.');
+        }
+      });
+
+      document.getElementById('recStopBtn').addEventListener('click', () => {
+        clearInterval(recTimer);
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        document.getElementById('recStopBtn').classList.add('hidden');
+        document.getElementById('recStartBtn').classList.remove('hidden');
+      });
+
+      document.getElementById('recClearBtn').addEventListener('click', () => {
+        state.fVoiceData = '';
+        document.getElementById('recPreviewWrap').classList.add('hidden');
+      });
+
+      document.getElementById('fUploadOrnPng').addEventListener('change', async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        state.fCustomOrnPng = await compressImage(f, 220, 'image/png');
+        document.getElementById('fClearOrnPngBtn').classList.remove('hidden');
+        renderFriendPickers();
+      });
+      document.getElementById('fClearOrnPngBtn').addEventListener('click', () => {
+        state.fCustomOrnPng = '';
+        document.getElementById('fClearOrnPngBtn').classList.add('hidden');
+        renderFriendPickers();
+      });
+      document.getElementById('fPhotoInput').addEventListener('change', async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        state.fPhotoData = await compressImage(f, 640, 'image/jpeg', 0.72);
+        document.getElementById('fPhotoPreviewImg').src = state.fPhotoData;
+        document.getElementById('fPhotoPreviewWrap').classList.remove('hidden');
+      });
+      document.getElementById('fRemovePhotoBtn').addEventListener('click', () => {
+        state.fPhotoData = '';
+        document.getElementById('fPhotoPreviewWrap').classList.add('hidden');
+      });
+      document.getElementById('fGiftToggle').addEventListener('change', (e) => {
+        document.getElementById('fGiftFields').classList.toggle('hidden', !e.target.checked);
+      });
+
+      document.getElementById('friendWishForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('fSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Hanging Ornament...';
+
+        const wish = {
+          name: document.getElementById('fName').value.trim(),
+          style: state.fStyle,
+          color: state.fColor,
+          customPng: state.fCustomOrnPng || '',
+          letter: document.getElementById('fLetter').value.trim(),
+          songTitle: document.getElementById('fSongTitle').value.trim(),
+          photo: state.fPhotoData || '',
+          voiceData: state.fVoiceData || '',
+          openWhenPrompt: document.getElementById('fGiftToggle').checked ? document.getElementById('fGiftPrompt').value.trim() : '',
+          openWhenNote: document.getElementById('fGiftToggle').checked ? document.getElementById('fGiftNote').value.trim() : '',
+          stamps: [],
+          createdAt: Date.now()
+        };
+
+        try {
+          if (fbApi && fbDb) {
+            await fbApi.addDoc(fbApi.collection(fbDb, 'wishes'), wish);
+          } else {
+            state.realWishes.push({ id: 'wish-' + Date.now(), ...wish });
+            saveLocalState();
+            renderAllViews();
+          }
+          document.getElementById('friendWishForm').classList.add('hidden');
+          document.getElementById('friendThankYouCard').classList.remove('hidden');
+          showToast('Your ornament is hanging on the tree!');
+        } catch {
+          showToast('Could not save wish. Try a smaller photo or voice note.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Hang My Ornament on the Tree';
+        }
+      });
+
+      document.getElementById('addAnotherBtn').addEventListener('click', () => {
+        document.getElementById('friendWishForm').reset();
+        state.fCustomOrnPng = '';
+        state.fPhotoData = '';
+        state.fVoiceData = '';
+        document.getElementById('fPhotoPreviewWrap').classList.add('hidden');
+        document.getElementById('recPreviewWrap').classList.add('hidden');
+        document.getElementById('fGiftFields').classList.add('hidden');
+        document.getElementById('friendThankYouCard').classList.add('hidden');
+        document.getElementById('friendWishForm').classList.remove('hidden');
+        renderFriendPickers();
+      });
+
+      // Developer Master Control Events
+      document.getElementById('closePinModalBtn').addEventListener('click', () => {
+        document.getElementById('masterPinModal').classList.add('hidden');
+        setScenePaused(false);
+      });
+      document.getElementById('masterPinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (document.getElementById('masterPinInput').value.trim() === MASTER_PIN) {
+          state.masterUnlocked = true;
+          document.getElementById('masterPinModal').classList.add('hidden');
+          openMasterDashboard();
+        } else {
+          showToast('Incorrect PIN.');
+        }
+      });
+      document.getElementById('closeMasterModalBtn').addEventListener('click', () => {
+        document.getElementById('masterControlModal').classList.add('hidden');
+        setScenePaused(false);
+      });
+
+      document.getElementById('testCloudWriteBtn').addEventListener('click', async () => {
+        if (!fbApi || !fbDb) {
+          showToast('Currently offline. Check internet connection.');
+          return;
+        }
+        try {
+          await fbApi.setDoc(fbApi.doc(fbDb, 'cassette_tracks', '_cloud_ping'), { lastCheck: Date.now() }, { merge: true });
+          await fbApi.deleteDoc(fbApi.doc(fbDb, 'cassette_tracks', '_cloud_ping'));
+          showToast('Firebase Test Cloud Write succeeded!');
+        } catch {
+          showToast('Cloud write blocked. Check Firestore test mode rules.');
+        }
+      });
+
+      document.getElementById('modeCountdownBtn').addEventListener('click', () => {
+        state.forceShowStarLock = false;
+        updateCountdownDisplay();
+        showMainView('countdown');
+        document.getElementById('masterControlModal').classList.add('hidden');
+        setScenePaused(false);
+      });
+      document.getElementById('modeStarLockBtn').addEventListener('click', () => {
+        state.forceShowStarLock = true;
+        updateCountdownDisplay();
+        showMainView('countdown');
+        document.getElementById('masterControlModal').classList.add('hidden');
+        setScenePaused(false);
+      });
+      document.getElementById('modeUnlockedBtn').addEventListener('click', () => {
+        showMainView('unlocked');
+        document.getElementById('masterControlModal').classList.add('hidden');
+        setScenePaused(false);
+      });
+      document.getElementById('modeFriendBtn').addEventListener('click', () => {
+        showMainView('friend');
+        document.getElementById('masterControlModal').classList.add('hidden');
+        setScenePaused(false);
+      });
+
+      document.getElementById('cfgSampleWishes').addEventListener('change', (e) => {
+        state.sampleWishesMode = e.target.checked;
+        renderAllViews();
+      });
+
+      document.getElementById('copyFriendLinkBtn').addEventListener('click', () => {
+        const base = window.location.origin + window.location.pathname;
+        copyTextFallback(`${base}?mode=friend`, 'Friend Invite Link');
+      });
+      document.getElementById('copyVipLinkBtn').addEventListener('click', () => {
+        const base = window.location.origin + window.location.pathname;
+        copyTextFallback(base, 'VIP Link');
+      });
+
+      document.getElementById('addTrackBtn').addEventListener('click', async () => {
+        const title = document.getElementById('cfgTrackTitle').value.trim();
+        const artist = document.getElementById('cfgTrackArtist').value.trim() || 'Akansha Mixtape';
+        const url = document.getElementById('cfgTrackUrl').value.trim();
+        if (!title || !url) {
+          showToast('Enter both a song title and a direct MP3 URL.');
+          return;
+        }
+        const newTrack = { title, artist, url, melody: 'Silent Night', createdAt: Date.now() };
+        if (fbApi && fbDb) {
+          await fbApi.addDoc(fbApi.collection(fbDb, 'cassette_tracks'), newTrack);
+        } else {
+          state.customTracks.push({ id: 'trk-' + Date.now(), ...newTrack });
+          saveLocalState();
+          renderCassetteDeck();
+          renderMasterTracks();
+        }
+        document.getElementById('cfgTrackTitle').value = '';
+        document.getElementById('cfgTrackArtist').value = '';
+        document.getElementById('cfgTrackUrl').value = '';
+        showToast(`Added "${title}" to shared cassette.`);
+      });
+
+      document.getElementById('masterDownloadKeepsakeBtn').addEventListener('click', downloadKeepsakeFile);
+    }
+
+    /* ---------------------------------------------------------------------
+       15. SYNCHRONOUS BOOT ON DOMContentLoaded
+       --------------------------------------------------------------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLocalState();
+      bindAllEvents();
+      renderCassetteDeck();
+      renderConstellation();
+      renderFriendPickers();
+      renderStampTray();
+      renderAllViews();
+      showMainView(isFriendParam ? 'friend' : 'countdown');
+      setInterval(updateCountdownDisplay, 1000);
+
+      if (isMasterParam) openMasterGate();
+
+      resizeSnow();
+      window.addEventListener('resize', resizeSnow);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && snowEnabled && !snowPaused && !snowRaf) {
+          snowRaf = requestAnimationFrame(tickSnow);
+        }
+      });
+      snowRaf = requestAnimationFrame(tickSnow);
+
+      // Async Firebase init runs completely non-blocking after UI is ready
+      initFirebaseAsync();
+    });
+  </script>
+</body>
+</html>
+```
