@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lighting="bright">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>For Akansha The Alpha — dr. Dumb-ahh🤬🎀</title>
+  <title>For Akansha The Alpha — dr. Dumb-ahh🤬🫶🏻</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -32,11 +32,88 @@
   </script>
 
   <style>
-    :root {
-      --gold: #ffd166;
-      --crimson: #e11d48;
-      --emerald: #10b981;
-      --ivory: #fffdf7;
+    /* =====================================================================
+       4-MODE CHRISTMAS LIGHTING SYSTEM (CSS VARIABLES)
+       ===================================================================== */
+    :root,
+    html[data-lighting="bright"] {
+      --sky-top: #14245e;
+      --sky-mid: #233b8c;
+      --sky-bot: #101b47;
+      --glow-a: rgba(255, 232, 163, 0.24);
+      --glow-b: rgba(255, 107, 139, 0.22);
+      --glow-c: rgba(94, 234, 212, 0.18);
+      --card-border: rgba(255, 209, 102, 0.78);
+      --card-glow: 0 14px 36px rgba(7, 13, 38, 0.44), 0 0 28px rgba(255, 226, 138, 0.16);
+      --window-glow: #fff1a8;
+      --window-shadow: 0 0 10px rgba(255, 241, 168, 0.95);
+      --bulb-1: #fff9db;
+      --bulb-2: #ffe066;
+      --bulb-3: #ffffff;
+      --bulb-4: #ffd166;
+      --bulb-shadow: rgba(255, 240, 170, 0.92);
+      --snow-tint: rgba(255, 255, 255, 0.92);
+      --lamp-glow: rgba(255, 236, 160, 0.55);
+    }
+
+    html[data-lighting="colourful"] {
+      --sky-top: #191247;
+      --sky-mid: #2a1b6e;
+      --sky-bot: #120d36;
+      --glow-a: rgba(244, 63, 94, 0.24);
+      --glow-b: rgba(16, 185, 129, 0.22);
+      --glow-c: rgba(56, 189, 248, 0.22);
+      --card-border: rgba(244, 114, 182, 0.75);
+      --card-glow: 0 14px 36px rgba(10, 6, 36, 0.52), 0 0 28px rgba(244, 114, 182, 0.2);
+      --window-glow: #fde047;
+      --window-shadow: 0 0 10px rgba(253, 224, 71, 0.95);
+      --bulb-1: #fb7185;
+      --bulb-2: #34d399;
+      --bulb-3: #38bdf8;
+      --bulb-4: #facc15;
+      --bulb-shadow: rgba(244, 114, 182, 0.85);
+      --snow-tint: rgba(255, 245, 252, 0.9);
+      --lamp-glow: rgba(244, 114, 182, 0.45);
+    }
+
+    html[data-lighting="cold"] {
+      --sky-top: #071730;
+      --sky-mid: #0f2c59;
+      --sky-bot: #051024;
+      --glow-a: rgba(56, 189, 248, 0.24);
+      --glow-b: rgba(94, 234, 212, 0.22);
+      --glow-c: rgba(186, 230, 253, 0.18);
+      --card-border: rgba(125, 211, 252, 0.78);
+      --card-glow: 0 14px 36px rgba(2, 10, 28, 0.55), 0 0 28px rgba(56, 189, 248, 0.22);
+      --window-glow: #bae6fd;
+      --window-shadow: 0 0 10px rgba(125, 211, 252, 0.95);
+      --bulb-1: #e0f2fe;
+      --bulb-2: #7dd3fc;
+      --bulb-3: #5eead4;
+      --bulb-4: #38bdf8;
+      --bulb-shadow: rgba(125, 211, 252, 0.95);
+      --snow-tint: rgba(224, 242, 254, 0.95);
+      --lamp-glow: rgba(125, 211, 252, 0.55);
+    }
+
+    html[data-lighting="warm"] {
+      --sky-top: #26141c;
+      --sky-mid: #3d1f26;
+      --sky-bot: #1a0d12;
+      --glow-a: rgba(251, 146, 60, 0.25);
+      --glow-b: rgba(251, 191, 36, 0.22);
+      --glow-c: rgba(244, 63, 94, 0.16);
+      --card-border: rgba(251, 191, 36, 0.8);
+      --card-glow: 0 14px 36px rgba(20, 8, 12, 0.55), 0 0 30px rgba(251, 146, 60, 0.22);
+      --window-glow: #fdba74;
+      --window-shadow: 0 0 12px rgba(251, 146, 60, 0.98);
+      --bulb-1: #fef08a;
+      --bulb-2: #fbbf24;
+      --bulb-3: #fb923c;
+      --bulb-4: #f59e0b;
+      --bulb-shadow: rgba(251, 191, 36, 0.95);
+      --snow-tint: rgba(255, 248, 231, 0.88);
+      --lamp-glow: rgba(251, 146, 60, 0.6);
     }
 
     html, body {
@@ -46,14 +123,63 @@
       overflow-x: hidden;
       overflow-y: auto;
       background:
-        radial-gradient(circle at 18% 12%, rgba(94, 234, 212, 0.16), transparent 40%),
-        radial-gradient(circle at 82% 18%, rgba(255, 107, 139, 0.18), transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(255, 209, 102, 0.12), transparent 50%),
-        linear-gradient(180deg, #111c48 0%, #1c2c6b 50%, #0f183b 100%);
+        radial-gradient(circle at 18% 12%, var(--glow-a), transparent 42%),
+        radial-gradient(circle at 82% 18%, var(--glow-b), transparent 44%),
+        radial-gradient(circle at 50% 85%, var(--glow-c), transparent 52%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-bot) 100%);
       background-attachment: fixed;
       color: #fffdf7;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      transition: background 0.45s ease;
+    }
+
+    /* Top Draped Christmas Fairy Lights */
+    .fairy-lights-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+    @keyframes bulbTwinkle {
+      0%, 100% { opacity: 0.62; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.14); }
+    }
+    .top-bulb {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bulbTwinkle 2.1s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px var(--bulb-shadow));
+      transition: fill 0.35s ease;
+    }
+    .top-bulb.b1 { fill: var(--bulb-1); animation-delay: 0s; }
+    .top-bulb.b2 { fill: var(--bulb-2); animation-delay: 0.45s; }
+    .top-bulb.b3 { fill: var(--bulb-3); animation-delay: 0.9s; }
+    .top-bulb.b4 { fill: var(--bulb-4); animation-delay: 1.35s; }
+
+    /* Village Windows Reacting to Lighting Mode */
+    .village-win {
+      fill: var(--window-glow);
+      filter: drop-shadow(var(--window-shadow));
+      transition: fill 0.35s ease, filter 0.35s ease;
+    }
+    .lamp-halo {
+      fill: var(--lamp-glow);
+      transition: fill 0.35s ease;
+    }
+    @keyframes chimneySmoke {
+      0% { opacity: 0; transform: translateY(0) scale(0.7); }
+      35% { opacity: 0.65; }
+      100% { opacity: 0; transform: translateY(-18px) translateX(5px) scale(1.45); }
+    }
+    .smoke-puff {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: chimneySmoke 3.4s ease-out infinite;
     }
 
     /* 8 Floating Background PNG Slots (Outer Margins) */
@@ -70,17 +196,11 @@
       filter: drop-shadow(0 10px 20px rgba(6, 12, 34, 0.5));
       will-change: transform;
       object-fit: contain;
-      width: 64px;
+      width: 60px;
     }
-    @media (min-width: 640px) {
-      .bg-png-slot { width: 92px; }
-    }
-    @media (min-width: 960px) {
-      .bg-png-slot { width: 124px; }
-    }
-    @media (min-width: 1200px) {
-      .bg-png-slot { width: 148px; }
-    }
+    @media (min-width: 640px) { .bg-png-slot { width: 88px; } }
+    @media (min-width: 960px) { .bg-png-slot { width: 120px; } }
+    @media (min-width: 1200px) { .bg-png-slot { width: 144px; } }
     @keyframes floatGentle {
       0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
       50% { transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 2.5deg)); }
@@ -90,18 +210,20 @@
       animation-delay: var(--delay, 0s);
     }
 
-    /* Brightened Card Surfaces */
+    /* Card Surfaces */
     .ivory-card {
       background: linear-gradient(180deg, #fffdf7 0%, #fff7e6 100%);
       color: #1f2937;
-      border: 2.5px solid #ffd166;
-      box-shadow: 0 14px 34px rgba(7, 13, 38, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.55) inset;
+      border: 2.5px solid var(--card-border);
+      box-shadow: var(--card-glow), 0 0 0 1px rgba(255, 255, 255, 0.55) inset;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
     }
     .aurora-card {
-      background: linear-gradient(160deg, rgba(24, 41, 92, 0.94) 0%, rgba(16, 28, 66, 0.96) 100%);
+      background: linear-gradient(160deg, rgba(22, 37, 84, 0.92) 0%, rgba(13, 23, 56, 0.95) 100%);
       color: #fffdf7;
-      border: 2px solid rgba(255, 209, 102, 0.65);
-      box-shadow: 0 14px 34px rgba(7, 13, 38, 0.48), 0 0 24px rgba(94, 234, 212, 0.08);
+      border: 2px solid var(--card-border);
+      box-shadow: var(--card-glow);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
     }
     .santa-pill {
       background: linear-gradient(135deg, #e11d48 0%, #ff4d79 55%, #be123c 100%);
@@ -110,18 +232,12 @@
       box-shadow: 0 8px 24px rgba(225, 29, 72, 0.48), 0 0 0 2px #ffd166;
       transform: rotate(-1.2deg);
     }
-    .dumbahh-crest {
-      background: linear-gradient(135deg, rgba(94, 234, 212, 0.22) 0%, rgba(255, 209, 102, 0.25) 100%);
-      border: 1.5px solid #5eead4;
-      color: #fef9c3;
-      box-shadow: 0 4px 16px rgba(94, 234, 212, 0.26);
-    }
 
     /* Stereo Cassette Deck */
     .cassette-shell {
       background: linear-gradient(180deg, #543322 0%, #311c12 100%);
-      border: 2.5px solid #ffd166;
-      box-shadow: 0 12px 28px rgba(7, 13, 38, 0.52);
+      border: 2.5px solid var(--card-border);
+      box-shadow: var(--card-glow);
     }
     .cassette-label {
       background: #fffdf7;
@@ -142,7 +258,7 @@
       animation-play-state: running;
     }
 
-    /* Tree Animations */
+    /* Tree & Stamp Animations */
     @keyframes ornamentSway {
       0%, 100% { transform: rotate(-2.4deg); }
       50% { transform: rotate(2.4deg); }
@@ -153,13 +269,28 @@
       animation: ornamentSway 3.8s ease-in-out infinite;
     }
     @keyframes lightTwinkle {
-      0%, 100% { opacity: 0.5; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.2); }
+      0%, 100% { opacity: 0.45; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.22); }
     }
     .fairy-dot {
       transform-box: fill-box;
       transform-origin: center;
-      animation: lightTwinkle 2.1s ease-in-out infinite;
+      animation: lightTwinkle 2s ease-in-out infinite;
+      transition: fill 0.35s ease;
+    }
+    .fairy-dot.b1 { fill: var(--bulb-1); }
+    .fairy-dot.b2 { fill: var(--bulb-2); }
+    .fairy-dot.b3 { fill: var(--bulb-3); }
+    .fairy-dot.b4 { fill: var(--bulb-4); }
+
+    @keyframes stampSlam {
+      0% { transform: scale(2.2) rotate(-18deg); opacity: 0.25; }
+      55% { transform: scale(0.86) rotate(4deg); opacity: 1; }
+      78% { transform: scale(1.08) rotate(-3deg); }
+      100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+    }
+    .stamp-bounce {
+      animation: stampSlam 0.45s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
     }
 
     /* Polaroid Gallery */
@@ -181,9 +312,7 @@
       border: 3px solid #ffd166;
       box-shadow: 0 16px 36px rgba(7, 13, 38, 0.58);
     }
-    .notebook-stage {
-      perspective: 1400px;
-    }
+    .notebook-stage { perspective: 1400px; }
     .ruled-paper {
       background-color: #fffdf7;
       background-image:
@@ -229,53 +358,83 @@
   <!-- ANIMATED SNOWFALL CANVAS -->
   <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
+  <!-- TOP DRAPED CHRISTMAS STRING LIGHTS -->
+  <div class="fairy-lights-header" aria-hidden="true">
+    <svg class="w-full h-full" viewBox="0 0 800 54" preserveAspectRatio="none">
+      <path d="M0,6 Q100,32 200,10 T400,12 T600,10 T800,8" fill="none" stroke="#1e293b" stroke-width="2.5" />
+      <g id="topStringBulbs">
+        <circle cx="42" cy="18" r="5" class="top-bulb b1" />
+        <circle cx="96" cy="24" r="5" class="top-bulb b2" />
+        <circle cx="150" cy="20" r="5" class="top-bulb b3" />
+        <circle cx="204" cy="14" r="5" class="top-bulb b4" />
+        <circle cx="260" cy="22" r="5" class="top-bulb b1" />
+        <circle cx="316" cy="24" r="5" class="top-bulb b2" />
+        <circle cx="372" cy="18" r="5" class="top-bulb b3" />
+        <circle cx="428" cy="16" r="5" class="top-bulb b4" />
+        <circle cx="484" cy="24" r="5" class="top-bulb b1" />
+        <circle cx="540" cy="22" r="5" class="top-bulb b2" />
+        <circle cx="596" cy="14" r="5" class="top-bulb b3" />
+        <circle cx="652" cy="20" r="5" class="top-bulb b4" />
+        <circle cx="708" cy="22" r="5" class="top-bulb b1" />
+        <circle cx="762" cy="15" r="5" class="top-bulb b2" />
+      </g>
+    </svg>
+  </div>
+
   <!-- 8 FLOATING BACKGROUND PNG SLOTS (4 Left Margin, 4 Right Margin) -->
   <div class="bg-png-layer" aria-hidden="true">
-    <img src="photos/bg1.png" onerror="this.style.display='none'" class="bg-png-slot bg-float left-1 sm:left-3 lg:left-6" style="top: 6%; --rot:-6deg; --dur:6.8s; --delay:0s;" alt="" />
-    <img src="photos/bg2.png" onerror="this.style.display='none'" class="bg-png-slot bg-float right-1 sm:right-3 lg:right-6" style="top: 8%; --rot:7deg; --dur:7.4s; --delay:0.8s;" alt="" />
-    <img src="photos/bg3.png" onerror="this.style.display='none'" class="bg-png-slot bg-float left-1 sm:left-3 lg:left-6" style="top: 29%; --rot:5deg; --dur:8.1s; --delay:1.4s;" alt="" />
-    <img src="photos/bg4.png" onerror="this.style.display='none'" class="bg-png-slot bg-float right-1 sm:right-3 lg:right-6" style="top: 32%; --rot:-5deg; --dur:7.2s; --delay:0.4s;" alt="" />
-    <img src="photos/bg5.png" onerror="this.style.display='none'" class="bg-png-slot bg-float left-1 sm:left-3 lg:left-6" style="top: 53%; --rot:-7deg; --dur:6.9s; --delay:1.9s;" alt="" />
-    <img src="photos/bg6.png" onerror="this.style.display='none'" class="bg-png-slot bg-float right-1 sm:right-3 lg:right-6" style="top: 56%; --rot:6deg; --dur:7.8s; --delay:1.1s;" alt="" />
+    <img src="photos/bg1.png" onerror="this.style.display='none'" class="bg-png-slot bg-float left-1 sm:left-3 lg:left-6" style="top: 8%; --rot:-6deg; --dur:6.8s; --delay:0s;" alt="" />
+    <img src="photos/bg2.png" onerror="this.style.display='none'" class="bg-png-slot bg-float right-1 sm:right-3 lg:right-6" style="top: 10%; --rot:7deg; --dur:7.4s; --delay:0.8s;" alt="" />
+    <img src="photos/bg3.png" onerror="this.style.display='none'" class="bg-png-slot bg-float left-1 sm:left-3 lg:left-6" style="top: 30%; --rot:5deg; --dur:8.1s; --delay:1.4s;" alt="" />
+    <img src="photos/bg4.png" onerror="this.style.display='none'" class="bg-png-slot bg-float right-1 sm:right-3 lg:right-6" style="top: 33%; --rot:-5deg; --dur:7.2s; --delay:0.4s;" alt="" />
+    <img src="photos/bg5.png" onerror="this.style.display='none'" class="bg-png-slot bg-float left-1 sm:left-3 lg:left-6" style="top: 54%; --rot:-7deg; --dur:6.9s; --delay:1.9s;" alt="" />
+    <img src="photos/bg6.png" onerror="this.style.display='none'" class="bg-png-slot bg-float right-1 sm:right-3 lg:right-6" style="top: 57%; --rot:6deg; --dur:7.8s; --delay:1.1s;" alt="" />
     <img src="photos/bg7.png" onerror="this.style.display='none'" class="bg-png-slot bg-float left-1 sm:left-3 lg:left-6" style="top: 76%; --rot:4deg; --dur:8.4s; --delay:0.6s;" alt="" />
     <img src="photos/bg8.png" onerror="this.style.display='none'" class="bg-png-slot bg-float right-1 sm:right-3 lg:right-6" style="top: 78%; --rot:-4deg; --dur:7.5s; --delay:1.6s;" alt="" />
   </div>
 
-  <!-- TWINKLING GOLDEN STARS -->
-  <svg class="fixed top-0 left-0 right-0 w-full h-56 pointer-events-none z-0" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
-    <g fill="#fffdf7">
-      <polygon points="44,24 46,30 52,32 46,34 44,40 42,34 36,32 42,30" opacity="0.9" />
-      <polygon points="145,16 146.5,20 151,21.5 146.5,23 145,27 143.5,23 139,21.5 143.5,20" fill="#ffd166" opacity="0.95" />
-      <polygon points="272,26 274,32 280,34 274,36 272,42 270,36 264,34 270,32" fill="#5eead4" opacity="0.85" />
-      <polygon points="86,74 87.5,78 92,79.5 87.5,81 86,85 84.5,81 80,79.5 84.5,78" fill="#ffd166" opacity="0.85" />
-      <polygon points="318,78 319.5,82 324,83.5 319.5,85 318,89 316.5,85 312,83.5 316.5,82" opacity="0.85" />
-      <circle cx="28" cy="58" r="1.6" opacity="0.8" />
-      <circle cx="204" cy="14" r="1.8" fill="#ffd166" opacity="0.9" />
-      <circle cx="352" cy="64" r="1.6" fill="#5eead4" opacity="0.8" />
-    </g>
-  </svg>
-
-  <!-- HIDDEN MASTER CONTROL TRIGGER: GLOWING CRESCENT MOON (5 taps within 4s -> PIN 2512) -->
-  <button id="moonTrigger" type="button" aria-label="Glowing Crescent Moon" class="fixed top-3 right-3 sm:top-5 sm:right-6 z-30 w-14 h-14 flex items-center justify-center cursor-pointer focus:outline-none">
-    <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+  <!-- HIDDEN MASTER CONTROL TRIGGER: GLOWING CRESCENT MOON (5 taps -> PIN 2512) -->
+  <button id="moonTrigger" type="button" aria-label="Glowing Crescent Moon" class="fixed top-6 right-2.5 sm:top-7 sm:right-5 z-30 w-14 h-14 flex items-center justify-center cursor-pointer focus:outline-none">
+    <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
       <circle cx="32" cy="32" r="26" fill="#ffd166" fill-opacity="0.24" />
       <path d="M38 14C28.5 16 21.5 24.2 21.5 34.2C21.5 45.5 30.7 54.5 42 54.5C45.5 54.5 48.7 53.6 51.5 52C48.2 54.6 44 56.2 39.5 56.2C28 56.2 18.7 46.9 18.7 35.4C18.7 24.8 26.6 16 36.8 14.8C37.2 14.5 37.6 14.2 38 14Z" fill="#fff3b0" />
     </svg>
   </button>
 
-  <!-- MAIN CENTERED COLUMN (max-width: 680px, z-index: 5) -->
-  <main class="relative z-[5] max-w-[680px] mx-auto px-4 sm:px-6 pt-4 pb-24 flex flex-col space-y-6">
+  <!-- MAIN CENTERED COLUMN -->
+  <main class="relative z-[5] max-w-[680px] mx-auto px-4 sm:px-6 pt-12 pb-6 flex flex-col space-y-6">
 
-    <!-- LOCAL VIP PREVIEW BANNER (Visible only when Master Control VIP Preview is active) -->
+    <!-- LOCAL VIP PREVIEW BANNER -->
     <div id="vipPreviewBanner" class="hidden rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] px-4 py-2.5 flex items-center justify-between gap-2 shadow-lg border-2 border-white">
-      <span class="text-xs font-extrabold">VIP Preview Active — Local to your screen only</span>
+      <span class="text-xs font-extrabold">VIP Preview Active — Local to your screen only 🦄</span>
       <button id="exitVipPreviewBtn" type="button" class="px-3 py-1 rounded-lg bg-[#1f2937] text-[#ffd166] text-[11px] font-extrabold shrink-0">
         Exit Preview
       </button>
     </div>
 
-    <!-- 1. STEREO CASSETTE PLAYER -->
-    <header class="pr-12">
+    <!-- 1. COMPACT 4-MODE CHRISTMAS LIGHTING SWITCHER -->
+    <section class="aurora-card rounded-2xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2 pr-12 sm:pr-3">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#ffd166] mr-1">Lights 🪷</span>
+        <button type="button" data-light-mode="bright" class="light-mode-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition-all bg-[#ffd166] text-[#1f2937]">Bright</button>
+        <button type="button" data-light-mode="colourful" class="light-mode-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition-all bg-white/10 text-white">Colourful</button>
+        <button type="button" data-light-mode="cold" class="light-mode-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition-all bg-white/10 text-white">Cold</button>
+        <button type="button" data-light-mode="warm" class="light-mode-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition-all bg-white/10 text-white">Warm</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="hearthBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold flex items-center gap-1 bg-white/15 text-[#fffdf7] transition-colors">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22c4.4 0 8-3.2 8-7.5 0-3.3-2-6.2-4.6-8.3-.5 2-1.8 3.2-3.4 3.5.7-2.6-.1-5.6-2.4-7.7C8.2 5.4 4 8.9 4 14.5 4 18.8 7.6 22 12 22z"/></svg>
+          <span>Hearth</span>
+        </button>
+        <button id="snowToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold flex items-center gap-1 bg-[#5eead4] text-[#111c48] transition-colors">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+          <span id="snowModeLabel">Snow On</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. STEREO CASSETTE PLAYER -->
+    <header>
       <div id="cassetteDeck" class="cassette-shell rounded-2xl p-2.5 sm:p-3 relative">
         <span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-[#e6c999] border border-[#1d110b]"></span>
         <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#e6c999] border border-[#1d110b]"></span>
@@ -285,18 +444,9 @@
         <div class="flex items-center justify-between gap-1.5 px-2 pb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="px-1.5 py-0.5 rounded bg-[#ffd166] text-[#291a12] text-[9px] font-extrabold tracking-wider">SIDE A</span>
-            <span class="text-[9px] font-extrabold tracking-[0.14em] text-[#fff3d1]">STEREO CASSETTE</span>
+            <span class="text-[9px] font-extrabold tracking-[0.14em] text-[#fff3d1]">STEREO CASSETTE • JOBRO MIXTAPE 🦁</span>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button id="hearthBtn" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold flex items-center gap-1 bg-white/15 text-[#fffdf7] transition-colors">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22c4.4 0 8-3.2 8-7.5 0-3.3-2-6.2-4.6-8.3-.5 2-1.8 3.2-3.4 3.5.7-2.6-.1-5.6-2.4-7.7C8.2 5.4 4 8.9 4 14.5 4 18.8 7.6 22 12 22z"/></svg>
-              <span>Hearth</span>
-            </button>
-            <button id="snowToggleBtn" type="button" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold flex items-center gap-1 bg-[#5eead4] text-[#111c48] transition-colors">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
-              <span id="snowModeLabel">Snow On</span>
-            </button>
-          </div>
+          <span id="cassetteStatusPill" class="text-[9px] font-extrabold text-[#5eead4]">READY</span>
         </div>
 
         <div class="cassette-label rounded-xl p-2.5 space-y-2 relative overflow-hidden">
@@ -304,11 +454,9 @@
 
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span id="cassetteTrackBadge" class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#e11d48] text-[#fffdf7]">
-                  TRACK 01 OF 06 • Jobro Mixtape
-                </span>
-              </div>
+              <span id="cassetteTrackBadge" class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#e11d48] text-[#fffdf7]">
+                TRACK 01 OF 06 • Jobro Mixtape
+              </span>
               <div id="cassetteTitle" class="font-display text-sm sm:text-base font-bold text-[#1f2937] truncate mt-0.5">
                 Lovers Rock
               </div>
@@ -384,36 +532,30 @@
       </div>
     </header>
 
-    <!-- 2. HERO HEADER & "dr. Dumb-ahh" TITLE -->
-    <section class="text-center space-y-3">
+    <!-- 3. HERO HEADER (Duplicate dr. Dumb-ahh pill REMOVED) -->
+    <section class="text-center space-y-2.5">
       <div class="inline-block santa-pill px-5 py-2 rounded-full text-sm sm:text-base font-extrabold tracking-wide">
-        Happpyyy birthday santa
+        Happpyyy birthday santa 🎀🩷
       </div>
 
       <h1 class="font-display text-3xl sm:text-5xl text-[#ffffff] leading-tight drop-shadow-[0_4px_14px_rgba(15,24,59,0.6)]">
         For <span class="text-[#ffd166]">Akansha The Alpha</span>
       </h1>
 
-      <div class="flex flex-col items-center justify-center gap-1.5 pt-0.5">
-        <span class="dumbahh-crest inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold tracking-wide">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffd166"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span>dr. Dumb-ahh</span>
-        </span>
-        <span class="text-xs sm:text-sm font-bold tracking-wide text-[#e0f2fe]">
-          dr. Dumb-ahh • December 25, 2026 • Midnight Christmas Celebration
-        </span>
-      </div>
+      <p class="text-xs sm:text-sm font-bold tracking-wide text-[#e0f2fe]">
+        dr. Dumb-ahh • December 25, 2026 • Midnight Christmas Celebration 🦄🫶🏻
+      </p>
 
       <p id="wishCounterLine" class="text-xs font-extrabold text-[#5eead4]">
         0 friends have hung ornaments on the tree so far.
       </p>
     </section>
 
-    <!-- 3. INTERACTIVE MINI-GAME: WINTER COURTYARD — ICE BALL TOSS (ZERO EMOJIS) -->
+    <!-- 4. INTERACTIVE MINI-GAME: WINTER COURTYARD — ICE BALL TOSS (ZERO EMOJIS IN CANVAS) -->
     <section class="aurora-card rounded-3xl p-4 sm:p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#5eead4]">INTERACTIVE MINI-GAME</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#5eead4]">INTERACTIVE MINI-GAME 😈</span>
           <h2 class="font-display text-xl text-[#ffd166] leading-tight">Winter Courtyard — Ice Ball Toss</h2>
         </div>
         <div class="flex items-center gap-1.5 text-[11px] font-extrabold">
@@ -424,7 +566,7 @@
       </div>
 
       <p class="text-xs text-[#e0f2fe]/90">
-        Tap or click anywhere on the courtyard to throw a coded ice ball at the snowman. Watch out — he throws back!
+        Tap or click anywhere on the courtyard to throw a coded ice ball at the snowman. Watch out — he throws back! 🤭
       </p>
 
       <div id="snowmanArenaWrap" class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-[#ffd166]/60 bg-[#0f183b] select-none cursor-crosshair shadow-inner">
@@ -447,10 +589,10 @@
       </div>
     </section>
 
-    <!-- 4. COUNTDOWN CARD -->
+    <!-- 5. COUNTDOWN CARD -->
     <section class="ivory-card rounded-3xl p-5 text-center space-y-3">
       <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e11d48]">
-        BIRTHDAY VAULT UNLOCKS AT MIDNIGHT IST
+        BIRTHDAY VAULT UNLOCKS AT MIDNIGHT IST 💅🏻
       </p>
       <div class="grid grid-cols-4 gap-2.5">
         <div class="bg-[#ffe4e6] rounded-2xl py-3 border border-[#fda4af]">
@@ -471,64 +613,129 @@
         </div>
       </div>
       <p class="text-xs text-slate-600 font-medium">
-        All friend wishes remain sealed and private until December 25, 2026 at 12:00 AM IST.
+        All friend wishes remain sealed and private until December 25, 2026 at 12:00 AM IST. 😰
       </p>
     </section>
 
-    <!-- 5. VISIBLE INTERACTIVE CHRISTMAS TREE (ALWAYS VISIBLE; CONTENTS SEALED FOR FRIENDS) -->
-    <section class="aurora-card rounded-3xl p-4 sm:p-5 space-y-3 text-center">
+    <!-- 6. VISIBLE CHRISTMAS TREE COURTYARD + SMOL MINIATURE CHRISTMAS VILLAGE -->
+    <section class="aurora-card rounded-3xl p-4 sm:p-5 space-y-3 text-center overflow-hidden">
       <div>
         <span id="treeStatusBadge" class="inline-block px-3 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">
           Vault Sealed Until Dec 25 Midnight
         </span>
-        <h2 class="font-display text-2xl text-[#ffd166]">The Birthday Christmas Tree</h2>
+        <h2 class="font-display text-2xl text-[#ffd166]">The Birthday Christmas Tree 🎀</h2>
         <p id="treeSubtitle" class="text-xs text-[#e0f2fe]/90 mt-1">
-          Everyone can see the ornaments and names hanging on the tree. Letters, photos, and voice notes remain locked until December 25 midnight IST.
+          Everyone can see the ornaments, names, and stamps on the tree. Letters, photos, and voice notes remain locked until December 25 midnight IST.
         </p>
       </div>
 
-      <div class="w-full max-w-sm mx-auto">
-        <svg id="christmasTreeSvg" viewBox="0 0 420 520" class="w-full h-auto">
-          <ellipse cx="210" cy="485" rx="155" ry="26" fill="#be123c" stroke="#ffd166" stroke-width="3" />
-          <rect x="190" y="428" width="40" height="54" rx="6" fill="#7c4428" />
-          <path d="M210 330 L52 442 Q130 462 210 448 Q290 462 368 442 Z" fill="#0f7646" />
-          <path d="M210 265 L76 378 Q142 396 210 384 Q278 396 344 378 Z" fill="#138a52" />
-          <path d="M210 202 L100 314 Q155 330 210 318 Q265 330 320 314 Z" fill="#16a35e" />
-          <path d="M210 142 L126 248 Q168 262 210 252 Q252 262 294 248 Z" fill="#1cb86c" />
-          <path d="M210 82 L152 178 Q181 190 210 182 Q239 190 268 178 Z" fill="#22c55e" />
+      <div class="w-full max-w-md mx-auto">
+        <svg id="christmasTreeSvg" viewBox="0 0 460 545" class="w-full h-auto">
+          <!-- Snowbank Base -->
+          <ellipse cx="230" cy="512" rx="220" ry="30" fill="#e0f2fe" opacity="0.95" />
+          <ellipse cx="230" cy="500" rx="150" ry="22" fill="#be123c" stroke="#ffd166" stroke-width="2.5" />
 
+          <!-- SMOL MINIATURE HOUSE LEFT -->
+          <g transform="translate(18, 438)">
+            <!-- Chimney + Smoke -->
+            <rect x="44" y="-8" width="10" height="18" fill="#991b1b" />
+            <circle cx="49" cy="-14" r="4" fill="#e2e8f0" class="smoke-puff" />
+            <circle cx="53" cy="-21" r="3" fill="#e2e8f0" class="smoke-puff" style="animation-delay:1.4s" />
+            <!-- Cottage Body -->
+            <rect x="8" y="18" width="54" height="38" rx="3" fill="#b45309" stroke="#78350f" stroke-width="1.5" />
+            <!-- Snow-Dusted Pitched Roof -->
+            <polygon points="0,20 35,-6 70,20" fill="#be123c" />
+            <path d="M0,20 L35,-6 L70,20 Q62,25 54,19 Q45,25 35,18 Q24,25 15,19 Q7,25 0,20 Z" fill="#f8fafc" />
+            <!-- Glowing Windows & Door -->
+            <rect x="15" y="28" width="12" height="12" rx="2" class="village-win" />
+            <line x1="21" y1="28" x2="21" y2="40" stroke="#78350f" stroke-width="1" />
+            <line x1="15" y1="34" x2="27" y2="34" stroke="#78350f" stroke-width="1" />
+            <rect x="33" y="34" width="12" height="22" rx="6" fill="#451a03" />
+            <circle cx="42" cy="46" r="1.3" fill="#ffd166" />
+            <rect x="49" y="28" width="9" height="10" rx="1.5" class="village-win" />
+            <!-- Mini Candy Cane -->
+            <path d="M4,56 L4,41 A4,4 0 0 1 11,41" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M4,56 L4,41 A4,4 0 0 1 11,41" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="3 3" stroke-linecap="round" />
+          </g>
+
+          <!-- SMOL VICTORIAN STREETLAMP LEFT -->
+          <g transform="translate(96, 444)">
+            <circle cx="6" cy="8" r="13" class="lamp-halo" />
+            <rect x="4.5" y="12" width="3" height="38" fill="#1e293b" />
+            <rect x="2" y="48" width="8" height="3" rx="1" fill="#1e293b" />
+            <polygon points="1,12 11,12 9,4 3,4" class="village-win" />
+            <polygon points="0,4 12,4 6,0" fill="#1e293b" />
+          </g>
+
+          <!-- SMOL MINIATURE HOUSE RIGHT -->
+          <g transform="translate(366, 440)">
+            <rect x="12" y="-6" width="9" height="16" fill="#7f1d1d" />
+            <circle cx="16" cy="-12" r="3.5" fill="#e2e8f0" class="smoke-puff" style="animation-delay:0.8s" />
+            <rect x="8" y="16" width="52" height="38" rx="3" fill="#1e3a8a" stroke="#1e293b" stroke-width="1.5" />
+            <polygon points="0,18 34,-8 68,18" fill="#047857" />
+            <path d="M0,18 L34,-8 L68,18 Q60,23 51,17 Q42,23 34,16 Q25,23 16,17 Q8,23 0,18 Z" fill="#f8fafc" />
+            <rect x="15" y="26" width="12" height="12" rx="2" class="village-win" />
+            <rect x="41" y="26" width="12" height="12" rx="2" class="village-win" />
+            <rect x="29" y="34" width="10" height="20" rx="2" fill="#7c2d12" />
+            <!-- Mini Frosted Pine -->
+            <polygon points="-8,54 -18,54 -13,34" fill="#15803d" />
+            <polygon points="-13,34 -16,42 -10,42" fill="#f8fafc" />
+          </g>
+
+          <!-- TREE TRUNK & WRAPPED GIFTS -->
+          <rect x="210" y="440" width="40" height="54" rx="6" fill="#7c4428" />
+          <!-- Mini Wrapped Gifts -->
+          <g transform="translate(158, 474)">
+            <rect x="0" y="6" width="24" height="20" rx="2" fill="#e11d48" stroke="#ffd166" stroke-width="1.2" />
+            <rect x="10" y="6" width="4" height="20" fill="#ffd166" />
+            <rect x="0" y="14" width="24" height="4" fill="#ffd166" />
+          </g>
+          <g transform="translate(274, 476)">
+            <rect x="0" y="4" width="22" height="18" rx="2" fill="#2563eb" stroke="#5eead4" stroke-width="1.2" />
+            <rect x="9" y="4" width="4" height="18" fill="#5eead4" />
+            <rect x="0" y="11" width="22" height="4" fill="#5eead4" />
+          </g>
+
+          <!-- TREE TIERS -->
+          <path d="M230 342 L72 454 Q150 474 230 460 Q310 474 388 454 Z" fill="#0f7646" />
+          <path d="M230 277 L96 390 Q162 408 230 396 Q298 408 364 390 Z" fill="#138a52" />
+          <path d="M230 214 L120 326 Q175 342 230 330 Q285 342 340 326 Z" fill="#16a35e" />
+          <path d="M230 154 L146 260 Q188 274 230 264 Q272 274 314 260 Z" fill="#1cb86c" />
+          <path d="M230 94 L172 190 Q201 202 230 194 Q259 202 288 190 Z" fill="#22c55e" />
+
+          <!-- GOLDEN GARLAND -->
           <g fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8" opacity="0.92">
-            <path d="M156 172 Q210 196 264 172" />
-            <path d="M130 240 Q210 270 290 240" />
-            <path d="M104 306 Q210 342 316 306" />
-            <path d="M80 372 Q210 412 340 372" />
+            <path d="M176 184 Q230 208 284 184" />
+            <path d="M150 252 Q230 282 310 252" />
+            <path d="M124 318 Q230 354 336 318" />
+            <path d="M100 384 Q230 424 360 384" />
           </g>
 
           <g id="treeLightsLayer"></g>
           <g id="treeOrnamentsLayer"></g>
 
+          <!-- GOLDEN STAR TOPPER -->
           <g>
-            <circle cx="210" cy="58" r="30" fill="#ffd166" fill-opacity="0.28" />
-            <polygon points="210,22 219,46 245,48 225,63 232,87 210,72 188,87 195,63 175,48 201,46" fill="#ffd166" stroke="#fffdf7" stroke-width="2" />
+            <circle cx="230" cy="68" r="30" fill="#ffd166" fill-opacity="0.28" />
+            <polygon points="230,32 239,56 265,58 245,73 252,97 230,82 208,97 215,73 195,58 221,56" fill="#ffd166" stroke="#fffdf7" stroke-width="2" />
           </g>
         </svg>
       </div>
 
-      <!-- Unlocked Notebook Button (Shown only in VIP / Dec 25 Unlocked state) -->
+      <!-- Unlocked Notebook Button (VIP / Dec 25 Unlocked state) -->
       <div id="vipNotebookBtnWrap" class="hidden pt-1">
         <button id="openNotebookBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-[#059669] text-white text-xs font-extrabold border-2 border-[#ffd166] shadow-md">
-          Open Wishes Notebook
+          Open Wishes Notebook 🎀
         </button>
       </div>
     </section>
 
-    <!-- 6. VIP REVEAL: AADITYA'S 7-ITEM JOBRO SURPRISE & WAX-SEALED LETTER (Shown on Dec 25 or VIP Preview) -->
+    <!-- 7. VIP REVEAL: AADITYA'S 7-ITEM JOBRO SURPRISE & WAX-SEALED LETTER -->
     <section id="vipRevealSection" class="hidden flex-col space-y-6">
-      <!-- Section A: Aaditya's 7-Item Jobro Surprise -->
       <div id="jobroSurpriseSection" class="aurora-card rounded-3xl p-5 space-y-4">
         <div class="text-center space-y-1">
           <span class="inline-block px-3 py-0.5 rounded-full bg-[#ffd166] text-[#1f2937] text-[10px] font-extrabold uppercase tracking-wider">
-            Limited Edition Keepsake
+            Limited Edition Keepsake 🦁
           </span>
           <h2 class="font-display text-2xl text-[#ffd166]">Aaditya's 7-Item Jobro Surprise</h2>
           <p class="text-xs text-[#e0f2fe]/85">Tap any Polaroid memory to zoom in.</p>
@@ -536,7 +743,6 @@
         <div id="jobroPolaroidGrid" class="grid grid-cols-2 gap-3.5"></div>
       </div>
 
-      <!-- Section B: Wax-Sealed Birthday Letter from Aaditya -->
       <div id="waxLetterSection" class="ivory-card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex items-start justify-between gap-3 border-b border-rose-200 pb-3">
           <div>
@@ -548,19 +754,17 @@
           </button>
         </div>
 
-        <!-- Folded State -->
         <div id="letterFoldedState" class="py-6 text-center space-y-4">
-          <p class="text-sm text-slate-600 font-medium">This birthday letter is sealed with crimson wax.</p>
+          <p class="text-sm text-slate-600 font-medium">This birthday letter is sealed with crimson wax. 🩷</p>
           <button id="breakSealBtn" type="button" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#be123c] to-[#e11d48] text-white font-extrabold text-sm border-2 border-[#ffd166] shadow-lg active:scale-95 transition-transform">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffd166"><circle cx="12" cy="12" r="10"/><polygon points="12,6 13.8,10.2 18.4,10.6 15,13.6 16,18 12,15.6 8,18 9,13.6 5.6,10.6 10.2,10.2" fill="#be123c"/></svg>
             <span>Break Seal &amp; Read Letter</span>
           </button>
         </div>
 
-        <!-- Unfolded State -->
         <div id="letterUnfoldedState" class="hidden space-y-4">
-          <!-- Custom Letter Banner Image with automatic fallback to PNG then emerald banner -->
-          <div id="letterBannerWrap" class="w-full rounded-2xl overflow-hidden border-2 border-[#ffd166] shadow-sm">
+          <!-- Custom Letter Banner Image (ONLY replaces the green banner area) -->
+          <div class="w-full rounded-2xl overflow-hidden border-2 border-[#ffd166] shadow-sm">
             <img id="letterBannerImg" src="" alt="Birthday Letter Banner" class="w-full max-h-56 object-cover cursor-pointer block" />
             <div id="letterBannerFallback" class="hidden w-full py-10 px-4 bg-gradient-to-r from-[#059669] to-[#10b981] text-center">
               <span class="font-display text-2xl sm:text-3xl text-white font-bold tracking-wide">Birthday Letter</span>
@@ -572,15 +776,15 @@
       </div>
     </section>
 
-    <!-- 7. ISOLATED FRIEND STUDIO ("Hang Your Ornament") -->
+    <!-- 8. ISOLATED FRIEND STUDIO (WITH RESTORED STAMPING OPTION) -->
     <section id="friendStudioSection" class="flex flex-col space-y-6">
       <form id="friendWishForm" class="ivory-card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="text-center space-y-1">
           <span class="inline-block px-3 py-0.5 rounded-full bg-[#059669] text-white text-[10px] font-extrabold uppercase tracking-wider">
-            Isolated Friend Studio
+            Isolated Friend Studio 🪷
           </span>
           <h2 class="font-display text-2xl text-[#e11d48]">Hang Your Ornament</h2>
-          <p class="text-xs text-slate-600">Leave a private birthday letter, photo, or 20-second voice note for Akansha.</p>
+          <p class="text-xs text-slate-600">Leave a private birthday letter, wax stamp, photo, or 20-second voice note for Akansha. 🫶🏻</p>
         </div>
 
         <div>
@@ -588,7 +792,7 @@
           <input id="fName" type="text" required maxlength="40" placeholder="Enter your name" class="w-full rounded-xl bg-white border-2 border-amber-200 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-[#e11d48]" />
         </div>
 
-        <!-- 6 Coded Ornament Styles + Optional Custom Ornament Image -->
+        <!-- Ornament Style + Custom Ornament PNG -->
         <div class="bg-white rounded-2xl p-3.5 border-2 border-amber-200 space-y-2.5">
           <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c]">Choose Ornament Style</label>
           <div id="fOrnamentStyleGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
@@ -602,17 +806,52 @@
           <div id="fOrnPreviewNote" class="hidden text-[11px] font-bold text-emerald-700"></div>
         </div>
 
-        <div>
-          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Birthday Wish / Letter *</label>
-          <textarea id="fMessage" required rows="4" maxlength="1500" placeholder="Write your birthday wish for Akansha..." class="w-full rounded-xl bg-white border-2 border-amber-200 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-[#e11d48]"></textarea>
+        <!-- RESTORED: STAMP YOUR WISH CARD (STAMPING OPTION) -->
+        <div class="bg-white rounded-2xl p-3.5 border-2 border-rose-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c]">Stamp Your Wish Card (Wax Seal)</label>
+            <span id="selectedStampBadge" class="text-[11px] font-extrabold text-rose-600">🎀 Ribbon Seal</span>
+          </div>
+
+          <!-- Stamp Presets (Classic Seals + All 12 Custom Vibe Stamps) -->
+          <div id="stampPresetGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5"></div>
+
+          <!-- Ink / Wax Color Swatches -->
+          <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-extrabold text-slate-600">Wax Color:</span>
+              <div id="stampColorRow" class="flex items-center gap-1.5"></div>
+            </div>
+            <button id="applyStampBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#be123c] text-white text-xs font-extrabold shadow-sm active:scale-95 transition-transform">
+              Apply Stamp
+            </button>
+          </div>
+
+          <!-- Live Mini Sealed-Envelope Preview -->
+          <div class="relative rounded-xl bg-[#fff7e6] border-2 border-dashed border-amber-300 p-3 flex items-center justify-between gap-3 overflow-hidden">
+            <div class="min-w-0">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Sealed Envelope Preview</div>
+              <div id="envelopePreviewName" class="font-hand text-xl font-bold text-slate-800 truncate">From: Your Name</div>
+              <div class="text-[10px] text-slate-500 font-semibold">For Akansha The Alpha • Dec 25</div>
+            </div>
+            <div id="envelopeStampSeal" class="w-14 h-14 rounded-full flex flex-col items-center justify-center border-2 border-white/80 shadow-md shrink-0 select-none" style="background:#be123c;">
+              <span id="envelopeStampIcon" class="text-xl leading-none">🎀</span>
+              <span class="text-[7px] font-extrabold uppercase tracking-wider text-white/90 mt-0.5">SEALED</span>
+            </div>
+          </div>
         </div>
 
-        <!-- STRICT 1 MB COMBINED LIMIT WARNING, LIVE SIZE METER & READ MORE TUTORIAL -->
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Birthday Wish / Letter *</label>
+          <textarea id="fMessage" required rows="4" maxlength="1500" placeholder="Write your birthday wish for Akansha... 🩷" class="w-full rounded-xl bg-white border-2 border-amber-200 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-[#e11d48]"></textarea>
+        </div>
+
+        <!-- STRICT 1 MB COMBINED LIMIT + LIVE PAYLOAD METER + READ MORE TUTORIAL -->
         <div class="rounded-2xl bg-[#fffbeb] border-2 border-[#f59e0b] p-3.5 space-y-2.5">
           <div class="flex items-start gap-2">
             <svg class="w-5 h-5 text-[#d97706] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             <p class="text-xs text-slate-800 leading-relaxed">
-              <strong class="text-[#b45309]">Strict 1 MB Combined Limit:</strong> Your photo, custom ornament, voice note, and message combined must stay under 1 MB (950 KB safe ceiling). Large camera photos are automatically compressed, or you can lower their pixel quality/size first.
+              <strong class="text-[#b45309]">Strict 1 MB Combined Limit:</strong> Your photo, custom ornament, voice note, and message combined must stay under 1 MB (950 KB safe ceiling). Large photos are auto-compressed, or lower their pixel quality first. 😔
             </p>
           </div>
 
@@ -634,22 +873,22 @@
           <div id="tutorialAccordion" class="hidden bg-white rounded-xl p-3 border border-amber-200 space-y-2.5 text-xs text-slate-700 leading-relaxed">
             <div>
               <strong class="text-[#be123c]">Option 1 — WhatsApp Self-Chat Quick Shrink (Fastest):</strong>
-              Send your photo to your own WhatsApp chat using standard quality (do <strong>not</strong> tap HD). Save that sent photo back to your phone and upload it here — it shrinks 5–8 MB photos to ~150–250 KB in seconds.
+              Send your photo to your own WhatsApp chat in standard quality (do <strong>not</strong> tap HD). Save that sent photo back to your phone and upload it here — it shrinks 5–8 MB photos to ~150–250 KB in seconds.
             </div>
             <div>
-              <strong class="text-[#047857]">Option 2 — Built-In Phone Resize / Screenshot:</strong>
-              Open the photo full-screen in your Android or iPhone gallery, take a screenshot, crop the edges, and upload the screenshot.
+              <strong class="text-[#047857]">Option 2 — Built-In Phone Screenshot:</strong>
+              Open the photo full-screen in your gallery, take a screenshot, crop the edges, and upload the screenshot.
             </div>
             <div>
               <strong class="text-[#1d4ed8]">Option 3 — Free Online Resizer:</strong>
-              Open <strong>imageresizer.com</strong> or <strong>reduceimages.com</strong>, upload your photo, set width to <strong>960px</strong> (or quality to <strong>70%</strong>), download, and upload here.
+              Open <strong>imageresizer.com</strong> or <strong>reduceimages.com</strong>, upload your photo, set width to <strong>960px</strong> (or quality <strong>70%</strong>), download, and upload here.
             </div>
           </div>
         </div>
 
         <!-- Optional Photo Upload -->
         <div>
-          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Optional Photo (Auto-Compressed to ~180–250 KB)</label>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Optional Photo (Auto-Compressed to ~160–240 KB)</label>
           <label class="flex items-center justify-center w-full rounded-xl border-2 border-dashed border-[#e11d48]/60 bg-white px-4 py-3 text-xs font-extrabold text-[#be123c] cursor-pointer hover:bg-rose-50 transition-colors">
             <span>Select a Photo from Your Device</span>
             <input id="fPhotoInput" type="file" accept="image/*" class="hidden" />
@@ -700,24 +939,65 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- 9. FOOTER (EXACT REPLACEMENT: Built by adii 🫶🏻) -->
     <footer class="pt-2 text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0f183b]/85 border border-[#ffd166]/45 text-[11px] font-bold text-[#fef3c7]">
-        <span>For Akansha The Alpha • dr. Dumb-ahh • December 25, 2026</span>
+      <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#0f183b]/88 border border-[#ffd166]/55 text-xs font-extrabold text-[#fef3c7] shadow-lg">
+        <span>Built by adii 🫶🏻</span>
       </div>
     </footer>
   </main>
 
+  <!-- BOTTOM SMOL MINIATURE CHRISTMAS VILLAGE SNOWBANK -->
+  <div class="relative z-[4] w-full overflow-hidden pointer-events-none mt-2" aria-hidden="true">
+    <svg class="w-full h-24 sm:h-28 block" viewBox="0 0 800 110" preserveAspectRatio="xMidYMax slice">
+      <path d="M0,78 Q200,52 400,76 T800,70 L800,110 L0,110 Z" fill="#e0f2fe" />
+      <!-- Mini House 1 -->
+      <g transform="translate(80, 34)">
+        <rect x="6" y="16" width="40" height="30" rx="2" fill="#9f1239" />
+        <polygon points="0,18 26,-4 52,18" fill="#f8fafc" />
+        <rect x="12" y="24" width="9" height="9" rx="1.5" class="village-win" />
+        <rect x="31" y="24" width="9" height="9" rx="1.5" class="village-win" />
+      </g>
+      <!-- Mini Pine -->
+      <polygon points="168,74 154,74 161,44" fill="#15803d" />
+      <polygon points="161,44 157,54 165,54" fill="#f8fafc" />
+      <!-- Mini House 2 -->
+      <g transform="translate(365, 36)">
+        <rect x="34" y="-4" width="7" height="14" fill="#7c2d12" />
+        <circle cx="37" cy="-10" r="3" fill="#e2e8f0" class="smoke-puff" />
+        <rect x="6" y="16" width="46" height="30" rx="2" fill="#1d4ed8" />
+        <polygon points="0,18 29,-4 58,18" fill="#f8fafc" />
+        <rect x="13" y="24" width="10" height="10" rx="1.5" class="village-win" />
+        <rect x="35" y="24" width="10" height="10" rx="1.5" class="village-win" />
+      </g>
+      <!-- Mini Streetlamp -->
+      <g transform="translate(460, 42)">
+        <circle cx="6" cy="7" r="11" class="lamp-halo" />
+        <rect x="5" y="10" width="2.5" height="32" fill="#1e293b" />
+        <rect x="3" y="4" width="6" height="6" class="village-win" />
+      </g>
+      <!-- Mini House 3 -->
+      <g transform="translate(650, 32)">
+        <rect x="6" y="16" width="44" height="32" rx="2" fill="#065f46" />
+        <polygon points="0,18 28,-5 56,18" fill="#f8fafc" />
+        <rect x="13" y="25" width="10" height="10" rx="1.5" class="village-win" />
+        <rect x="33" y="25" width="10" height="10" rx="1.5" class="village-win" />
+      </g>
+    </svg>
+  </div>
+
   <!-- =====================================================================
-       MODAL 1: SEALED ORNAMENT NOTICE (Friend View)
+       MODAL 1: SEALED ORNAMENT NOTICE (Friend View Privacy)
        ===================================================================== -->
   <div id="sealedNoticeModal" class="hidden modal-backdrop z-50 flex items-center justify-center p-4">
     <div class="ivory-card w-full max-w-sm rounded-3xl p-6 text-center space-y-4 my-auto">
-      <div class="w-12 h-12 rounded-full bg-rose-100 text-[#e11d48] mx-auto flex items-center justify-center border-2 border-[#ffd166]">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <div id="sealedNoticeSeal" class="w-16 h-16 rounded-full mx-auto flex flex-col items-center justify-center border-2 border-[#ffd166] shadow-md" style="background:#be123c;">
+        <span id="sealedNoticeIcon" class="text-2xl leading-none">🎀</span>
       </div>
       <h3 id="sealedNoticeTitle" class="font-display text-xl text-[#e11d48]">Sealed Ornament</h3>
-      <p id="sealedNoticeText" class="text-sm text-slate-700 leading-relaxed"></p>
+      <p id="sealedNoticeText" class="text-sm text-slate-700 leading-relaxed">
+        Sealed in the Birthday Vault until December 25 midnight IST 🔒
+      </p>
       <button id="closeSealedNoticeBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#111c48] text-[#ffd166] text-xs font-extrabold">
         Close
       </button>
@@ -725,31 +1005,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 2: UNLOCKED WISH DETAIL MODAL (VIP / Dec 25 View)
-       ===================================================================== -->
-  <div id="wishDetailModal" class="hidden modal-backdrop z-50 flex items-center justify-center p-4">
-    <div class="ivory-card w-full max-w-md rounded-3xl p-5 sm:p-6 space-y-4 my-auto">
-      <div class="flex items-center justify-between border-b border-rose-200 pb-2.5">
-        <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#e11d48]">Birthday Wish</span>
-          <h3 id="wishDetailSender" class="font-display text-2xl text-slate-900"></h3>
-        </div>
-        <button id="closeWishDetailBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold">Close</button>
-      </div>
-      <p id="wishDetailMessage" class="font-hand text-[24px] leading-[30px] text-slate-800 whitespace-pre-line"></p>
-      <div id="wishDetailPhotoWrap" class="hidden">
-        <img id="wishDetailPhoto" src="" alt="Wish memory" class="w-full max-h-64 object-cover rounded-2xl border-2 border-[#ffd166] cursor-pointer" />
-        <p class="text-[11px] text-slate-500 text-center mt-1">Tap photo to enlarge</p>
-      </div>
-      <div id="wishDetailVoiceWrap" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 space-y-1">
-        <div class="text-[11px] font-extrabold text-emerald-800">Voice Note</div>
-        <audio id="wishDetailAudio" controls class="w-full h-9"></audio>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL 3: 3D PAGE-TURNING WISHES NOTEBOOK
+       MODAL 2: 3D PAGE-TURNING WISHES NOTEBOOK (VIP / Dec 25 View)
        ===================================================================== -->
   <div id="notebookModal" class="hidden modal-backdrop z-50 flex flex-col items-center justify-center p-3 sm:p-5">
     <div class="w-full max-w-md flex items-center justify-between mb-2 px-1">
@@ -783,7 +1039,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 4: PHOTO LIGHTBOX
+       MODAL 3: PHOTO LIGHTBOX
        ===================================================================== -->
   <div id="photoLightbox" class="hidden modal-backdrop z-[65] flex flex-col items-center justify-center p-4">
     <button id="closeLightboxBtn" type="button" class="self-end mb-3 px-4 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166]">
@@ -794,7 +1050,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 5: MASTER CONTROL PIN GATE (PIN: 2512)
+       MODAL 4: MASTER CONTROL PIN GATE (PIN: 2512)
        ===================================================================== -->
   <div id="masterPinModal" class="hidden modal-backdrop z-[55] flex items-center justify-center p-4">
     <form id="masterPinForm" class="aurora-card w-full max-w-xs rounded-3xl p-6 text-center space-y-4 relative my-auto">
@@ -810,7 +1066,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 6: MASTER CONTROL PANEL
+       MODAL 5: MASTER CONTROL PANEL
        ===================================================================== -->
   <div id="masterControlModal" class="hidden modal-backdrop z-[55] flex items-start justify-center p-3 sm:p-5">
     <div class="aurora-card w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-5 my-4 relative">
@@ -835,15 +1091,30 @@
         <div id="testWriteDiagnosticBox" class="hidden rounded-xl p-2.5 text-xs font-bold break-words"></div>
       </div>
 
-      <!-- 2. PREVIEW & LINK CONTROLS -->
-      <div class="space-y-2.5">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">Preview &amp; Link Controls</h4>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button id="toggleVipPreviewBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#059669] text-white text-xs font-extrabold border border-[#ffd166]/50">
-            Preview VIP / Dec 25 Vault
+      <!-- 2. AUDIO FILE HEALTH CHECK -->
+      <div class="bg-[#0f183b] rounded-2xl p-3.5 border border-white/15 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">AUDIO FILE HEALTH CHECK</span>
+          <button id="runAudioHealthBtn" type="button" class="px-3 py-1 rounded-lg bg-[#5eead4] text-[#111c48] text-[10px] font-extrabold">
+            Check All 6 MP3s
           </button>
-          <button id="masterPreviewJobroBtn" type="button" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold">
-            Preview Aaditya's 7-Item Jobro Surprise
+        </div>
+        <p class="text-[11px] text-[#e0f2fe]/80">Verifies whether songs/song1.mp3 through song6.mp3 exist on Netlify and checks file sizes.</p>
+        <div id="audioHealthResults" class="hidden space-y-1.5 text-[11px]"></div>
+      </div>
+
+      <!-- 3. LOCAL VIEW TOGGLES & SHARE LINKS -->
+      <div class="space-y-2.5">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">Local View Toggles &amp; Links</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button id="previewVipBtn" type="button" class="py-2 px-3 rounded-xl bg-[#059669] text-white text-xs font-extrabold">
+            Preview VIP / Dec 25
+          </button>
+          <button id="masterPreviewJobroBtn" type="button" class="py-2 px-3 rounded-xl bg-[#ffd166] text-[#1f2937] text-xs font-extrabold">
+            Preview 7-Item Jobro
+          </button>
+          <button id="backToFriendBtn" type="button" class="py-2 px-3 rounded-xl bg-white/15 text-white text-xs font-extrabold">
+            Back to Friend View
           </button>
         </div>
         <div class="grid grid-cols-2 gap-2">
@@ -857,17 +1128,17 @@
         <div id="copyLinkStatus" class="hidden text-[11px] font-extrabold text-emerald-300 text-center"></div>
       </div>
 
-      <!-- 3. INCOMING WISHES & MODERATION -->
+      <!-- 4. INCOMING WISHES & MODERATION -->
       <div class="space-y-2 pt-2 border-t border-white/15">
         <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">Incoming Wishes &amp; Moderation</h4>
         <div id="masterSubmissionsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
       </div>
 
-      <!-- 4. LIVE SONG ORDER FIXER -->
+      <!-- 5. LIVE SONG ORDER FIXER -->
       <div class="space-y-2.5 pt-2 border-t border-white/15">
         <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">Live Song Order Fixer</h4>
         <p class="text-[11px] text-[#e0f2fe]/85">
-          Tap Preview Audio on any MP3 file to hear which track it is, assign its matching title, and save to Firestore (config/mixtape) for all visitors.
+          Tap Preview Audio on any MP3 file, pick its matching title, and save to Firestore (settings/mixtape) for all visitors.
         </p>
         <div id="songOrderFixerRows" class="space-y-2"></div>
         <button id="savePlaylistCloudBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#059669] text-white text-xs font-extrabold border border-[#ffd166]">
@@ -879,8 +1150,8 @@
   </div>
 
   <!-- Audio Elements -->
-  <audio id="cassetteAudioEl" playsinline preload="none" class="hidden"></audio>
-  <audio id="adminPreviewAudioEl" playsinline preload="none" class="hidden"></audio>
+  <audio id="cassetteAudioEl" playsinline preload="metadata" class="hidden"></audio>
+  <audio id="adminPreviewAudioEl" playsinline preload="metadata" class="hidden"></audio>
 
   <!-- Toast Notification -->
   <div id="toastWrap" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[75] pointer-events-none opacity-0 transition-opacity duration-200">
@@ -893,32 +1164,31 @@
   <script>
     /* === EDIT YOUR 7 POLAROID CAPTIONS HERE === */
     const JOBRO_MEMORIES = [
-      { file: "photos/aaditya1.jpg", tag: "Memory 01", caption: "Write your custom caption 1 here" },
-      { file: "photos/aaditya2.jpg", tag: "Memory 02", caption: "Write your custom caption 2 here" },
-      { file: "photos/aaditya3.jpg", tag: "Memory 03", caption: "Write your custom caption 3 here" },
-      { file: "photos/aaditya4.jpg", tag: "Memory 04", caption: "Write your custom caption 4 here" },
-      { file: "photos/aaditya5.jpg", tag: "Memory 05", caption: "Write your custom caption 5 here" },
-      { file: "photos/aaditya6.jpg", tag: "Memory 06", caption: "Write your custom caption 6 here" },
-      { file: "photos/aaditya7.jpg", tag: "Memory 07", caption: "Write your custom caption 7 here" }
+      { file: "photos/aaditya1.jpg", caption: "Memory 01 — Write your caption here", note: "Add a short memory note here." },
+      { file: "photos/aaditya2.jpg", caption: "Memory 02 — Write your caption here", note: "Add a short memory note here." },
+      { file: "photos/aaditya3.jpg", caption: "Memory 03 — Write your caption here", note: "Add a short memory note here." },
+      { file: "photos/aaditya4.jpg", caption: "Memory 04 — Write your caption here", note: "Add a short memory note here." },
+      { file: "photos/aaditya5.jpg", caption: "Memory 05 — Write your caption here", note: "Add a short memory note here." },
+      { file: "photos/aaditya6.jpg", caption: "Memory 06 — Write your caption here", note: "Add a short memory note here." },
+      { file: "photos/aaditya7.jpg", caption: "Memory 07 — Write your caption here", note: "Add a short memory note here." }
     ];
 
-    /* === EDIT YOUR BIRTHDAY LETTER & BANNER HERE === */
+    /* === EDIT YOUR BIRTHDAY LETTER HERE === */
     const AADITYA_LETTER = {
-      bannerFile: "photos/letter-banner.jpg",
-      bannerFallbackFile: "photos/letter-banner.png",
+      bannerImage: "photos/letter-banner.jpg",
+      bannerFallbackPng: "photos/letter-banner.png",
       eyebrow: "WAX-SEALED LETTER",
-      heading: "A Wax-Sealed Birthday Letter from Aaditya",
+      title: "A Wax-Sealed Birthday Letter from Aaditya",
       salutation: "Dear Akansha,",
       paragraphs: [
         "Happy Birthday to my Best Jobro! Thank you for every conversation, every burst of laughter, and the unstoppable Alpha energy you bring everywhere you go.",
         "You deserve a celebration as bright and memorable as you are. Here is to another incredible year ahead."
       ],
-      signoff: "Warmest wishes,",
-      signature: "Aaditya"
+      signOff: "Warmest wishes,\nAaditya"
     };
 
     /* ---------------------------------------------------------------------
-       1. FIREBASE CONFIGURATION & DIRECT INITIALIZATION (NO AUTH REQUIRED)
+       1. FIREBASE CONFIGURATION & DIRECT INITIALIZATION
        --------------------------------------------------------------------- */
     const firebaseConfig = {
       apiKey: "AIzaSyB0Ce_swKZyO3RnlzfcNf3KcDIztf9fqYM",
@@ -931,9 +1201,7 @@
 
     let db = null;
     try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-      }
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
       db = firebase.firestore();
     } catch (initErr) {
       console.error("Firebase init error:", initErr);
@@ -949,20 +1217,47 @@
     ];
 
     const ORNAMENT_STYLES = [
-      { id: "crimson-gold", label: "Crimson Gold", color: "#e11d48", accent: "#ffd166", shape: "bauble" },
-      { id: "emerald-frost", label: "Emerald Frost", color: "#10b981", accent: "#a7f3d0", shape: "diamond" },
-      { id: "royal-sapphire", label: "Royal Sapphire", color: "#2563eb", accent: "#93c5fd", shape: "bauble" },
-      { id: "golden-star", label: "Golden Star", color: "#f59e0b", accent: "#fef3c7", shape: "star" },
-      { id: "rose-quartz", label: "Rose Quartz", color: "#ec4899", accent: "#fbcfe8", shape: "heart" },
-      { id: "midnight-silver", label: "Midnight Silver", color: "#475569", accent: "#e2e8f0", shape: "bauble" }
+      { id: "crimson-gold", label: "Crimson", color: "#e11d48", accent: "#ffd166", shape: "bauble" },
+      { id: "emerald-frost", label: "Emerald", color: "#10b981", accent: "#a7f3d0", shape: "diamond" },
+      { id: "royal-sapphire", label: "Sapphire", color: "#2563eb", accent: "#93c5fd", shape: "bauble" },
+      { id: "golden-star", label: "Star", color: "#f59e0b", accent: "#fef3c7", shape: "star" },
+      { id: "rose-quartz", label: "Rose", color: "#ec4899", accent: "#fbcfe8", shape: "heart" },
+      { id: "midnight-silver", label: "Silver", color: "#475569", accent: "#e2e8f0", shape: "bauble" }
+    ];
+
+    const STAMP_PRESETS = [
+      { id: "ribbon", icon: "🎀", label: "Ribbon Seal" },
+      { id: "rage", icon: "🤬", label: "Chaos Seal" },
+      { id: "lion", icon: "🦁", label: "Alpha Lion" },
+      { id: "nails", icon: "💅🏻", label: "Iconic Seal" },
+      { id: "sweat", icon: "😰", label: "Nervous Seal" },
+      { id: "pinkheart", icon: "🩷", label: "Pink Heart" },
+      { id: "giggle", icon: "🤭", label: "Giggle Seal" },
+      { id: "pensive", icon: "😔", label: "Soft Seal" },
+      { id: "lotus", icon: "🪷", label: "Lotus Seal" },
+      { id: "unicorn", icon: "🦄", label: "Unicorn Seal" },
+      { id: "devil", icon: "😈", label: "Menace Seal" },
+      { id: "heart-hands", icon: "🫶🏻", label: "Heart Hands" },
+      { id: "wax-heart", icon: "♥", label: "Crimson Heart" },
+      { id: "wax-crown", icon: "♛", label: "Royal Crown" },
+      { id: "wax-star", icon: "★", label: "Midnight Star" },
+      { id: "wax-wreath", icon: "✿", label: "Pine Wreath" }
+    ];
+
+    const STAMP_COLORS = [
+      { id: "crimson", name: "Crimson", hex: "#be123c" },
+      { id: "rose", name: "Rose Pink", hex: "#db2777" },
+      { id: "gold", name: "Gold", hex: "#b45309" },
+      { id: "midnight", name: "Midnight Blue", hex: "#1d4ed8" },
+      { id: "emerald", name: "Emerald", hex: "#047857" }
     ];
 
     const TREE_COORDS = [
-      { x: 184, y: 158 }, { x: 236, y: 162 }, { x: 160, y: 218 }, { x: 260, y: 222 },
-      { x: 210, y: 214 }, { x: 136, y: 282 }, { x: 284, y: 286 }, { x: 184, y: 278 },
-      { x: 236, y: 280 }, { x: 112, y: 348 }, { x: 308, y: 350 }, { x: 164, y: 344 },
-      { x: 256, y: 346 }, { x: 210, y: 338 }, { x: 96, y: 410 },  { x: 324, y: 412 },
-      { x: 152, y: 406 }, { x: 268, y: 408 }, { x: 210, y: 402 }
+      { x: 204, y: 170 }, { x: 256, y: 174 }, { x: 180, y: 230 }, { x: 280, y: 234 },
+      { x: 230, y: 226 }, { x: 156, y: 294 }, { x: 304, y: 298 }, { x: 204, y: 290 },
+      { x: 256, y: 292 }, { x: 132, y: 360 }, { x: 328, y: 362 }, { x: 184, y: 356 },
+      { x: 276, y: 358 }, { x: 230, y: 350 }, { x: 118, y: 422 }, { x: 342, y: 424 },
+      { x: 174, y: 418 }, { x: 286, y: 420 }, { x: 230, y: 414 }
     ];
 
     const MASTER_PIN = "2512";
@@ -971,6 +1266,7 @@
     const urlParams = new URLSearchParams(window.location.search);
 
     const state = {
+      lightingMode: "bright",
       vipPreview: urlParams.get("mode") === "vip",
       masterUnlocked: false,
       playlist: DEFAULT_PLAYLIST.map((t) => ({ ...t })),
@@ -979,6 +1275,9 @@
       currentPageIdx: 0,
       fOrnStyle: "crimson-gold",
       fCustomOrnData: "",
+      fStampIcon: "🎀",
+      fStampLabel: "Ribbon Seal",
+      fStampColor: "#be123c",
       fPhotoData: "",
       fVoiceData: "",
       adminPreviewIdx: -1
@@ -1004,7 +1303,7 @@
       document.getElementById("toastMsg").textContent = msg;
       document.getElementById("toastWrap").classList.remove("opacity-0");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => document.getElementById("toastWrap").classList.add("opacity-0"), 2600);
+      toastTimer = setTimeout(() => document.getElementById("toastWrap").classList.add("opacity-0"), 2800);
     }
 
     function copyTextToClipboard(text, statusEl, label) {
@@ -1029,7 +1328,21 @@
     }
 
     /* ---------------------------------------------------------------------
-       2. FIREBASE CLOUD STATUS & REAL-TIME LISTENERS
+       2. 4-MODE CHRISTMAS LIGHTING CONTROLLER
+       --------------------------------------------------------------------- */
+    function setLightingMode(mode) {
+      state.lightingMode = mode;
+      document.documentElement.setAttribute("data-lighting", mode);
+      document.querySelectorAll(".light-mode-btn").forEach((btn) => {
+        const active = btn.dataset.lightMode === mode;
+        btn.className = active
+          ? "light-mode-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition-all bg-[#ffd166] text-[#1f2937] shadow-sm"
+          : "light-mode-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition-all bg-white/10 text-white hover:bg-white/20";
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+       3. FIREBASE CLOUD STATUS & REAL-TIME LISTENERS
        --------------------------------------------------------------------- */
     function updateCloudStatus(online, errorDetail = "") {
       const badge = document.getElementById("fbStatusBadge");
@@ -1069,7 +1382,7 @@
         }
       );
 
-      db.collection("config").doc("mixtape").onSnapshot(
+      db.collection("settings").doc("mixtape").onSnapshot(
         (doc) => {
           updateCloudStatus(true);
           if (doc.exists && Array.isArray(doc.data().tracks) && doc.data().tracks.length === 6) {
@@ -1082,105 +1395,29 @@
             renderSongOrderFixer();
           }
         },
-        (err) => {
-          console.warn("Mixtape sync warning:", err);
-        }
+        (err) => console.warn("Mixtape sync warning:", err)
       );
     }
 
     /* ---------------------------------------------------------------------
-       3. LIVE PAYLOAD SIZE ESTIMATOR & CANVAS IMAGE COMPRESSORS
-       --------------------------------------------------------------------- */
-    function estimatePayloadBytes() {
-      const name = document.getElementById("fName")?.value || "";
-      const msg = document.getElementById("fMessage")?.value || "";
-      return name.length + msg.length + state.fCustomOrnData.length + state.fPhotoData.length + state.fVoiceData.length + 260;
-    }
-
-    function updatePayloadMeter() {
-      const bytes = estimatePayloadBytes();
-      const kb = Math.round(bytes / 1024);
-      const pct = Math.min(100, Math.round((bytes / MAX_PAYLOAD_BYTES) * 100));
-      const textEl = document.getElementById("payloadSizeText");
-      const barEl = document.getElementById("payloadSizeBar");
-      if (!textEl || !barEl) return;
-
-      textEl.textContent = `${kb.toLocaleString()} KB / 950 KB`;
-      barEl.style.width = `${pct}%`;
-
-      if (bytes > MAX_PAYLOAD_BYTES) {
-        textEl.className = "text-[#e11d48]";
-        barEl.className = "h-full bg-[#e11d48] transition-all duration-300";
-      } else if (bytes >= 700 * 1024) {
-        textEl.className = "text-[#d97706]";
-        barEl.className = "h-full bg-[#f59e0b] transition-all duration-300";
-      } else {
-        textEl.className = "text-[#059669]";
-        barEl.className = "h-full bg-[#10b981] transition-all duration-300";
-      }
-    }
-
-    function compressPhotoUnderTarget(file, maxDim = 960, targetBytes = 240 * 1024) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-
-            let quality = 0.82;
-            let dataUrl = canvas.toDataURL("image/jpeg", quality);
-            while (dataUrl.length > targetBytes && quality > 0.22) {
-              quality -= 0.08;
-              dataUrl = canvas.toDataURL("image/jpeg", quality);
-            }
-            resolve(dataUrl);
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function compressCircularOrnament(file, size = 128) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext("2d");
-            ctx.beginPath();
-            ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
-            ctx.closePath();
-            ctx.clip();
-            const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-            resolve(canvas.toDataURL("image/jpeg", 0.72));
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    /* ---------------------------------------------------------------------
-       4. STEREO CASSETTE DECK & WEB AUDIO ENGINE
+       4. STEREO CASSETTE DECK WITH FALLBACK PATHS & ABORTERROR FIX
        --------------------------------------------------------------------- */
     const cassetteAudioEl = document.getElementById("cassetteAudioEl");
     const adminPreviewAudioEl = document.getElementById("adminPreviewAudioEl");
+
+    function buildAudioFallbacks(primaryPath) {
+      const clean = primaryPath.replace(/^\.\//, "");
+      const fileName = clean.split("/").pop();
+      const capName = fileName.charAt(0).toUpperCase() + fileName.slice(1);
+      const upperExt = fileName.replace(/\.mp3$/i, ".MP3");
+      return Array.from(new Set([
+        clean,
+        `./${clean}`,
+        `songs/${capName}`,
+        `songs/${upperExt}`,
+        fileName
+      ]));
+    }
 
     const audioEngine = {
       ctx: null,
@@ -1188,6 +1425,7 @@
       fireGain: null,
       playing: false,
       fireOn: false,
+      playToken: 0,
 
       ensureCtx() {
         if (!this.ctx) {
@@ -1255,40 +1493,84 @@
           filter.connect(gain);
           gain.connect(this.masterGain);
           src.start(now);
-        } catch { /* audio context waiting for user gesture */ }
+        } catch { /* waiting for gesture */ }
+      },
+
+      async playWithFallbacks(primaryFile, token) {
+        const candidates = buildAudioFallbacks(primaryFile);
+        const pill = document.getElementById("cassetteStatusPill");
+        pill.textContent = "LOADING...";
+
+        for (let i = 0; i < candidates.length; i++) {
+          if (token !== this.playToken) return;
+          try {
+            cassetteAudioEl.pause();
+            cassetteAudioEl.src = candidates[i];
+            cassetteAudioEl.load();
+            await cassetteAudioEl.play();
+            if (token !== this.playToken) return;
+            this.playing = true;
+            pill.textContent = "PLAYING";
+            renderCassetteDeck();
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        if (token !== this.playToken) return;
+        this.playing = false;
+        pill.textContent = "MISSING FILE";
+        renderCassetteDeck();
+        showToast(`${primaryFile} not found on server. Check Master Control > Audio Health Check.`);
       },
 
       selectTrack(idx, autoPlay) {
         const list = state.playlist;
         state.currentTrackIdx = (idx + list.length) % list.length;
         const track = list[state.currentTrackIdx];
-        cassetteAudioEl.src = track.file;
+        this.playToken++;
+        const token = this.playToken;
+
+        document.getElementById("cassetteProgressBar").style.width = "4%";
+        document.getElementById("cassetteScrubber").value = 0;
+        document.getElementById("cassetteCurTime").textContent = "0:00";
+        document.getElementById("cassetteDurTime").textContent = "0:00";
+
         if (autoPlay) {
           this.playing = true;
-          cassetteAudioEl.play().catch(() => {
-            this.playing = false;
-            showToast(`Could not play ${track.file}.`);
-            renderCassetteDeck();
-          });
+          renderCassetteDeck();
+          this.playWithFallbacks(track.file, token);
+        } else {
+          cassetteAudioEl.pause();
+          cassetteAudioEl.src = track.file;
+          this.playing = false;
+          document.getElementById("cassetteStatusPill").textContent = "READY";
+          renderCassetteDeck();
         }
-        renderCassetteDeck();
       },
 
       togglePlay() {
         if (this.playing) {
+          this.playToken++;
           this.playing = false;
           cassetteAudioEl.pause();
+          document.getElementById("cassetteStatusPill").textContent = "PAUSED";
           renderCassetteDeck();
         } else {
-          if (!cassetteAudioEl.src) {
+          const track = state.playlist[state.currentTrackIdx];
+          if (!cassetteAudioEl.src || cassetteAudioEl.readyState === 0) {
             this.selectTrack(state.currentTrackIdx, true);
           } else {
+            this.playToken++;
+            const token = this.playToken;
             this.playing = true;
-            cassetteAudioEl.play().catch(() => {
-              this.playing = false;
-              renderCassetteDeck();
-            });
+            document.getElementById("cassetteStatusPill").textContent = "PLAYING";
             renderCassetteDeck();
+            cassetteAudioEl.play().catch((err) => {
+              if (err && err.name === "AbortError") return;
+              this.playWithFallbacks(track.file, token);
+            });
           }
         }
       }
@@ -1336,28 +1618,11 @@
        5. INTERACTIVE MINI-GAME: WINTER COURTYARD — ICE BALL TOSS (CANVAS)
        --------------------------------------------------------------------- */
     const snowmanGame = {
-      canvas: null,
-      ctx: null,
-      w: 480,
-      h: 300,
-      dpr: 1,
-      hits: 0,
-      headshots: 0,
-      streak: 0,
-      idlePhase: 0,
-      wobble: 0,
-      wobbleVel: 0,
-      hatPop: 0,
-      hatPopVel: 0,
-      mood: "happy",
-      moodTimer: 0,
-      blinkTimer: 150,
-      isBlinking: false,
-      iceBalls: [],
-      particles: [],
-      splats: [],
-      returnBall: null,
-      frostSplatAlpha: 0,
+      canvas: null, ctx: null, w: 480, h: 300, dpr: 1,
+      hits: 0, headshots: 0, streak: 0,
+      idlePhase: 0, wobble: 0, wobbleVel: 0, hatPop: 0, hatPopVel: 0,
+      mood: "happy", moodTimer: 0, blinkTimer: 150, isBlinking: false,
+      iceBalls: [], particles: [], splats: [], returnBall: null, frostSplatAlpha: 0,
 
       init() {
         this.canvas = document.getElementById("snowmanCanvas");
@@ -1371,14 +1636,12 @@
           const ty = (clientY - rect.top) * (this.h / rect.height);
           this.launchIceBall(tx, ty);
         };
-
         this.canvas.addEventListener("mousedown", (e) => handlePointer(e.clientX, e.clientY));
         this.canvas.addEventListener("touchstart", (e) => {
           e.preventDefault();
           const t = e.touches[0];
           if (t) handlePointer(t.clientX, t.clientY);
         }, { passive: false });
-
         this.loop();
       },
 
@@ -1399,44 +1662,29 @@
         const scale = Math.min(this.w / 460, this.h / 290);
         return {
           cx, groundY, scale,
-          baseR: 46 * scale,
-          midR: 34 * scale,
-          headR: 25 * scale,
-          baseY: groundY - 38 * scale,
-          midY: groundY - 102 * scale,
-          headY: groundY - 152 * scale
+          baseR: 46 * scale, midR: 34 * scale, headR: 25 * scale,
+          baseY: groundY - 38 * scale, midY: groundY - 102 * scale, headY: groundY - 152 * scale
         };
       },
 
       launchIceBall(tx, ty) {
         const sx = this.w * (0.22 + Math.random() * 0.56);
-        const sy = this.h + 18;
-        this.iceBalls.push({ sx, sy, tx, ty, t: 0, speed: 0.052, rot: 0, trail: [] });
+        this.iceBalls.push({ sx, sy: this.h + 18, tx, ty, t: 0, speed: 0.052, rot: 0, trail: [] });
       },
 
       launchRandomAtSnowman() {
         const g = this.getGeom();
-        const tx = g.cx + (Math.random() - 0.5) * 58 * g.scale;
-        const ty = g.headY + Math.random() * 112 * g.scale;
-        this.launchIceBall(tx, ty);
+        this.launchIceBall(g.cx + (Math.random() - 0.5) * 58 * g.scale, g.headY + Math.random() * 112 * g.scale);
       },
 
       launchRapidFlurry() {
-        for (let i = 0; i < 5; i++) {
-          setTimeout(() => this.launchRandomAtSnowman(), i * 95);
-        }
+        for (let i = 0; i < 5; i++) setTimeout(() => this.launchRandomAtSnowman(), i * 95);
       },
 
       reset() {
-        this.hits = 0;
-        this.headshots = 0;
-        this.streak = 0;
-        this.splats = [];
-        this.particles = [];
-        this.iceBalls = [];
-        this.returnBall = null;
-        this.frostSplatAlpha = 0;
-        this.mood = "happy";
+        this.hits = 0; this.headshots = 0; this.streak = 0;
+        this.splats = []; this.particles = []; this.iceBalls = [];
+        this.returnBall = null; this.frostSplatAlpha = 0; this.mood = "happy";
         this.updateStats();
       },
 
@@ -1450,41 +1698,26 @@
         for (let i = 0; i < count; i++) {
           const ang = Math.random() * Math.PI * 2;
           const spd = 1.6 + Math.random() * 4.4;
-          this.particles.push({
-            x, y,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 1.6,
-            size: 2.5 + Math.random() * 4.5,
-            life: 1,
-            crystal: Math.random() > 0.4
-          });
+          this.particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.6, size: 2.5 + Math.random() * 4.5, life: 1, crystal: Math.random() > 0.4 });
         }
       },
 
       checkCollision(x, y) {
         const g = this.getGeom();
         const dxH = x - g.cx;
-        const dyH = y - g.headY;
-        const hitHead = Math.hypot(dxH, dyH) <= g.headR * 1.25 || (Math.abs(dxH) <= g.headR && y >= g.headY - g.headR * 2.1 && y <= g.headY);
+        const hitHead = Math.hypot(dxH, y - g.headY) <= g.headR * 1.25 || (Math.abs(dxH) <= g.headR && y >= g.headY - g.headR * 2.1 && y <= g.headY);
         const hitBody = Math.hypot(x - g.cx, y - g.midY) <= g.midR * 1.15 || Math.hypot(x - g.cx, y - g.baseY) <= g.baseR * 1.1;
 
         if (hitHead || hitBody) {
-          this.hits++;
-          this.streak++;
-          if (hitHead) {
-            this.headshots++;
-            this.hatPopVel = -7.8;
-            this.mood = "dizzy";
-          } else {
-            this.mood = "surprised";
-          }
+          this.hits++; this.streak++;
+          if (hitHead) { this.headshots++; this.hatPopVel = -7.8; this.mood = "dizzy"; }
+          else { this.mood = "surprised"; }
           this.moodTimer = 72;
           this.wobbleVel = (x < g.cx ? 1 : -1) * 0.24;
           this.splats.push({ ox: x - g.cx, oy: y - g.groundY, r: (7 + Math.random() * 6) * g.scale, life: 1 });
           this.spawnParticles(x, y, hitHead ? 24 : 16);
           audioEngine.playIceCrunch(hitHead);
           this.updateStats();
-
           if (this.hits % 4 === 0 && !this.returnBall) {
             this.returnBall = { x: g.cx + 26 * g.scale, y: g.midY - 6 * g.scale, t: 0 };
           }
@@ -1502,21 +1735,14 @@
         ctx.beginPath();
         for (let i = 0; i < 6; i++) {
           const a = (i / 6) * Math.PI * 2;
-          const px = Math.cos(a) * r;
-          const py = Math.sin(a) * r;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
+          const px = Math.cos(a) * r, py = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
         }
         ctx.closePath();
         const grad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r);
-        grad.addColorStop(0, "#ffffff");
-        grad.addColorStop(0.55, "#a5f3fc");
-        grad.addColorStop(1, "#38bdf8");
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
+        grad.addColorStop(0, "#ffffff"); grad.addColorStop(0.55, "#a5f3fc"); grad.addColorStop(1, "#38bdf8");
+        ctx.fillStyle = grad; ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.4; ctx.stroke();
         ctx.restore();
       },
 
@@ -1529,160 +1755,89 @@
         ctx.translate(-g.cx, -g.groundY);
 
         ctx.fillStyle = "rgba(15, 24, 59, 0.35)";
-        ctx.beginPath();
-        ctx.ellipse(g.cx, g.groundY + 4 * g.scale, 52 * g.scale, 10 * g.scale, 0, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.ellipse(g.cx, g.groundY + 4 * g.scale, 52 * g.scale, 10 * g.scale, 0, 0, Math.PI * 2); ctx.fill();
 
         const drawBall = (x, y, r) => {
           const grad = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
-          grad.addColorStop(0, "#ffffff");
-          grad.addColorStop(0.7, "#eef6ff");
-          grad.addColorStop(1, "#93c5fd");
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
+          grad.addColorStop(0, "#ffffff"); grad.addColorStop(0.7, "#eef6ff"); grad.addColorStop(1, "#93c5fd");
+          ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
         };
 
-        // Wooden Arms
-        ctx.strokeStyle = "#6b4226";
-        ctx.lineWidth = 3.6 * g.scale;
-        ctx.lineCap = "round";
+        ctx.strokeStyle = "#6b4226"; ctx.lineWidth = 3.6 * g.scale; ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.moveTo(g.cx - g.midR * 0.85, g.midY - 4 * g.scale);
-        ctx.lineTo(g.cx - g.midR * 1.9, g.midY - 26 * g.scale);
-        ctx.moveTo(g.cx - g.midR * 1.55, g.midY - 19 * g.scale);
-        ctx.lineTo(g.cx - g.midR * 1.85, g.midY - 36 * g.scale);
-        ctx.moveTo(g.cx + g.midR * 0.85, g.midY - 4 * g.scale);
-        ctx.lineTo(g.cx + g.midR * 1.9, g.midY - 24 * g.scale);
-        ctx.moveTo(g.cx + g.midR * 1.55, g.midY - 17 * g.scale);
-        ctx.lineTo(g.cx + g.midR * 1.85, g.midY - 34 * g.scale);
+        ctx.moveTo(g.cx - g.midR * 0.85, g.midY - 4 * g.scale); ctx.lineTo(g.cx - g.midR * 1.9, g.midY - 26 * g.scale);
+        ctx.moveTo(g.cx - g.midR * 1.55, g.midY - 19 * g.scale); ctx.lineTo(g.cx - g.midR * 1.85, g.midY - 36 * g.scale);
+        ctx.moveTo(g.cx + g.midR * 0.85, g.midY - 4 * g.scale); ctx.lineTo(g.cx + g.midR * 1.9, g.midY - 24 * g.scale);
+        ctx.moveTo(g.cx + g.midR * 1.55, g.midY - 17 * g.scale); ctx.lineTo(g.cx + g.midR * 1.85, g.midY - 34 * g.scale);
         ctx.stroke();
 
-        drawBall(g.cx, g.baseY, g.baseR);
-        drawBall(g.cx, g.midY, g.midR);
-        drawBall(g.cx, g.headY, g.headR);
+        drawBall(g.cx, g.baseY, g.baseR); drawBall(g.cx, g.midY, g.midR); drawBall(g.cx, g.headY, g.headR);
 
-        // Coal Buttons
         ctx.fillStyle = "#0f172a";
-        [-10, 4, 18].forEach((dy) => {
-          ctx.beginPath();
-          ctx.arc(g.cx, g.midY + dy * g.scale, 3.2 * g.scale, 0, Math.PI * 2);
-          ctx.fill();
-        });
+        [-10, 4, 18].forEach((dy) => { ctx.beginPath(); ctx.arc(g.cx, g.midY + dy * g.scale, 3.2 * g.scale, 0, Math.PI * 2); ctx.fill(); });
 
-        // Striped Red Scarf
         ctx.fillStyle = "#e11d48";
-        ctx.beginPath();
-        ctx.roundRect(g.cx - 24 * g.scale, g.headY + 18 * g.scale, 48 * g.scale, 10 * g.scale, 5 * g.scale);
-        ctx.fill();
+        ctx.beginPath(); ctx.roundRect(g.cx - 24 * g.scale, g.headY + 18 * g.scale, 48 * g.scale, 10 * g.scale, 5 * g.scale); ctx.fill();
         ctx.fillStyle = "#ffd166";
         ctx.fillRect(g.cx - 16 * g.scale, g.headY + 18 * g.scale, 6 * g.scale, 10 * g.scale);
         ctx.fillRect(g.cx + 10 * g.scale, g.headY + 18 * g.scale, 6 * g.scale, 10 * g.scale);
         ctx.fillStyle = "#e11d48";
-        ctx.beginPath();
-        ctx.roundRect(g.cx + 10 * g.scale, g.headY + 25 * g.scale, 11 * g.scale, 28 * g.scale, 4 * g.scale);
-        ctx.fill();
-        ctx.fillStyle = "#ffd166";
-        ctx.fillRect(g.cx + 10 * g.scale, g.headY + 44 * g.scale, 11 * g.scale, 4 * g.scale);
+        ctx.beginPath(); ctx.roundRect(g.cx + 10 * g.scale, g.headY + 25 * g.scale, 11 * g.scale, 28 * g.scale, 4 * g.scale); ctx.fill();
 
-        // Eyes
-        ctx.fillStyle = "#0f172a";
-        ctx.strokeStyle = "#0f172a";
-        ctx.lineWidth = 2 * g.scale;
-        const eyeY = g.headY - 5 * g.scale;
-        const eyeOff = 9 * g.scale;
+        ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2 * g.scale;
+        const eyeY = g.headY - 5 * g.scale, eyeOff = 9 * g.scale;
         if (this.mood === "dizzy") {
           [-eyeOff, eyeOff].forEach((ox) => {
             ctx.beginPath();
-            ctx.moveTo(g.cx + ox - 3.5 * g.scale, eyeY - 3.5 * g.scale);
-            ctx.lineTo(g.cx + ox + 3.5 * g.scale, eyeY + 3.5 * g.scale);
-            ctx.moveTo(g.cx + ox + 3.5 * g.scale, eyeY - 3.5 * g.scale);
-            ctx.lineTo(g.cx + ox - 3.5 * g.scale, eyeY + 3.5 * g.scale);
+            ctx.moveTo(g.cx + ox - 3.5 * g.scale, eyeY - 3.5 * g.scale); ctx.lineTo(g.cx + ox + 3.5 * g.scale, eyeY + 3.5 * g.scale);
+            ctx.moveTo(g.cx + ox + 3.5 * g.scale, eyeY - 3.5 * g.scale); ctx.lineTo(g.cx + ox - 3.5 * g.scale, eyeY + 3.5 * g.scale);
             ctx.stroke();
           });
         } else if (this.isBlinking) {
-          [-eyeOff, eyeOff].forEach((ox) => {
-            ctx.beginPath();
-            ctx.moveTo(g.cx + ox - 3.5 * g.scale, eyeY);
-            ctx.lineTo(g.cx + ox + 3.5 * g.scale, eyeY);
-            ctx.stroke();
-          });
+          [-eyeOff, eyeOff].forEach((ox) => { ctx.beginPath(); ctx.moveTo(g.cx + ox - 3.5 * g.scale, eyeY); ctx.lineTo(g.cx + ox + 3.5 * g.scale, eyeY); ctx.stroke(); });
         } else {
           const er = (this.mood === "surprised" ? 4.2 : 3.2) * g.scale;
-          ctx.beginPath();
-          ctx.arc(g.cx - eyeOff, eyeY, er, 0, Math.PI * 2);
-          ctx.arc(g.cx + eyeOff, eyeY, er, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(g.cx - eyeOff, eyeY, er, 0, Math.PI * 2); ctx.arc(g.cx + eyeOff, eyeY, er, 0, Math.PI * 2); ctx.fill();
         }
 
-        // Carrot Nose
         ctx.fillStyle = "#fb923c";
-        ctx.beginPath();
-        ctx.moveTo(g.cx, g.headY - 1 * g.scale);
-        ctx.lineTo(g.cx + 22 * g.scale, g.headY + 4 * g.scale);
-        ctx.lineTo(g.cx, g.headY + 6 * g.scale);
-        ctx.closePath();
-        ctx.fill();
+        ctx.beginPath(); ctx.moveTo(g.cx, g.headY - 1 * g.scale); ctx.lineTo(g.cx + 22 * g.scale, g.headY + 4 * g.scale); ctx.lineTo(g.cx, g.headY + 6 * g.scale); ctx.closePath(); ctx.fill();
 
-        // Coal Smile
         if (this.mood === "surprised" || this.mood === "dizzy") {
-          ctx.beginPath();
-          ctx.arc(g.cx, g.headY + 11 * g.scale, 4 * g.scale, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.beginPath(); ctx.arc(g.cx, g.headY + 11 * g.scale, 4 * g.scale, 0, Math.PI * 2); ctx.stroke();
         } else {
           [-8, -4, 0, 4, 8].forEach((dx, i) => {
             const dy = [10, 12.5, 13.5, 12.5, 10][i];
-            ctx.beginPath();
-            ctx.arc(g.cx + dx * g.scale, g.headY + dy * g.scale, 1.7 * g.scale, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(g.cx + dx * g.scale, g.headY + dy * g.scale, 1.7 * g.scale, 0, Math.PI * 2); ctx.fill();
           });
         }
 
-        // Top Hat with Gold Band
         ctx.save();
         ctx.translate(g.cx, g.headY - g.headR + 3 * g.scale + this.hatPop);
         ctx.rotate(-0.12);
         ctx.fillStyle = "#1e293b";
-        ctx.beginPath();
-        ctx.roundRect(-24 * g.scale, -4 * g.scale, 48 * g.scale, 7 * g.scale, 3 * g.scale);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.roundRect(-16 * g.scale, -30 * g.scale, 32 * g.scale, 27 * g.scale, 3 * g.scale);
-        ctx.fill();
-        ctx.fillStyle = "#ffd166";
-        ctx.fillRect(-16 * g.scale, -10 * g.scale, 32 * g.scale, 5 * g.scale);
+        ctx.beginPath(); ctx.roundRect(-24 * g.scale, -4 * g.scale, 48 * g.scale, 7 * g.scale, 3 * g.scale); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-16 * g.scale, -30 * g.scale, 32 * g.scale, 27 * g.scale, 3 * g.scale); ctx.fill();
+        ctx.fillStyle = "#ffd166"; ctx.fillRect(-16 * g.scale, -10 * g.scale, 32 * g.scale, 5 * g.scale);
         ctx.restore();
 
-        // Snow Splats
         this.splats.forEach((s) => {
           ctx.fillStyle = `rgba(224, 242, 254, ${s.life * 0.88})`;
-          ctx.beginPath();
-          ctx.arc(g.cx + s.ox, g.groundY + s.oy, s.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(g.cx + s.ox, g.groundY + s.oy, s.r, 0, Math.PI * 2); ctx.fill();
         });
-
         ctx.restore();
       },
 
       drawFrostSplat(ctx) {
         if (this.frostSplatAlpha <= 0.01) return;
-        ctx.save();
-        ctx.globalAlpha = this.frostSplatAlpha;
-        const cx = this.w * 0.5;
-        const cy = this.h * 0.45;
+        ctx.save(); ctx.globalAlpha = this.frostSplatAlpha;
+        const cx = this.w * 0.5, cy = this.h * 0.45;
         ctx.fillStyle = "rgba(165, 243, 252, 0.28)";
-        ctx.beginPath();
-        ctx.arc(cx, cy, 56, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, 56, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
         for (let i = 0; i < 8; i++) {
           const a = (i / 8) * Math.PI * 2 + 0.2;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.lineTo(cx + Math.cos(a) * 70, cy + Math.sin(a) * 70);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * 70, cy + Math.sin(a) * 70); ctx.stroke();
         }
         ctx.restore();
       },
@@ -1690,76 +1845,43 @@
       loop() {
         const ctx = this.ctx;
         ctx.clearRect(0, 0, this.w, this.h);
-
         const sky = ctx.createLinearGradient(0, 0, 0, this.h);
-        sky.addColorStop(0, "#111c48");
-        sky.addColorStop(1, "#243b82");
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, this.w, this.h);
+        sky.addColorStop(0, "#111c48"); sky.addColorStop(1, "#243b82");
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, this.w, this.h);
 
-        // Moonlit Pines
         ctx.fillStyle = "#162961";
         const gY = this.h * 0.86;
         [0.12, 0.24, 0.78, 0.9].forEach((p, idx) => {
-          const px = this.w * p;
-          const ph = idx % 2 === 0 ? 70 : 52;
-          ctx.beginPath();
-          ctx.moveTo(px, gY - ph);
-          ctx.lineTo(px - 22, gY);
-          ctx.lineTo(px + 22, gY);
-          ctx.closePath();
-          ctx.fill();
+          const px = this.w * p, ph = idx % 2 === 0 ? 70 : 52;
+          ctx.beginPath(); ctx.moveTo(px, gY - ph); ctx.lineTo(px - 22, gY); ctx.lineTo(px + 22, gY); ctx.closePath(); ctx.fill();
         });
-
-        // Snowy Ground
         ctx.fillStyle = "#e0f2fe";
-        ctx.beginPath();
-        ctx.ellipse(this.w * 0.5, gY + 34, this.w * 0.72, 52, 0, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.ellipse(this.w * 0.5, gY + 34, this.w * 0.72, 52, 0, 0, Math.PI * 2); ctx.fill();
 
         this.idlePhase += 0.035;
-        this.wobbleVel += -this.wobble * 0.14;
-        this.wobbleVel *= 0.84;
-        this.wobble += this.wobbleVel;
-
-        this.hatPopVel += 0.65;
-        this.hatPop += this.hatPopVel;
+        this.wobbleVel += -this.wobble * 0.14; this.wobbleVel *= 0.84; this.wobble += this.wobbleVel;
+        this.hatPopVel += 0.65; this.hatPop += this.hatPopVel;
         if (this.hatPop > 0) { this.hatPop = 0; this.hatPopVel = 0; }
-
-        if (this.moodTimer > 0) {
-          this.moodTimer--;
-          if (this.moodTimer === 0) this.mood = "happy";
-        }
+        if (this.moodTimer > 0) { this.moodTimer--; if (this.moodTimer === 0) this.mood = "happy"; }
         this.blinkTimer--;
-        if (this.blinkTimer <= 0) {
-          this.isBlinking = !this.isBlinking;
-          this.blinkTimer = this.isBlinking ? 8 : 140 + Math.floor(Math.random() * 120);
-        }
+        if (this.blinkTimer <= 0) { this.isBlinking = !this.isBlinking; this.blinkTimer = this.isBlinking ? 8 : 140 + Math.floor(Math.random() * 120); }
 
         this.splats = this.splats.filter((s) => { s.life -= 0.003; return s.life > 0; });
         this.drawSnowman(ctx);
 
         this.iceBalls = this.iceBalls.filter((b) => {
-          b.t += b.speed;
-          b.rot += 0.25;
+          b.t += b.speed; b.rot += 0.25;
           const x = b.sx + (b.tx - b.sx) * b.t;
           const y = b.sy + (b.ty - b.sy) * b.t - Math.sin(b.t * Math.PI) * 75;
           const r = 18 * (1 - b.t * 0.55);
-
           b.trail.push({ x, y, r: r * 0.55 });
           if (b.trail.length > 6) b.trail.shift();
           b.trail.forEach((tr, idx) => {
             ctx.fillStyle = `rgba(165, 243, 252, ${(idx / b.trail.length) * 0.48})`;
-            ctx.beginPath();
-            ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); ctx.fill();
           });
-
           this.drawFacetedIceBall(ctx, x, y, r, b.rot);
-          if (b.t >= 1) {
-            this.checkCollision(b.tx, b.ty);
-            return false;
-          }
+          if (b.t >= 1) { this.checkCollision(b.tx, b.ty); return false; }
           return true;
         });
 
@@ -1769,27 +1891,16 @@
           const rx = this.returnBall.x + (this.w * 0.5 - this.returnBall.x) * t;
           const ry = this.returnBall.y + (this.h * 0.45 - this.returnBall.y) * t - Math.sin(t * Math.PI) * 35;
           this.drawFacetedIceBall(ctx, rx, ry, 6 + t * 24, t * 8);
-          if (t >= 1) {
-            this.returnBall = null;
-            this.frostSplatAlpha = 0.92;
-            audioEngine.playIceCrunch(true);
-          }
+          if (t >= 1) { this.returnBall = null; this.frostSplatAlpha = 0.92; audioEngine.playIceCrunch(true); }
         }
-        if (this.frostSplatAlpha > 0) {
-          this.frostSplatAlpha = Math.max(0, this.frostSplatAlpha - 0.008);
-          this.drawFrostSplat(ctx);
-        }
+        if (this.frostSplatAlpha > 0) { this.frostSplatAlpha = Math.max(0, this.frostSplatAlpha - 0.008); this.drawFrostSplat(ctx); }
 
         this.particles = this.particles.filter((p) => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.16;
-          p.life -= 0.032;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life -= 0.032;
           ctx.fillStyle = p.crystal ? `rgba(94, 234, 212, ${p.life})` : `rgba(255, 255, 255, ${p.life})`;
           ctx.fillRect(p.x, p.y, p.size, p.size);
           return p.life > 0;
         });
-
         requestAnimationFrame(() => this.loop());
       }
     };
@@ -1817,12 +1928,11 @@
     function tickSnow() {
       if (snowEnabled && !document.hidden) {
         snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-        snowCtx.fillStyle = "rgba(255, 253, 247, 0.85)";
+        snowCtx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--snow-tint") || "rgba(255,255,255,0.9)";
         snowCtx.beginPath();
         for (let i = 0; i < snowflakes.length; i++) {
           const f = snowflakes[i];
-          f.y += f.vy;
-          f.x += f.vx;
+          f.y += f.vy; f.x += f.vx;
           if (f.y > snowCanvas.height) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
           snowCtx.moveTo(f.x + f.r, f.y);
           snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
@@ -1833,7 +1943,126 @@
     }
 
     /* ---------------------------------------------------------------------
-       7. VIEW STATE, TREE, NOTEBOOK & VIP REVEAL
+       7. PAYLOAD METER, IMAGE COMPRESSION & STAMPING PICKER
+       --------------------------------------------------------------------- */
+    function estimatePayloadBytes() {
+      const name = document.getElementById("fName")?.value || "";
+      const msg = document.getElementById("fMessage")?.value || "";
+      return name.length + msg.length + state.fCustomOrnData.length + state.fPhotoData.length + state.fVoiceData.length + 300;
+    }
+
+    function updatePayloadMeter() {
+      const bytes = estimatePayloadBytes();
+      const kb = Math.round(bytes / 1024);
+      const pct = Math.min(100, Math.round((bytes / MAX_PAYLOAD_BYTES) * 100));
+      const textEl = document.getElementById("payloadSizeText");
+      const barEl = document.getElementById("payloadSizeBar");
+      if (!textEl || !barEl) return;
+      textEl.textContent = `${kb.toLocaleString()} KB / 950 KB`;
+      barEl.style.width = `${pct}%`;
+      if (bytes > MAX_PAYLOAD_BYTES) {
+        textEl.className = "text-[#e11d48]"; barEl.className = "h-full bg-[#e11d48] transition-all duration-300";
+      } else if (bytes >= 700 * 1024) {
+        textEl.className = "text-[#d97706]"; barEl.className = "h-full bg-[#f59e0b] transition-all duration-300";
+      } else {
+        textEl.className = "text-[#059669]"; barEl.className = "h-full bg-[#10b981] transition-all duration-300";
+      }
+    }
+
+    function compressPhotoUnderTarget(file, maxDim = 960, targetBytes = 230 * 1024) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            let q = 0.82, out = canvas.toDataURL("image/jpeg", q);
+            while (out.length > targetBytes && q > 0.22) { q -= 0.08; out = canvas.toDataURL("image/jpeg", q); }
+            resolve(out);
+          };
+          img.onerror = reject; img.src = ev.target.result;
+        };
+        reader.onerror = reject; reader.readAsDataURL(file);
+      });
+    }
+
+    function compressCircularOrnament(file, size = 128) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = size; canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            ctx.beginPath(); ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+            const minSide = Math.min(img.width, img.height);
+            ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.onerror = reject; img.src = ev.target.result;
+        };
+        reader.onerror = reject; reader.readAsDataURL(file);
+      });
+    }
+
+    function renderStampPicker() {
+      const grid = document.getElementById("stampPresetGrid");
+      grid.innerHTML = "";
+      STAMP_PRESETS.forEach((st) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = state.fStampIcon === st.icon;
+        btn.className = `py-1.5 rounded-xl border-2 text-base flex items-center justify-center transition-all ${active ? "border-[#e11d48] bg-rose-50 scale-105" : "border-slate-200 bg-white"}`;
+        btn.title = st.label;
+        btn.textContent = st.icon;
+        btn.addEventListener("click", () => {
+          state.fStampIcon = st.icon;
+          state.fStampLabel = st.label;
+          updateEnvelopeStampPreview(false);
+          renderStampPicker();
+        });
+        grid.appendChild(btn);
+      });
+
+      const colorRow = document.getElementById("stampColorRow");
+      colorRow.innerHTML = "";
+      STAMP_COLORS.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = state.fStampColor === c.hex;
+        btn.className = `w-6 h-6 rounded-full border-2 transition-transform ${active ? "border-slate-900 scale-115" : "border-white shadow"}`;
+        btn.style.backgroundColor = c.hex;
+        btn.title = c.name;
+        btn.addEventListener("click", () => {
+          state.fStampColor = c.hex;
+          updateEnvelopeStampPreview(false);
+          renderStampPicker();
+        });
+        colorRow.appendChild(btn);
+      });
+    }
+
+    function updateEnvelopeStampPreview(animate) {
+      document.getElementById("selectedStampBadge").textContent = `${state.fStampIcon} ${state.fStampLabel}`;
+      const nm = (document.getElementById("fName")?.value || "").trim();
+      document.getElementById("envelopePreviewName").textContent = nm ? `From: ${nm}` : "From: Your Name";
+      const seal = document.getElementById("envelopeStampSeal");
+      document.getElementById("envelopeStampIcon").textContent = state.fStampIcon;
+      seal.style.backgroundColor = state.fStampColor;
+      if (animate) {
+        seal.classList.remove("stamp-bounce");
+        void seal.offsetWidth;
+        seal.classList.add("stamp-bounce");
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       8. TREE, NOTEBOOK & VIP REVEAL
        --------------------------------------------------------------------- */
     function syncVaultUI() {
       const unlocked = isVaultUnlocked();
@@ -1847,16 +2076,11 @@
       if (unlocked) {
         badge.textContent = "Birthday Vault Unlocked";
         badge.className = "inline-block px-3 py-0.5 rounded-full bg-[#059669] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1";
-        sub.textContent = "Tap any glowing ornament on the tree to read that friend's birthday letter, photo, and voice note.";
+        sub.textContent = "Tap any glowing ornament on the tree to open the Birthday Notebook and read that friend's wish, stamp, photo, and voice note.";
       } else {
         badge.textContent = "Vault Sealed Until Dec 25 Midnight";
         badge.className = "inline-block px-3 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1";
-        sub.textContent = "Everyone can see the ornaments and names hanging on the tree. Letters, photos, and voice notes remain locked until December 25 midnight IST.";
-      }
-
-      const toggleBtn = document.getElementById("toggleVipPreviewBtn");
-      if (toggleBtn) {
-        toggleBtn.textContent = state.vipPreview ? "Exit VIP Preview" : "Preview VIP / Dec 25 Vault";
+        sub.textContent = "Everyone can see the ornaments, names, and stamps on the tree. Letters, photos, and voice notes remain locked until December 25 midnight IST.";
       }
     }
 
@@ -1871,15 +2095,9 @@
 
     function buildOrnamentSvgMarkup(styleId, size = 26) {
       const st = ORNAMENT_STYLES.find((o) => o.id === styleId) || ORNAMENT_STYLES[0];
-      if (st.shape === "star") {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><polygon points="16,2 20,11 30,12 22.5,19 24.5,29 16,24 7.5,29 9.5,19 2,12 12,11" fill="${st.color}" stroke="${st.accent}" stroke-width="1.5"/></svg>`;
-      }
-      if (st.shape === "diamond") {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><polygon points="16,2 28,16 16,30 4,16" fill="${st.color}" stroke="${st.accent}" stroke-width="1.5"/></svg>`;
-      }
-      if (st.shape === "heart") {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><path d="M16 28C16 28 4 20.5 4 11.5C4 7.5 7.2 4.5 11 4.5C13.4 4.5 15.2 5.8 16 7.5C16.8 5.8 18.6 4.5 21 4.5C24.8 4.5 28 7.5 28 11.5C28 20.5 16 28 16 28Z" fill="${st.color}" stroke="${st.accent}" stroke-width="1.5"/></svg>`;
-      }
+      if (st.shape === "star") return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><polygon points="16,2 20,11 30,12 22.5,19 24.5,29 16,24 7.5,29 9.5,19 2,12 12,11" fill="${st.color}" stroke="${st.accent}" stroke-width="1.5"/></svg>`;
+      if (st.shape === "diamond") return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><polygon points="16,2 28,16 16,30 4,16" fill="${st.color}" stroke="${st.accent}" stroke-width="1.5"/></svg>`;
+      if (st.shape === "heart") return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><path d="M16 28C16 28 4 20.5 4 11.5C4 7.5 7.2 4.5 11 4.5C13.4 4.5 15.2 5.8 16 7.5C16.8 5.8 18.6 4.5 21 4.5C24.8 4.5 28 7.5 28 11.5C28 20.5 16 28 16 28Z" fill="${st.color}" stroke="${st.accent}" stroke-width="1.5"/></svg>`;
       return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><rect x="12" y="2" width="8" height="4" rx="1" fill="#ffd166"/><circle cx="16" cy="18" r="11" fill="${st.color}" stroke="${st.accent}" stroke-width="1.5"/></svg>`;
     }
 
@@ -1891,7 +2109,7 @@
         btn.type = "button";
         const active = state.fOrnStyle === st.id && !state.fCustomOrnData;
         btn.className = `flex flex-col items-center justify-center p-2 rounded-xl border-2 transition-all ${active ? "border-[#e11d48] bg-rose-50 scale-105" : "border-slate-200 bg-white"}`;
-        btn.innerHTML = `${buildOrnamentSvgMarkup(st.id, 24)}<span class="text-[9px] font-bold text-slate-700 mt-1 truncate w-full text-center">${st.label.split(" ")[0]}</span>`;
+        btn.innerHTML = `${buildOrnamentSvgMarkup(st.id, 24)}<span class="text-[9px] font-bold text-slate-700 mt-1 truncate w-full text-center">${st.label}</span>`;
         btn.addEventListener("click", () => {
           state.fOrnStyle = st.id;
           state.fCustomOrnData = "";
@@ -1912,12 +2130,10 @@
 
       const lights = document.getElementById("treeLightsLayer");
       if (lights && !lights.children.length) {
-        const colors = ["#ffd166", "#fffdf7", "#ff6b8b", "#5eead4"];
-        [[184, 152], [236, 156], [154, 218], [210, 210], [266, 222], [130, 282], [210, 278], [290, 286], [104, 348], [174, 344], [246, 344], [316, 350], [88, 412], [210, 416], [332, 412]].forEach(([x, y], i) => {
+        [[204, 164], [256, 168], [174, 230], [230, 222], [286, 234], [150, 294], [230, 290], [310, 298], [124, 360], [194, 356], [266, 356], [336, 362], [108, 424], [230, 428], [352, 424]].forEach(([x, y], i) => {
           const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
           c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "4");
-          c.setAttribute("fill", colors[i % colors.length]);
-          c.setAttribute("class", "fairy-dot");
+          c.setAttribute("class", `fairy-dot b${(i % 4) + 1}`);
           c.style.animationDelay = `${(i % 4) * 0.35}s`;
           lights.appendChild(c);
         });
@@ -1944,59 +2160,35 @@
           : `<rect x="-3.5" y="-14" width="7" height="3.5" rx="1" fill="#ffd166"/><circle cx="0" cy="0" r="11.5" fill="${w.ornamentColor || st.color}" stroke="#fffdf7" stroke-width="1.4"/>`;
 
         const senderName = w.name || "Friend";
-        const label = senderName.length > 10 ? senderName.slice(0, 9) + ".." : senderName;
+        const stamp = w.stampIcon || "🎀";
+        const shortName = senderName.length > 8 ? senderName.slice(0, 7) + ".." : senderName;
         swing.innerHTML = `
           <line x1="0" y1="-18" x2="0" y2="-11" stroke="#ffd166" stroke-width="1.5" />
           ${body}
-          <rect x="-28" y="15" width="56" height="15" rx="4" fill="#fffdf7" stroke="#ffd166" stroke-width="1" />
-          <text x="0" y="25.5" text-anchor="middle" fill="#1f2937" font-size="8.5" font-weight="800">${escapeHtml(label)}</text>
+          <rect x="-32" y="15" width="64" height="15" rx="5" fill="#fffdf7" stroke="#ffd166" stroke-width="1" />
+          <text x="0" y="25.5" text-anchor="middle" fill="#1f2937" font-size="8.2" font-weight="800">${escapeHtml(stamp)} ${escapeHtml(shortName)}</text>
         `;
         g.appendChild(swing);
 
         g.addEventListener("click", () => {
           if (!isVaultUnlocked()) {
+            document.getElementById("sealedNoticeIcon").textContent = stamp;
+            document.getElementById("sealedNoticeSeal").style.backgroundColor = w.stampColor || "#be123c";
             document.getElementById("sealedNoticeTitle").textContent = `Sealed by ${senderName}`;
             document.getElementById("sealedNoticeText").textContent =
-              `Sealed by ${senderName} — Locked until December 25 midnight IST. Only Akansha can open this wish when the Birthday Vault unlocks.`;
+              `Sealed in the Birthday Vault until December 25 midnight IST 🔒`;
             document.getElementById("sealedNoticeModal").classList.remove("hidden");
           } else {
-            openWishDetailModal(w);
+            state.currentPageIdx = idx;
+            renderNotebookPage();
+            document.getElementById("notebookModal").classList.remove("hidden");
           }
         });
         layer.appendChild(g);
       });
     }
 
-    function openWishDetailModal(w) {
-      document.getElementById("wishDetailSender").textContent = w.name || "Friend";
-      document.getElementById("wishDetailMessage").textContent = w.message || "";
-
-      const photoWrap = document.getElementById("wishDetailPhotoWrap");
-      const photoEl = document.getElementById("wishDetailPhoto");
-      if (w.photoDataUrl) {
-        photoEl.src = w.photoDataUrl;
-        photoEl.onclick = () => openLightbox(w.photoDataUrl, `Memory from ${w.name}`);
-        photoWrap.classList.remove("hidden");
-      } else {
-        photoWrap.classList.add("hidden");
-      }
-
-      const voiceWrap = document.getElementById("wishDetailVoiceWrap");
-      const audioEl = document.getElementById("wishDetailAudio");
-      if (w.voiceNoteDataUrl) {
-        audioEl.src = w.voiceNoteDataUrl;
-        voiceWrap.classList.remove("hidden");
-      } else {
-        audioEl.pause();
-        audioEl.src = "";
-        voiceWrap.classList.add("hidden");
-      }
-
-      document.getElementById("wishDetailModal").classList.remove("hidden");
-    }
-
     function renderVipJobroAndLetter() {
-      // Polaroid Gallery (7 items from JOBRO_MEMORIES)
       const grid = document.getElementById("jobroPolaroidGrid");
       grid.innerHTML = "";
       const tilts = [-2.5, 2.2, -1.8, 2.5, -2.2, 1.8, -1.5];
@@ -2005,20 +2197,19 @@
         card.className = `polaroid-card cursor-pointer ${idx === 6 ? "col-span-2 max-w-[75%] mx-auto w-full" : ""}`;
         card.style.transform = `rotate(${tilts[idx % tilts.length]}deg)`;
         card.innerHTML = `
-          <img src="${item.file}" alt="${escapeHtml(item.tag)}" class="w-full h-36 sm:h-40 object-cover rounded-sm" onerror="this.src='https://placehold.co/400x320/1c2c6b/ffd166?text=${encodeURIComponent(item.tag)}'" />
+          <img src="${item.file}" alt="${escapeHtml(item.caption)}" class="w-full h-36 sm:h-40 object-cover rounded-sm" onerror="this.src='https://placehold.co/400x320/1c2c6b/ffd166?text=Memory+${idx + 1}'" />
           <div class="mt-2 px-0.5">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#e11d48]">${escapeHtml(item.tag)}</div>
             <p class="font-hand text-lg font-bold text-slate-800 leading-tight">${escapeHtml(item.caption)}</p>
+            <p class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(item.note)}</p>
           </div>
         `;
         const imgEl = card.querySelector("img");
-        card.addEventListener("click", () => openLightbox(imgEl.src, `${item.tag} — ${item.caption}`));
+        card.addEventListener("click", () => openLightbox(imgEl.src, `${item.caption} — ${item.note}`));
         grid.appendChild(card);
       });
 
-      // Wax-Sealed Letter from AADITYA_LETTER
       document.getElementById("letterEyebrow").textContent = AADITYA_LETTER.eyebrow;
-      document.getElementById("letterHeading").textContent = AADITYA_LETTER.heading;
+      document.getElementById("letterHeading").textContent = AADITYA_LETTER.title;
 
       const bannerImg = document.getElementById("letterBannerImg");
       const bannerFallback = document.getElementById("letterBannerFallback");
@@ -2026,23 +2217,23 @@
       bannerImg.classList.remove("hidden");
       bannerFallback.classList.add("hidden");
       bannerImg.onerror = () => {
-        if (!triedPng && AADITYA_LETTER.bannerFallbackFile) {
+        if (!triedPng && AADITYA_LETTER.bannerFallbackPng) {
           triedPng = true;
-          bannerImg.src = AADITYA_LETTER.bannerFallbackFile;
+          bannerImg.src = AADITYA_LETTER.bannerFallbackPng;
         } else {
           bannerImg.onerror = null;
           bannerImg.classList.add("hidden");
           bannerFallback.classList.remove("hidden");
         }
       };
-      bannerImg.src = AADITYA_LETTER.bannerFile;
-      bannerImg.onclick = () => openLightbox(bannerImg.src, AADITYA_LETTER.heading);
+      bannerImg.src = AADITYA_LETTER.bannerImage;
+      bannerImg.onclick = () => openLightbox(bannerImg.src, AADITYA_LETTER.title);
 
-      const bodyEl = document.getElementById("letterBodyContent");
-      bodyEl.innerHTML = `
+      const signLines = String(AADITYA_LETTER.signOff || "").split("\n");
+      document.getElementById("letterBodyContent").innerHTML = `
         <p class="font-bold text-slate-900">${escapeHtml(AADITYA_LETTER.salutation)}</p>
         ${AADITYA_LETTER.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
-        <p class="pt-2">${escapeHtml(AADITYA_LETTER.signoff)}<br/><strong class="text-[#be123c]">${escapeHtml(AADITYA_LETTER.signature)}</strong></p>
+        <p class="pt-2">${escapeHtml(signLines[0] || "")}<br/><strong class="text-[#be123c]">${escapeHtml(signLines[1] || "")}</strong></p>
       `;
     }
 
@@ -2052,16 +2243,20 @@
       document.getElementById("photoLightbox").classList.remove("hidden");
     }
 
-    /* 3D Page-Turning Notebook */
     function buildNotebookPageHtml(w) {
       if (!w) {
         return `<div class="h-full flex flex-col items-center justify-center text-center p-4 space-y-2"><p class="font-display text-lg text-[#e11d48]">Notebook Ready</p><p class="text-xs text-slate-600">Wishes from friends will appear here as soon as ornaments are hung.</p></div>`;
       }
+      const stamp = w.stampIcon || "🎀";
+      const sColor = w.stampColor || "#be123c";
       return `
         <div class="space-y-3 pb-4">
-          <div class="border-b-2 border-rose-200 pb-2">
-            <h3 class="font-display text-xl text-[#e11d48]">${escapeHtml(w.name)}</h3>
-            <p class="text-[11px] font-bold text-slate-500">Birthday Wish for Akansha</p>
+          <div class="flex items-center justify-between border-b-2 border-rose-200 pb-2">
+            <div>
+              <h3 class="font-display text-xl text-[#e11d48]">${escapeHtml(w.name)}</h3>
+              <p class="text-[11px] font-bold text-slate-500">Birthday Wish for Akansha</p>
+            </div>
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg border-2 border-[#ffd166] shadow" style="background:${escapeHtml(sColor)};">${escapeHtml(stamp)}</div>
           </div>
           <p class="font-hand text-[23px] leading-[28px] text-slate-800 whitespace-pre-line">${escapeHtml(w.message)}</p>
           ${w.photoDataUrl ? `<img data-src="${w.photoDataUrl}" data-cap="Memory from ${escapeHtml(w.name)}" src="${w.photoDataUrl}" class="nb-photo w-full h-40 object-cover rounded-xl border-2 border-[#ffd166] cursor-pointer" alt="Memory" />` : ""}
@@ -2083,7 +2278,6 @@
         ? buildNotebookPageHtml(list[idx + 1])
         : '<div class="h-full flex items-center justify-center font-display text-rose-300">End of Notebook</div>';
       document.getElementById("pageNumberLabel").textContent = list.length ? `Page ${idx + 1} of ${list.length}` : "Page 0 of 0";
-
       front.querySelectorAll(".nb-photo").forEach((img) => {
         img.addEventListener("click", () => openLightbox(img.dataset.src, img.dataset.cap));
       });
@@ -2109,7 +2303,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       8. MASTER CONTROL: MODERATION & LIVE SONG ORDER FIXER
+       9. MASTER CONTROL: MODERATION, AUDIO HEALTH CHECK & SONG FIXER
        --------------------------------------------------------------------- */
     function renderMasterModeration() {
       const box = document.getElementById("masterSubmissionsList");
@@ -2122,19 +2316,16 @@
 
       state.wishes.forEach((w) => {
         const dt = w.createdAt ? new Date(w.createdAt).toLocaleString() : "Just now";
-        const isTest = Boolean(w.isTestWrite);
         const row = document.createElement("div");
         row.className = "bg-[#0f183b] p-3 rounded-xl border border-white/15 space-y-2";
         row.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-start gap-2.5 min-w-0 flex-1">
-              ${w.customOrnamentDataUrl
-                ? `<img src="${w.customOrnamentDataUrl}" class="w-8 h-8 rounded-full object-cover border border-[#ffd166] shrink-0 mt-0.5" alt="" />`
-                : `<div class="shrink-0 mt-0.5">${buildOrnamentSvgMarkup(w.ornamentStyle, 26)}</div>`}
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm border border-[#ffd166] shrink-0 mt-0.5" style="background:${escapeHtml(w.stampColor || "#be123c")};">${escapeHtml(w.stampIcon || "🎀")}</div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-xs font-extrabold text-[#ffd166]">${escapeHtml(w.name || "Friend")}</span>
-                  ${isTest ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300 text-[9px] font-extrabold">TEST WRITE</span>' : ""}
+                  ${w.isTestWrite ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300 text-[9px] font-extrabold">TEST WRITE</span>' : ""}
                 </div>
                 <div class="text-[10px] text-[#e0f2fe]/60">${escapeHtml(dt)}</div>
                 <p class="text-[11px] text-[#e0f2fe]/90 mt-1 whitespace-pre-line break-words">${escapeHtml(w.message || "")}</p>
@@ -2147,24 +2338,53 @@
         `;
 
         const modImg = row.querySelector(".mod-photo");
-        if (modImg) {
-          modImg.addEventListener("click", () => openLightbox(w.photoDataUrl, `Photo from ${w.name}`));
-        }
+        if (modImg) modImg.addEventListener("click", () => openLightbox(w.photoDataUrl, `Photo from ${w.name}`));
         row.querySelector(".del-wish-btn").addEventListener("click", async (e) => {
           const btn = e.currentTarget;
-          btn.disabled = true;
-          btn.textContent = "Deleting...";
+          btn.disabled = true; btn.textContent = "Deleting...";
           try {
             await db.collection("wishes").doc(w.id).delete();
-            showToast("Wish permanently deleted.");
+            showToast("Wish deleted.");
           } catch (err) {
-            btn.disabled = false;
-            btn.textContent = "Delete";
+            btn.disabled = false; btn.textContent = "Delete";
             showToast(`Delete failed: ${err.message}`);
           }
         });
         box.appendChild(row);
       });
+    }
+
+    async function runAudioHealthCheck() {
+      const box = document.getElementById("audioHealthResults");
+      box.classList.remove("hidden");
+      box.innerHTML = '<div class="text-amber-300 font-bold">Checking all 6 MP3 files...</div>';
+
+      const rows = [];
+      for (let i = 0; i < state.playlist.length; i++) {
+        const track = state.playlist[i];
+        let ok = false, statusText = "404 Missing", sizeText = "—";
+        try {
+          let res = await fetch(track.file, { method: "HEAD", cache: "no-store" });
+          if (!res.ok) res = await fetch(track.file, { method: "GET", cache: "no-store" });
+          if (res.ok) {
+            ok = true;
+            const len = res.headers.get("content-length");
+            sizeText = len ? `${(Number(len) / (1024 * 1024)).toFixed(2)} MB` : "OK";
+            statusText = `OK (${res.status})`;
+          } else {
+            statusText = `Missing (${res.status})`;
+          }
+        } catch {
+          statusText = "Network Error";
+        }
+        rows.push(`
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg ${ok ? "bg-emerald-950/60 border border-emerald-500/40 text-emerald-200" : "bg-rose-950/70 border border-rose-500/50 text-rose-200"}">
+            <span class="font-bold truncate">${escapeHtml(track.file)} (${escapeHtml(track.title)})</span>
+            <span class="font-extrabold shrink-0">${escapeHtml(statusText)} • ${escapeHtml(sizeText)}</span>
+          </div>
+        `);
+      }
+      box.innerHTML = rows.join("");
     }
 
     function renderSongOrderFixer() {
@@ -2175,11 +2395,7 @@
         const isPreviewing = state.adminPreviewIdx === idx && !adminPreviewAudioEl.paused;
         const row = document.createElement("div");
         row.className = "bg-[#0f183b] p-2.5 rounded-xl border border-white/15 space-y-1.5";
-        const options = DEFAULT_PLAYLIST.map((p, pIdx) => {
-          const sel = p.title === track.title ? "selected" : "";
-          return `<option value="${pIdx}" ${sel}>${escapeHtml(p.title)} — ${escapeHtml(p.artist)}</option>`;
-        }).join("");
-
+        const options = DEFAULT_PLAYLIST.map((p, pIdx) => `<option value="${pIdx}" ${p.title === track.title ? "selected" : ""}>${escapeHtml(p.title)} — ${escapeHtml(p.artist)}</option>`).join("");
         row.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-[#ffd166]">${escapeHtml(track.file)}</span>
@@ -2187,26 +2403,18 @@
               ${isPreviewing ? "Stop Preview" : "Preview Audio"}
             </button>
           </div>
-          <select class="song-select w-full rounded-lg bg-[#1c2c6b] border border-white/20 px-2.5 py-1.5 text-xs text-white">
-            ${options}
-          </select>
+          <select class="song-select w-full rounded-lg bg-[#1c2c6b] border border-white/20 px-2.5 py-1.5 text-xs text-white">${options}</select>
         `;
-
         row.querySelector(".preview-mp3-btn").addEventListener("click", () => {
           if (state.adminPreviewIdx === idx && !adminPreviewAudioEl.paused) {
-            adminPreviewAudioEl.pause();
-            state.adminPreviewIdx = -1;
+            adminPreviewAudioEl.pause(); state.adminPreviewIdx = -1;
           } else {
-            cassetteAudioEl.pause();
-            audioEngine.playing = false;
-            renderCassetteDeck();
-            adminPreviewAudioEl.src = track.file;
-            state.adminPreviewIdx = idx;
-            adminPreviewAudioEl.play().catch(() => showToast(`Could not play ${track.file}`));
+            cassetteAudioEl.pause(); audioEngine.playing = false; renderCassetteDeck();
+            adminPreviewAudioEl.src = track.file; state.adminPreviewIdx = idx;
+            adminPreviewAudioEl.play().catch((err) => { if (err?.name !== "AbortError") showToast(`Could not play ${track.file}`); });
           }
           renderSongOrderFixer();
         });
-
         row.querySelector(".song-select").addEventListener("change", (e) => {
           const p = DEFAULT_PLAYLIST[Number(e.target.value)];
           state.playlist[idx].title = p.title;
@@ -2218,10 +2426,15 @@
     }
 
     /* ---------------------------------------------------------------------
-       9. EVENT WIRING & BOOT
+       10. EVENT WIRING & BOOT
        --------------------------------------------------------------------- */
     function bindEvents() {
-      // 5-tap Moon Trigger within 4s -> PIN 2512
+      // 4-Mode Lighting Buttons
+      document.querySelectorAll(".light-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setLightingMode(btn.dataset.lightMode));
+      });
+
+      // 5-Tap Crescent Moon -> PIN 2512
       let moonTaps = 0, moonTimer = null;
       document.getElementById("moonTrigger").addEventListener("click", () => {
         moonTaps++;
@@ -2230,8 +2443,7 @@
         if (moonTaps >= 5) {
           moonTaps = 0;
           if (state.masterUnlocked) {
-            renderSongOrderFixer();
-            renderMasterModeration();
+            renderSongOrderFixer(); renderMasterModeration();
             document.getElementById("masterControlModal").classList.remove("hidden");
           } else {
             document.getElementById("masterPinInput").value = "";
@@ -2241,15 +2453,14 @@
         }
       });
 
-      // Cassette Deck
+      // Cassette Controls
       document.getElementById("cassettePlayBtn").addEventListener("click", () => audioEngine.togglePlay());
       document.getElementById("cassettePrevBtn").addEventListener("click", () => audioEngine.selectTrack(state.currentTrackIdx - 1, true));
       document.getElementById("cassetteNextBtn").addEventListener("click", () => audioEngine.selectTrack(state.currentTrackIdx + 1, true));
       document.getElementById("toggleMixtapeDrawerBtn").addEventListener("click", () => document.getElementById("mixtapeDrawer").classList.toggle("hidden"));
       document.getElementById("cassetteScrubber").addEventListener("input", (e) => {
-        const pct = Number(e.target.value) / 100;
         if (cassetteAudioEl.duration && !isNaN(cassetteAudioEl.duration)) {
-          cassetteAudioEl.currentTime = pct * cassetteAudioEl.duration;
+          cassetteAudioEl.currentTime = (Number(e.target.value) / 100) * cassetteAudioEl.duration;
         }
       });
       document.getElementById("hearthBtn").addEventListener("click", (e) => {
@@ -2280,51 +2491,52 @@
         document.getElementById("letterFoldedState").classList.remove("hidden");
       });
 
+      // Stamp Apply Button + Live Name Sync
+      document.getElementById("applyStampBtn").addEventListener("click", () => {
+        updateEnvelopeStampPreview(true);
+        showToast(`Stamped with ${state.fStampIcon} ${state.fStampLabel}!`);
+      });
+      document.getElementById("fName").addEventListener("input", () => {
+        updateEnvelopeStampPreview(false);
+        updatePayloadMeter();
+      });
+      document.getElementById("fMessage").addEventListener("input", updatePayloadMeter);
+
       // Tutorial Accordion
       document.getElementById("toggleTutorialBtn").addEventListener("click", () => {
         const panel = document.getElementById("tutorialAccordion");
-        const chev = document.getElementById("tutorialChevron");
         const isHidden = panel.classList.toggle("hidden");
-        chev.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
+        document.getElementById("tutorialChevron").style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
       });
 
-      // Friend Form Inputs & Live Payload Gauge
-      document.getElementById("fName").addEventListener("input", updatePayloadMeter);
-      document.getElementById("fMessage").addEventListener("input", updatePayloadMeter);
-
+      // Custom Ornament & Photo Uploads
       document.getElementById("fUploadOrnImg").addEventListener("change", async (e) => {
-        const f = e.target.files[0];
-        if (!f) return;
+        const f = e.target.files[0]; if (!f) return;
         state.fCustomOrnData = await compressCircularOrnament(f, 128);
         document.getElementById("fClearOrnImgBtn").classList.remove("hidden");
         const note = document.getElementById("fOrnPreviewNote");
         note.textContent = `Custom ornament ready (~${Math.round(state.fCustomOrnData.length / 1024)} KB)`;
         note.classList.remove("hidden");
-        renderOrnamentStyleSelector();
-        updatePayloadMeter();
+        renderOrnamentStyleSelector(); updatePayloadMeter();
       });
       document.getElementById("fClearOrnImgBtn").addEventListener("click", () => {
-        state.fCustomOrnData = "";
-        document.getElementById("fUploadOrnImg").value = "";
+        state.fCustomOrnData = ""; document.getElementById("fUploadOrnImg").value = "";
         document.getElementById("fClearOrnImgBtn").classList.add("hidden");
         document.getElementById("fOrnPreviewNote").classList.add("hidden");
-        renderOrnamentStyleSelector();
-        updatePayloadMeter();
+        renderOrnamentStyleSelector(); updatePayloadMeter();
       });
 
       document.getElementById("fPhotoInput").addEventListener("change", async (e) => {
-        const f = e.target.files[0];
-        if (!f) return;
+        const f = e.target.files[0]; if (!f) return;
         showToast("Compressing photo...");
-        state.fPhotoData = await compressPhotoUnderTarget(f, 960, 240 * 1024);
+        state.fPhotoData = await compressPhotoUnderTarget(f, 960, 230 * 1024);
         document.getElementById("fPhotoPreviewImg").src = state.fPhotoData;
         document.getElementById("fPhotoSizeInfo").textContent = `Compressed to ~${Math.round(state.fPhotoData.length / 1024)} KB`;
         document.getElementById("fPhotoPreviewWrap").classList.remove("hidden");
         updatePayloadMeter();
       });
       document.getElementById("fRemovePhotoBtn").addEventListener("click", () => {
-        state.fPhotoData = "";
-        document.getElementById("fPhotoInput").value = "";
+        state.fPhotoData = ""; document.getElementById("fPhotoInput").value = "";
         document.getElementById("fPhotoPreviewWrap").classList.add("hidden");
         updatePayloadMeter();
       });
@@ -2367,8 +2579,7 @@
         document.getElementById("recStartBtn").classList.remove("hidden");
       });
       document.getElementById("recClearBtn").addEventListener("click", () => {
-        state.fVoiceData = "";
-        document.getElementById("recPreviewWrap").classList.add("hidden");
+        state.fVoiceData = ""; document.getElementById("recPreviewWrap").classList.add("hidden");
         updatePayloadMeter();
       });
 
@@ -2377,21 +2588,16 @@
         e.preventDefault();
         const errBox = document.getElementById("fSubmitErrorBox");
         errBox.classList.add("hidden");
-
         if (estimatePayloadBytes() > MAX_PAYLOAD_BYTES) {
           errBox.textContent = "Your combined upload exceeds the 950 KB limit. Please lower your photo size or shorten your voice note.";
-          errBox.classList.remove("hidden");
-          return;
+          errBox.classList.remove("hidden"); return;
         }
         if (!db) {
           errBox.textContent = "Database connection is not ready. Please refresh and try again.";
-          errBox.classList.remove("hidden");
-          return;
+          errBox.classList.remove("hidden"); return;
         }
-
         const btn = document.getElementById("fSubmitBtn");
-        btn.disabled = true;
-        btn.textContent = "Hanging Ornament...";
+        btn.disabled = true; btn.textContent = "Hanging Ornament...";
 
         const st = ORNAMENT_STYLES.find((o) => o.id === state.fOrnStyle) || ORNAMENT_STYLES[0];
         const wish = {
@@ -2400,6 +2606,9 @@
           ornamentStyle: state.fOrnStyle,
           ornamentColor: st.color,
           customOrnamentDataUrl: state.fCustomOrnData || "",
+          stampIcon: state.fStampIcon,
+          stampLabel: state.fStampLabel,
+          stampColor: state.fStampColor,
           photoDataUrl: state.fPhotoData || "",
           voiceNoteDataUrl: state.fVoiceData || "",
           createdAt: Date.now()
@@ -2414,36 +2623,27 @@
           errBox.textContent = `Upload failed [${err.code || "error"}]: ${err.message}`;
           errBox.classList.remove("hidden");
         } finally {
-          btn.disabled = false;
-          btn.textContent = "Hang My Ornament on the Tree";
+          btn.disabled = false; btn.textContent = "Hang My Ornament on the Tree";
         }
       });
 
       document.getElementById("addAnotherBtn").addEventListener("click", () => {
         document.getElementById("friendWishForm").reset();
-        state.fCustomOrnData = "";
-        state.fPhotoData = "";
-        state.fVoiceData = "";
+        state.fCustomOrnData = ""; state.fPhotoData = ""; state.fVoiceData = "";
         document.getElementById("fClearOrnImgBtn").classList.add("hidden");
         document.getElementById("fOrnPreviewNote").classList.add("hidden");
         document.getElementById("fPhotoPreviewWrap").classList.add("hidden");
         document.getElementById("recPreviewWrap").classList.add("hidden");
         document.getElementById("friendThankYouCard").classList.add("hidden");
         document.getElementById("friendWishForm").classList.remove("hidden");
-        renderOrnamentStyleSelector();
-        updatePayloadMeter();
+        renderOrnamentStyleSelector(); updateEnvelopeStampPreview(false); updatePayloadMeter();
       });
 
-      // Modals
+      // Modals & Notebook
       document.getElementById("closeSealedNoticeBtn").addEventListener("click", () => document.getElementById("sealedNoticeModal").classList.add("hidden"));
-      document.getElementById("closeWishDetailBtn").addEventListener("click", () => {
-        document.getElementById("wishDetailAudio").pause();
-        document.getElementById("wishDetailModal").classList.add("hidden");
-      });
       document.getElementById("closeLightboxBtn").addEventListener("click", () => document.getElementById("photoLightbox").classList.add("hidden"));
       document.getElementById("openNotebookBtn").addEventListener("click", () => {
-        state.currentPageIdx = 0;
-        renderNotebookPage();
+        state.currentPageIdx = 0; renderNotebookPage();
         document.getElementById("notebookModal").classList.remove("hidden");
       });
       document.getElementById("closeNotebookBtn").addEventListener("click", () => document.getElementById("notebookModal").classList.add("hidden"));
@@ -2459,55 +2659,57 @@
         else if (dx > 45) flipNotebookPage("prev");
       }, { passive: true });
 
-      // VIP Preview Banner Exit
-      document.getElementById("exitVipPreviewBtn").addEventListener("click", () => {
-        state.vipPreview = false;
-        syncVaultUI();
+      // VIP Preview Controls
+      document.getElementById("exitVipPreviewBtn").addEventListener("click", () => { state.vipPreview = false; syncVaultUI(); });
+      document.getElementById("previewVipBtn").addEventListener("click", () => {
+        state.vipPreview = true; syncVaultUI();
+        document.getElementById("masterControlModal").classList.add("hidden");
+      });
+      document.getElementById("backToFriendBtn").addEventListener("click", () => {
+        state.vipPreview = false; syncVaultUI();
+        document.getElementById("masterControlModal").classList.add("hidden");
+      });
+      document.getElementById("masterPreviewJobroBtn").addEventListener("click", () => {
+        state.vipPreview = true; syncVaultUI();
+        document.getElementById("masterControlModal").classList.add("hidden");
+        setTimeout(() => document.getElementById("jobroSurpriseSection").scrollIntoView({ behavior: "smooth", block: "start" }), 100);
       });
 
-      // Master Control PIN & Panel
+      // Master Control PIN & Actions
       document.getElementById("closePinModalBtn").addEventListener("click", () => document.getElementById("masterPinModal").classList.add("hidden"));
       document.getElementById("masterPinForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const errEl = document.getElementById("pinErrorMsg");
         if (document.getElementById("masterPinInput").value.trim() === MASTER_PIN) {
-          state.masterUnlocked = true;
-          errEl.classList.add("hidden");
+          state.masterUnlocked = true; errEl.classList.add("hidden");
           document.getElementById("masterPinModal").classList.add("hidden");
-          renderSongOrderFixer();
-          renderMasterModeration();
+          renderSongOrderFixer(); renderMasterModeration();
           document.getElementById("masterControlModal").classList.remove("hidden");
         } else {
-          errEl.textContent = "Incorrect PIN. Please try again.";
-          errEl.classList.remove("hidden");
+          errEl.textContent = "Incorrect PIN. Please try again."; errEl.classList.remove("hidden");
         }
       });
 
       document.getElementById("closeMasterModalBtn").addEventListener("click", () => {
-        adminPreviewAudioEl.pause();
-        state.adminPreviewIdx = -1;
+        adminPreviewAudioEl.pause(); state.adminPreviewIdx = -1;
         document.getElementById("masterControlModal").classList.add("hidden");
       });
 
-      // Test Cloud Write with Dedicated Inline Diagnostic Box
+      document.getElementById("runAudioHealthBtn").addEventListener("click", runAudioHealthCheck);
+
       document.getElementById("testCloudWriteBtn").addEventListener("click", async () => {
         const diagBox = document.getElementById("testWriteDiagnosticBox");
         diagBox.classList.remove("hidden");
         diagBox.className = "rounded-xl p-2.5 text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 break-words";
         diagBox.textContent = "Testing write...";
-
-        if (!db) {
-          diagBox.className = "rounded-xl p-2.5 text-xs font-bold bg-rose-500/25 text-rose-200 border border-rose-400/50 break-words";
-          diagBox.textContent = "ERROR [no-db]: Firestore instance is not initialized.";
-          return;
-        }
-
         try {
           const docRef = await db.collection("wishes").add({
             name: "Master Control Test",
-            message: "Cloud write verification test. You can delete this entry below.",
+            message: "Cloud write verification test. Delete this entry below.",
             ornamentStyle: "golden-star",
             ornamentColor: "#f59e0b",
+            stampIcon: "🦄",
+            stampColor: "#b45309",
             isTestWrite: true,
             createdAt: Date.now()
           });
@@ -2521,29 +2723,11 @@
         }
       });
 
-      document.getElementById("toggleVipPreviewBtn").addEventListener("click", () => {
-        state.vipPreview = !state.vipPreview;
-        syncVaultUI();
-        document.getElementById("masterControlModal").classList.add("hidden");
-      });
-
-      document.getElementById("masterPreviewJobroBtn").addEventListener("click", () => {
-        state.vipPreview = true;
-        syncVaultUI();
-        document.getElementById("masterControlModal").classList.add("hidden");
-        setTimeout(() => {
-          document.getElementById("jobroSurpriseSection").scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 100);
-      });
-
       document.getElementById("copyFriendLinkBtn").addEventListener("click", () => {
-        const base = window.location.origin + window.location.pathname;
-        copyTextToClipboard(base, document.getElementById("copyLinkStatus"), "Friend Link");
+        copyTextToClipboard(window.location.origin + window.location.pathname, document.getElementById("copyLinkStatus"), "Friend Link");
       });
-
       document.getElementById("copyVipLinkBtn").addEventListener("click", () => {
-        const base = window.location.origin + window.location.pathname;
-        copyTextToClipboard(`${base}?mode=vip`, document.getElementById("copyLinkStatus"), "VIP Link");
+        copyTextToClipboard(`${window.location.origin + window.location.pathname}?mode=vip`, document.getElementById("copyLinkStatus"), "VIP Link");
       });
 
       document.getElementById("savePlaylistCloudBtn").addEventListener("click", async () => {
@@ -2551,12 +2735,8 @@
         statusBox.classList.remove("hidden");
         statusBox.className = "rounded-xl p-2 text-xs font-bold text-center bg-amber-500/20 text-amber-200";
         statusBox.textContent = "Saving track order to cloud...";
-
         try {
-          await db.collection("config").doc("mixtape").set({
-            tracks: state.playlist,
-            updatedAt: Date.now()
-          });
+          await db.collection("settings").doc("mixtape").set({ tracks: state.playlist, updatedAt: Date.now() });
           renderCassetteDeck();
           statusBox.className = "rounded-xl p-2 text-xs font-bold text-center bg-emerald-500/25 text-emerald-200";
           statusBox.textContent = "Saved! Track order is now live for all visitors.";
@@ -2567,9 +2747,12 @@
       });
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
+    window.onload = function () {
       bindEvents();
+      setLightingMode("bright");
       renderOrnamentStyleSelector();
+      renderStampPicker();
+      updateEnvelopeStampPreview(false);
       renderCassetteDeck();
       renderVipJobroAndLetter();
       updatePayloadMeter();
@@ -2581,7 +2764,7 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
       startFirestoreSync();
-    });
+    };
   </script>
 </body>
 </html>
