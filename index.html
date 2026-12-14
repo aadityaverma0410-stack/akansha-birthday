@@ -665,6 +665,200 @@
         0 5px 12px rgba(15, 23, 42, 0.32);
     }
 
+    /* =====================================================================
+       CINDERELLA MIDNIGHT PORTAL GATE & MAGICAL TREE REVEAL
+       ===================================================================== */
+    .cinderella-portal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.28) 0%, rgba(30, 58, 138, 0.48) 38%, rgba(4, 11, 36, 0.98) 82%),
+        linear-gradient(180deg, #03081c 0%, #0b1b4a 52%, #050d26 100%);
+      transition: opacity 0.75s ease;
+    }
+    .cinderella-portal-overlay.portal-fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .portal-vortex-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 9999px;
+      pointer-events: none;
+      opacity: 0.22;
+      transform: scale(0.55);
+      background:
+        radial-gradient(circle, rgba(255, 253, 240, 0.98) 0%, rgba(186, 230, 253, 0.85) 26%, rgba(56, 189, 248, 0.45) 54%, rgba(255, 209, 102, 0.18) 72%, transparent 82%);
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+    }
+    .cinderella-portal-overlay.portal-opening .portal-vortex-glow {
+      opacity: 1;
+      transform: scale(2.85);
+    }
+    .portal-gate-stage {
+      position: relative;
+      width: min(92vw, 390px);
+      height: min(74vh, 520px);
+      perspective: 1400px;
+      transform-style: preserve-3d;
+      z-index: 3;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .portal-arch-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 195px 195px 18px 18px;
+      border: 3px solid #ffd166;
+      box-shadow:
+        0 0 38px rgba(125, 211, 252, 0.42),
+        0 0 70px rgba(255, 209, 102, 0.24),
+        inset 0 0 26px rgba(186, 230, 253, 0.28);
+      background: radial-gradient(circle at 50% 45%, rgba(186, 230, 253, 0.16), rgba(7, 17, 48, 0.86));
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+    .portal-inner-bloom {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.86);
+      background: radial-gradient(circle at 50% 48%, rgba(255, 251, 235, 0.94) 0%, rgba(186, 230, 253, 0.72) 40%, rgba(29, 78, 216, 0.45) 75%, rgba(10, 22, 62, 0.9) 100%);
+      transition: opacity 1.1s ease 0.35s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+    .cinderella-portal-overlay.portal-opening .portal-inner-bloom {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .portal-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 6;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 1.85s cubic-bezier(0.25, 0.9, 0.28, 1);
+      will-change: transform;
+    }
+    .portal-door-left {
+      left: 0;
+      transform-origin: left center;
+      border-right: 1.5px solid rgba(255, 209, 102, 0.85);
+    }
+    .portal-door-right {
+      right: 0;
+      transform-origin: right center;
+      border-left: 1.5px solid rgba(255, 209, 102, 0.85);
+    }
+    .cinderella-portal-overlay.portal-opening .portal-door-left {
+      transform: rotateY(-112deg);
+    }
+    .cinderella-portal-overlay.portal-opening .portal-door-right {
+      transform: rotateY(112deg);
+    }
+    .portal-clock-crest {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      width: 78px;
+      height: 78px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #fffbeb 0%, #fef3c7 55%, #f59e0b 100%);
+      border: 3px solid #ffd166;
+      box-shadow: 0 0 24px rgba(255, 209, 102, 0.72), 0 0 12px rgba(186, 230, 253, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portal-hand-hour {
+      transform-origin: 50px 50px;
+      transform: rotate(-18deg);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portal-hand-min {
+      transform-origin: 50px 50px;
+      transform: rotate(-42deg);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cinderella-portal-overlay.portal-opening .portal-hand-hour,
+    .cinderella-portal-overlay.portal-opening .portal-hand-min {
+      transform: rotate(0deg);
+    }
+    .portal-lock-panel {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .cinderella-portal-overlay.portal-opening .portal-lock-panel {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+    }
+    @keyframes portalShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .portal-shake {
+      animation: portalShake 0.4s ease;
+    }
+
+    /* Magical Tree Appearing Animation */
+    @keyframes treeMagicAppear {
+      0% {
+        opacity: 0.15;
+        transform: scale(0.84) translateY(22px);
+        filter: brightness(1.6);
+      }
+      55% {
+        opacity: 1;
+        transform: scale(1.03) translateY(-4px);
+        filter: brightness(1.22);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: brightness(1);
+      }
+    }
+    .tree-magic-appear {
+      animation: treeMagicAppear 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes treeAuraHaloFlash {
+      0% { box-shadow: 0 0 0 rgba(125, 211, 252, 0); }
+      40% { box-shadow: 0 0 54px rgba(125, 211, 252, 0.78), 0 0 36px rgba(255, 209, 102, 0.75); }
+      100% { box-shadow: var(--card-glow); }
+    }
+    .tree-section-flash {
+      animation: treeAuraHaloFlash 1.8s ease-out forwards;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -770,7 +964,10 @@
             <span class="px-1.5 py-0.5 rounded bg-[#ffd166] text-[#291a12] text-[9px] font-extrabold tracking-wider">SIDE A</span>
             <span class="text-[9px] font-extrabold tracking-[0.14em] text-[#fff3d1]">STEREO CASSETTE • JOBRO MIXTAPE 🦁</span>
           </div>
-          <span id="cassetteStatusPill" class="text-[9px] font-extrabold text-[#5eead4]">READY</span>
+          <div class="flex items-center gap-1.5">
+            <button id="exitPortalMusicBtn" type="button" class="hidden px-2 py-0.5 rounded bg-[#1d4ed8] text-[#fef08a] text-[8px] font-extrabold border border-[#ffd166]/70">Full Mixtape</button>
+            <span id="cassetteStatusPill" class="text-[9px] font-extrabold text-[#5eead4]">READY</span>
+          </div>
         </div>
 
         <div class="cassette-label rounded-xl p-2.5 space-y-2 relative overflow-hidden">
@@ -937,13 +1134,22 @@
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#115e59] mt-0.5">Secs</div>
         </div>
       </div>
-      <p class="text-xs text-slate-700 font-semibold">
+      <p id="countdownSubText" class="text-xs text-slate-700 font-semibold">
         All friend wishes remain sealed and private until December 25, 2026 at 12:00 AM IST. 😰
       </p>
+      <!-- Appears automatically when clock hits Dec 25 Midnight IST -->
+      <div id="midnightPortalBanner" class="hidden pt-1 space-y-2">
+        <div class="text-xs font-extrabold uppercase tracking-widest text-[#1d4ed8]">
+          ✨ The Clock Has Struck Twelve — Happy Birthday Akansha! ✨
+        </div>
+        <button id="enterMidnightPortalBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#1d4ed8] via-[#2563eb] to-[#0ea5e9] text-white text-xs sm:text-sm font-extrabold border-2 border-[#ffd166] shadow-xl active:scale-95 transition-transform">
+          👑 Enter Cinderella's Midnight Portal ✨
+        </button>
+      </div>
     </section>
 
     <!-- 6. GRAND DECORATED CHRISTMAS TREE + SMOL MINIATURE VILLAGE -->
-    <section class="aurora-card rounded-3xl p-2 sm:p-4 space-y-2.5 text-center overflow-hidden">
+    <section id="treeCardSection" class="aurora-card rounded-3xl p-2 sm:p-4 space-y-2.5 text-center overflow-hidden">
       <div class="px-2 pt-1">
         <span id="treeStatusBadge" class="inline-block px-3 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">
           Vault Sealed Until Dec 25 Midnight
@@ -1203,9 +1409,12 @@
         <button id="openAkanshaGateBtn" type="button" class="px-4 py-2 rounded-2xl bg-[#111c48] text-[#ffd166] text-xs font-extrabold border-2 border-[#ffd166]/75 shadow-md active:scale-95 transition-transform">
           👑 Akansha's Secret Key
         </button>
-        <div id="vipNotebookBtnWrap" class="hidden">
+        <div id="vipNotebookBtnWrap" class="hidden flex flex-wrap items-center justify-center gap-2">
           <button id="openNotebookBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#059669] to-[#10b981] text-white text-xs font-extrabold border-2 border-[#ffd166] shadow-lg active:scale-95 transition-transform">
-            Open Akansha's Stamping Notebook 🎀
+            Open Akansha's Stampbook 🎀
+          </button>
+          <button id="replayPortalBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-gradient-to-r from-[#1d4ed8] to-[#0ea5e9] text-white text-xs font-extrabold border border-[#ffd166]/80 shadow-md active:scale-95 transition-transform">
+            ✨ Replay Midnight Portal
           </button>
         </div>
         <button id="lockAkanshaBtn" type="button" class="hidden px-3.5 py-2 rounded-2xl bg-white/15 text-[#e0f2fe] text-xs font-extrabold border border-white/25 active:scale-95 transition-transform">
@@ -1545,30 +1754,33 @@
       </button>
     </div>
 
-    <!-- AKANSHA'S STAMP KIT & SHARE-TO-FRIENDS TRAY -->
+    <!-- AKANSHA'S STAMP KIT & SHARE-TO-FRIENDS TRAY (OPTIONAL — HER CHOICE) -->
     <div class="aurora-card w-full max-w-lg rounded-2xl p-3.5 mt-3 mb-6 space-y-3 shrink-0">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ffd166]">Akansha's Stamp Kit 💅🏻</span>
-          <p class="text-[10px] text-[#e0f2fe]/80">Tap any ink stamp or emoji below (or tap the page) to stamp &amp; save to cloud.</p>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ffd166]">Akansha's Stampbook Kit 💅🏻</span>
+          <p class="text-[10px] text-[#e0f2fe]/80">Optional: tap any seal, stamp or emoji (or tap the page) to stamp this wish.</p>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button id="undoStampBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 text-white text-[10px] font-extrabold">Undo Stamp</button>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="toggleStampKitBodyBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#ffd166]/20 text-[#ffd166] border border-[#ffd166]/45 text-[10px] font-extrabold">Hide Stamps</button>
+          <button id="undoStampBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 text-white text-[10px] font-extrabold">Undo</button>
           <button id="clearStampsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/30 text-rose-200 text-[10px] font-extrabold">Clear</button>
         </div>
       </div>
 
-      <!-- Artisan Wax Seals, Engraved Butterfly & Vintage Postage Stamps -->
-      <div class="space-y-1.5">
-        <span class="text-[9px] font-extrabold uppercase tracking-wider text-[#5eead4]">Artisan Wax Seals &amp; Vintage Postage Stamps ✨</span>
-        <div id="akanshaArtStampsRow" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
+      <div id="stampKitCollapsibleBody" class="space-y-3">
+        <!-- Artisan Wax Seals, Engraved Butterfly & Vintage Postage Stamps -->
+        <div class="space-y-1.5">
+          <span class="text-[9px] font-extrabold uppercase tracking-wider text-[#5eead4]">Artisan Wax Seals &amp; Vintage Postage Stamps ✨</span>
+          <div id="akanshaArtStampsRow" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
+        </div>
+
+        <!-- Classic Ink Stamps -->
+        <div id="akanshaInkStampsRow" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- All 12 Custom Emoji Stamps -->
+        <div id="akanshaEmojiStampsRow" class="grid grid-cols-6 sm:grid-cols-12 gap-1.5"></div>
       </div>
-
-      <!-- Classic Ink Stamps -->
-      <div id="akanshaInkStampsRow" class="flex flex-wrap gap-1.5"></div>
-
-      <!-- All 12 Custom Emoji Stamps -->
-      <div id="akanshaEmojiStampsRow" class="grid grid-cols-6 sm:grid-cols-12 gap-1.5"></div>
 
       <!-- Download / Share Stamped Card -->
       <button id="shareStampedCardBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold shadow-md flex items-center justify-center gap-2 active:scale-[0.99] transition-transform">
@@ -1635,6 +1847,9 @@
       <div class="space-y-2.5">
         <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">View Mode Switcher &amp; Links</h4>
         <div class="grid grid-cols-1 gap-2">
+          <button id="previewCinderellaPortalBtn" type="button" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#1d4ed8] via-[#2563eb] to-[#0ea5e9] text-white text-xs font-extrabold border border-[#ffd166] shadow-md">
+            ✨ Preview Cinderella Midnight Portal (Test Animation + 3 Songs)
+          </button>
           <button id="previewVipNotebookBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#059669] text-white text-xs font-extrabold">
             Preview Akansha's VIP Notebook &amp; Stamping
           </button>
@@ -1684,6 +1899,190 @@
       <div class="space-y-2 pt-2 border-t border-white/15">
         <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#ffd166]">Moderation Dashboard</h4>
         <div id="masterSubmissionsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 6: CINDERELLA MIDNIGHT PORTAL GATE (AKANSHA ONLY — DEC 25)
+       ===================================================================== -->
+  <div id="cinderellaPortalOverlay" class="hidden cinderella-portal-overlay p-4">
+    <!-- Fairy Godmother Stardust Canvas -->
+    <canvas id="cinderellaDustCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+
+    <!-- Celestial Light Vortex Burst -->
+    <div class="portal-vortex-glow" aria-hidden="true"></div>
+
+    <!-- Top Title & Dismiss -->
+    <div class="relative z-[14] w-full max-w-sm flex items-center justify-between mb-6 px-1">
+      <div class="text-left">
+        <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#7dd3fc] block">December 25 • 12:00 AM IST</span>
+        <h2 class="font-display text-lg sm:text-xl text-[#ffd166] leading-tight">Midnight Fairy-Tale Portal</h2>
+      </div>
+      <button id="closeCinderellaPortalBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/15 text-[#fef3c7] text-[11px] font-extrabold border border-white/25">
+        Close
+      </button>
+    </div>
+
+    <!-- 3D Enchanted Royal Arch & Twin Filigree Gates -->
+    <div class="portal-gate-stage">
+      <!-- Golden Midnight Clock Crest at Top of Arch -->
+      <div class="portal-clock-crest" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="w-full h-full">
+          <circle cx="50" cy="50" r="44" fill="#fffbeb" stroke="#b45309" stroke-width="3" />
+          <circle cx="50" cy="50" r="39" fill="none" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="2 4" />
+          <text x="50" y="21" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#78350f">XII</text>
+          <text x="82" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#78350f">III</text>
+          <text x="50" y="87" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#78350f">VI</text>
+          <text x="18" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#78350f">IX</text>
+          <line x1="50" y1="50" x2="50" y2="27" stroke="#9f1239" stroke-width="3.2" stroke-linecap="round" class="portal-hand-hour" />
+          <line x1="50" y1="50" x2="50" y2="19" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round" class="portal-hand-min" />
+          <circle cx="50" cy="50" r="4" fill="#b45309" />
+        </svg>
+      </div>
+
+      <div class="portal-arch-frame">
+        <!-- Celestial Inner Reveal Behind Gates -->
+        <div class="portal-inner-bloom">
+          <div class="text-4xl mb-2">✨🎄👑✨</div>
+          <h3 class="font-display text-2xl sm:text-3xl text-[#0f172a] font-extrabold drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)]">
+            Happy Birthday Akansha!
+          </h3>
+          <p class="text-xs sm:text-sm font-extrabold text-[#1e3a8a] mt-1.5">
+            The Birthday Tree &amp; Wishes Are Appearing...
+          </p>
+        </div>
+
+        <!-- LEFT CINDERELLA ROYAL FILIGREE GATE -->
+        <div class="portal-door portal-door-left">
+          <svg viewBox="0 0 180 460" preserveAspectRatio="none" class="w-full h-full block">
+            <defs>
+              <linearGradient id="cGateBgL" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0b1d52" />
+                <stop offset="55%" stop-color="#17388a" />
+                <stop offset="100%" stop-color="#0a163d" />
+              </linearGradient>
+              <linearGradient id="cGoldL" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#d97706" />
+                <stop offset="50%" stop-color="#fef08a" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="180" height="460" fill="url(#cGateBgL)" />
+            <g stroke="url(#cGoldL)" fill="none" stroke-linecap="round">
+              <rect x="10" y="14" width="162" height="432" rx="12" stroke-width="3" opacity="0.85" />
+              <line x1="48" y1="22" x2="48" y2="438" stroke-width="2" opacity="0.55" />
+              <line x1="92" y1="22" x2="92" y2="438" stroke-width="2" opacity="0.55" />
+              <line x1="136" y1="22" x2="136" y2="438" stroke-width="2.2" opacity="0.65" />
+              <!-- Royal Scrollwork Filigree -->
+              <path d="M18 110 C48 64 118 64 168 118" stroke-width="3.2" />
+              <path d="M18 154 C62 118 116 118 168 164" stroke-width="2.4" opacity="0.8" />
+              <path d="M18 352 C66 392 122 392 168 344" stroke-width="3.2" />
+              <path d="M18 310 C66 346 122 346 168 302" stroke-width="2.4" opacity="0.8" />
+              <!-- Half Royal Medallion at Center Seam -->
+              <path d="M180 178 A52 52 0 0 0 180 282" stroke-width="4" fill="rgba(125,211,252,0.16)" />
+              <path d="M180 194 A36 36 0 0 0 180 266" stroke-width="2" stroke-dasharray="4 4" />
+            </g>
+            <!-- Sparkle Stars on Left Gate -->
+            <g fill="#fef08a" opacity="0.88">
+              <circle cx="52" cy="86" r="3" /><circle cx="116" cy="76" r="2.5" />
+              <circle cx="66" cy="230" r="2.8" /><circle cx="114" cy="378" r="3" />
+              <circle cx="48" cy="390" r="2.2" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- RIGHT CINDERELLA ROYAL FILIGREE GATE -->
+        <div class="portal-door portal-door-right">
+          <svg viewBox="0 0 180 460" preserveAspectRatio="none" class="w-full h-full block">
+            <defs>
+              <linearGradient id="cGateBgR" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0b1d52" />
+                <stop offset="55%" stop-color="#17388a" />
+                <stop offset="100%" stop-color="#0a163d" />
+              </linearGradient>
+              <linearGradient id="cGoldR" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="50%" stop-color="#fef08a" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="180" height="460" fill="url(#cGateBgR)" />
+            <g stroke="url(#cGoldR)" fill="none" stroke-linecap="round">
+              <rect x="8" y="14" width="162" height="432" rx="12" stroke-width="3" opacity="0.85" />
+              <line x1="44" y1="22" x2="44" y2="438" stroke-width="2.2" opacity="0.65" />
+              <line x1="88" y1="22" x2="88" y2="438" stroke-width="2" opacity="0.55" />
+              <line x1="132" y1="22" x2="132" y2="438" stroke-width="2" opacity="0.55" />
+              <!-- Royal Scrollwork Filigree -->
+              <path d="M162 110 C132 64 62 64 12 118" stroke-width="3.2" />
+              <path d="M162 154 C118 118 64 118 12 164" stroke-width="2.4" opacity="0.8" />
+              <path d="M162 352 C114 392 58 392 12 344" stroke-width="3.2" />
+              <path d="M162 310 C114 346 58 346 12 302" stroke-width="2.4" opacity="0.8" />
+              <!-- Half Royal Medallion at Center Seam -->
+              <path d="M0 178 A52 52 0 0 1 0 282" stroke-width="4" fill="rgba(125,211,252,0.16)" />
+              <path d="M0 194 A36 36 0 0 1 0 266" stroke-width="2" stroke-dasharray="4 4" />
+            </g>
+            <!-- Sparkle Stars on Right Gate -->
+            <g fill="#fef08a" opacity="0.88">
+              <circle cx="128" cy="86" r="3" /><circle cx="64" cy="76" r="2.5" />
+              <circle cx="114" cy="230" r="2.8" /><circle cx="66" cy="378" r="3" />
+              <circle cx="132" cy="390" r="2.2" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- CENTER LOCK / ENTER FORM OVER THE CLOSED GATES -->
+        <div class="portal-lock-panel">
+          <form id="cinderellaPortalForm" class="w-full max-w-[270px] rounded-3xl bg-[#071133]/92 border-2 border-[#ffd166] p-5 text-center space-y-3.5 shadow-2xl">
+            <div class="text-3xl leading-none">👑✨</div>
+            <div>
+              <h3 id="portalGateTitle" class="font-display text-xl text-[#ffd166]">Akansha's Midnight Gate</h3>
+              <p id="portalGateSubtitle" class="text-[11px] text-[#bae6fd] mt-1 leading-relaxed">
+                Enter your secret birthday passcode to open the Cinderella Portal &amp; reveal your magical tree.
+              </p>
+            </div>
+            <div id="portalPasswordWrap" class="space-y-2">
+              <input id="portalPasscodeInput" type="password" placeholder="Akansha's Secret Passcode" class="w-full text-center rounded-xl bg-[#0f1d4d] border-2 border-[#7dd3fc]/60 px-3.5 py-2.5 text-sm font-extrabold text-white focus:outline-none focus:border-[#ffd166]" />
+              <div id="portalPasscodeErr" class="hidden text-[11px] font-bold text-rose-300"></div>
+            </div>
+            <button id="portalUnlockSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#ffd166] via-[#fef08a] to-[#f59e0b] text-[#1e1b4b] font-extrabold text-sm shadow-lg active:scale-95 transition-transform">
+              Open the Midnight Portal ✨
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <p id="portalBottomHint" class="relative z-[14] mt-5 text-[11px] font-bold text-[#bae6fd]/90 text-center max-w-xs">
+      Only Akansha can open this portal • Plays your special Midnight Birthday Soundtrack 🎵
+    </p>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 7: AKANSHA'S ROYAL CHOICE CARD (APPEARS AFTER MAGICAL TREE REVEAL)
+       ===================================================================== -->
+  <div id="akanshaChoiceOverlay" class="hidden modal-backdrop z-[72] flex items-center justify-center p-4">
+    <div class="aurora-card w-full max-w-sm rounded-3xl p-6 text-center space-y-4 my-auto border-2 border-[#ffd166] shadow-2xl">
+      <div class="text-4xl leading-none">👑🎄✨</div>
+      <div class="space-y-1">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-[#38bdf8]/20 text-[#7dd3fc] border border-[#7dd3fc]/40 text-[10px] font-extrabold uppercase tracking-widest">
+          Portal Unlocked • Your Choice
+        </span>
+        <h3 class="font-display text-2xl text-[#ffd166]">Welcome, Akansha!</h3>
+        <p class="text-xs text-[#e0f2fe]/90 leading-relaxed">
+          Your magical Birthday Tree has appeared. Tap every ornament on the tree to read each friend's wish, or open your Stampbook — it's completely your choice 🎀
+        </p>
+      </div>
+      <div class="space-y-2.5 pt-1">
+        <button id="choiceExploreTreeBtn" type="button" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#059669] to-[#10b981] text-white text-xs font-extrabold border-2 border-[#ffd166] shadow-lg active:scale-95 transition-transform">
+          🎄 Explore the Tree &amp; Click Every Ornament
+        </button>
+        <button id="choiceOpenStampbookBtn" type="button" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold shadow-lg active:scale-95 transition-transform">
+          📖 Open Akansha's Stampbook (Optional Stamping)
+        </button>
+        <button id="choiceViewJobroBtn" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-white/12 text-[#fef3c7] text-xs font-extrabold border border-white/25 active:scale-95 transition-transform">
+          💌 Read Aaditya's Jobro Surprise &amp; Wax Letter
+        </button>
       </div>
     </div>
   </div>
@@ -1766,6 +2165,13 @@
       { file: "songs/song18.mp3", title: "Love Is A Long Road", artist: "Tom Petty" },
       { file: "songs/song9.mp3", title: "The Way You Make Me Feel", artist: "Michael Jackson" },
       { file: "songs/song10.mp3", title: "Harry Potter", artist: "Theme" }
+    ];
+
+    /* === DEDICATED CINDERELLA MIDNIGHT PORTAL SOUNDTRACK (3 SONGS) === */
+    const PORTAL_PLAYLIST = [
+      { file: "songs/song21.mp3", title: "Midnight Portal Theme", artist: "Birthday Portal • 01" },
+      { file: "songs/song17.mp3", title: "Come and Get Your Love", artist: "Redbone" },
+      { file: "songs/song4.mp3", title: "Last Christmas", artist: "Wham!" }
     ];
 
     const ORNAMENT_STYLES = [
@@ -2012,7 +2418,8 @@
       // Row 4 (bottom wide - 4 ornaments)
       { x: 15, y: 69 }, { x: 38.5, y: 69 }, { x: 61.5, y: 69 }, { x: 85, y: 69 }
     ];
-    const TREE_PAGE_SIZE = TREE_COORDS_PCT.length; // 10 clean ornaments per tree page (4 pages = 40, auto-expands)
+    const TREE_PAGE_SIZE = TREE_COORDS_PCT.length; // 10 clean ornaments per tree page (5 pages = 50 capacity, auto-expands)
+    const MAX_ORNAMENT_CAPACITY = 50;
 
     const MASTER_PIN = "2512";
     const AKANSHA_PASSCODE = "Anuu-Omega";
@@ -2038,6 +2445,10 @@
       masterUnlocked: false,
       playlist: DEFAULT_PLAYLIST.map((t) => ({ ...t })),
       currentTrackIdx: 0,
+      portalAudioMode: false,
+      portalTrackIdx: 0,
+      portalShownThisSession: false,
+      stampKitVisible: true,
       wishes: [],
       treePageIdx: 0,
       showAllOrnamentsWall: false,
@@ -2150,7 +2561,7 @@
     }
 
     function isAnyModalOpen() {
-      const ids = ["notebookModal", "masterControlModal", "masterPinModal", "photoLightbox", "sealedNoticeModal", "akanshaPasscodeModal"];
+      const ids = ["cinderellaPortalOverlay", "akanshaChoiceOverlay", "notebookModal", "masterControlModal", "masterPinModal", "photoLightbox", "sealedNoticeModal", "akanshaPasscodeModal"];
       return ids.some((id) => {
         const el = document.getElementById(id);
         return el && !el.classList.contains("hidden");
@@ -2419,7 +2830,30 @@
         } catch { /* waiting for gesture */ }
       },
 
-      async playWithFallbacks(primaryFile, token) {
+      playMidnightChime() {
+        try {
+          this.ensureCtx();
+          const now = this.ctx.currentTime;
+          // Fairy-tale Cinderella harp sparkle + royal midnight bell chime
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0];
+          notes.forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = i === 0 ? "triangle" : "sine";
+            const t0 = now + i * 0.11;
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.linearRampToValueAtTime(i === 0 ? 0.18 : 0.11, t0 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0008, t0 + 1.35);
+            osc.connect(gain);
+            gain.connect(this.masterGain);
+            osc.start(t0);
+            osc.stop(t0 + 1.4);
+          });
+        } catch { /* waiting for gesture */ }
+      },
+
+      async playWithFallbacks(primaryFile, token, onAllFailed = null) {
         const candidates = buildAudioFallbacks(primaryFile);
         const pill = document.getElementById("cassetteStatusPill");
         pill.textContent = "LOADING...";
@@ -2455,13 +2889,71 @@
         }
 
         if (token !== this.playToken) return;
+        if (typeof onAllFailed === "function") {
+          onAllFailed();
+          return;
+        }
         this.playing = false;
         pill.textContent = "MISSING FILE";
         renderCassetteDeck();
         showToast(`${primaryFile} not found. Check exact filename in GitHub songs/ folder.`);
       },
 
+      selectPortalTrack(idx, autoPlay = true, failedCount = 0) {
+        const list = PORTAL_PLAYLIST;
+        state.portalAudioMode = true;
+        state.portalTrackIdx = (idx + list.length) % list.length;
+        const track = list[state.portalTrackIdx];
+        this.playToken++;
+        const token = this.playToken;
+
+        document.getElementById("cassetteProgressBar").style.width = "4%";
+        document.getElementById("cassetteScrubber").value = 0;
+        document.getElementById("cassetteCurTime").textContent = "0:00";
+        document.getElementById("cassetteDurTime").textContent = "0:00";
+
+        if (autoPlay) {
+          this.playing = true;
+          renderCassetteDeck();
+          this.playWithFallbacks(track.file, token, () => {
+            if (failedCount + 1 < list.length) {
+              showToast(`${track.file} missing — playing next Midnight song ✨`);
+              this.selectPortalTrack(state.portalTrackIdx + 1, true, failedCount + 1);
+            } else {
+              this.playing = false;
+              document.getElementById("cassetteStatusPill").textContent = "MISSING FILE";
+              renderCassetteDeck();
+              showToast("Upload songs/song21.mp3, song17.mp3 & song4.mp3 to songs/ folder.");
+            }
+          });
+        } else {
+          cassetteAudioEl.pause();
+          cassetteAudioEl.src = track.file;
+          this.playing = false;
+          document.getElementById("cassetteStatusPill").textContent = "READY";
+          renderCassetteDeck();
+        }
+      },
+
+      startPortalSoundtrack() {
+        this.selectPortalTrack(0, true, 0);
+      },
+
+      exitPortalSoundtrack() {
+        state.portalAudioMode = false;
+        this.selectTrack(state.currentTrackIdx, true);
+      },
+
+      stepTrack(delta) {
+        if (state.portalAudioMode) {
+          this.selectPortalTrack(state.portalTrackIdx + delta, true, 0);
+        } else {
+          this.selectTrack(state.currentTrackIdx + delta, true);
+        }
+      },
+
       selectTrack(idx, autoPlay) {
+        state.portalAudioMode = false;
         const list = state.playlist;
         state.currentTrackIdx = (idx + list.length) % list.length;
         const track = list[state.currentTrackIdx];
@@ -2494,9 +2986,12 @@
           document.getElementById("cassetteStatusPill").textContent = "PAUSED";
           renderCassetteDeck();
         } else {
-          const track = state.playlist[state.currentTrackIdx];
+          const activeTrack = state.portalAudioMode
+            ? PORTAL_PLAYLIST[state.portalTrackIdx % PORTAL_PLAYLIST.length]
+            : state.playlist[state.currentTrackIdx];
           if (!cassetteAudioEl.src || cassetteAudioEl.readyState === 0) {
-            this.selectTrack(state.currentTrackIdx, true);
+            if (state.portalAudioMode) this.selectPortalTrack(state.portalTrackIdx, true, 0);
+            else this.selectTrack(state.currentTrackIdx, true);
           } else {
             this.playToken++;
             const token = this.playToken;
@@ -2505,7 +3000,7 @@
             renderCassetteDeck();
             cassetteAudioEl.play().catch((err) => {
               if (err && err.name === "AbortError") return;
-              this.playWithFallbacks(track.file, token);
+              this.playWithFallbacks(activeTrack.file, token);
             });
           }
         }
@@ -2514,8 +3009,10 @@
 
     function renderCassetteDeck() {
       const list = state.playlist;
-      const idx = state.currentTrackIdx % list.length;
-      const track = list[idx];
+      const inPortal = state.portalAudioMode;
+      const activeList = inPortal ? PORTAL_PLAYLIST : list;
+      const idx = (inPortal ? state.portalTrackIdx : state.currentTrackIdx) % activeList.length;
+      const track = activeList[idx];
 
       document.getElementById("cassetteDeck").classList.toggle("cassette-playing", audioEngine.playing);
       document.getElementById("cassettePlayLabel").textContent = audioEngine.playing ? "Pause" : "Play";
@@ -2523,7 +3020,10 @@
         ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
         : '<polygon points="6 4 20 12 6 20 6 4"/>';
 
-      document.getElementById("cassetteTrackBadge").textContent = `TRACK ${String(idx + 1).padStart(2, "0")} OF ${String(list.length).padStart(2, "0")} • Jobro Mixtape`;
+      document.getElementById("exitPortalMusicBtn")?.classList.toggle("hidden", !inPortal);
+      document.getElementById("cassetteTrackBadge").textContent = inPortal
+        ? `✨ MIDNIGHT PORTAL ${String(idx + 1).padStart(2, "0")} OF ${String(activeList.length).padStart(2, "0")}`
+        : `TRACK ${String(idx + 1).padStart(2, "0")} OF ${String(list.length).padStart(2, "0")} • Jobro Mixtape`;
       document.getElementById("cassetteTitle").textContent = track.title;
       document.getElementById("cassetteArtist").textContent = track.artist;
 
@@ -2532,7 +3032,7 @@
       list.forEach((s, i) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        const active = i === idx;
+        const active = !inPortal && i === (state.currentTrackIdx % list.length);
         btn.className = `w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 text-xs ${active ? "bg-[#e11d48] text-white font-extrabold" : "hover:bg-amber-100 text-slate-800 font-bold"}`;
         btn.innerHTML = `<span class="truncate">${String(i + 1).padStart(2, "0")}. ${escapeHtml(s.title)}</span><span class="text-[10px] opacity-80 shrink-0">${escapeHtml(s.artist)}</span>`;
         btn.addEventListener("click", () => audioEngine.selectTrack(i, true));
@@ -2548,7 +3048,7 @@
       document.getElementById("cassetteProgressBar").style.width = `${Math.max(4, pct)}%`;
       document.getElementById("cassetteScrubber").value = pct;
     });
-    cassetteAudioEl.addEventListener("ended", () => audioEngine.selectTrack(state.currentTrackIdx + 1, true));
+    cassetteAudioEl.addEventListener("ended", () => audioEngine.stepTrack(1));
 
     /* ---------------------------------------------------------------------
        4. CODED SNOWMAN & ICE BALL TOSS MINI-GAME (ZERO EMOJIS)
@@ -3081,13 +3581,214 @@
       renderTree();
     }
 
+    /* ---------------------------------------------------------------------
+       7A. CINDERELLA MIDNIGHT PORTAL ENGINE (AKANSHA ONLY — DEC 25)
+       --------------------------------------------------------------------- */
+    const cinderellaPortal = {
+      rafId: null,
+      particles: [],
+      running: false,
+      opening: false,
+      previewMode: false,
+
+      startDust() {
+        const canvas = document.getElementById("cinderellaDustCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const resize = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        };
+        resize();
+        this.particles = Array.from({ length: 65 }, (_, i) => ({
+          angle: (i / 65) * Math.PI * 2,
+          radius: 26 + Math.random() * Math.min(canvas.width, canvas.height) * 0.44,
+          y: Math.random() * canvas.height,
+          vy: -(0.6 + Math.random() * 1.4),
+          speed: (0.012 + Math.random() * 0.022) * (i % 2 === 0 ? 1 : -1),
+          size: 1.8 + Math.random() * 3.4,
+          color: i % 3 === 0 ? "#ffd166" : (i % 3 === 1 ? "#7dd3fc" : "#ffffff"),
+          twinkle: Math.random() * Math.PI * 2
+        }));
+        this.running = true;
+        let lastTs = 0;
+
+        const frame = (ts) => {
+          if (!this.running) return;
+          if (!lastTs || ts - lastTs >= 28) {
+            lastTs = ts;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const cx = canvas.width * 0.5;
+            const burst = this.opening ? 2.4 : 1;
+            for (let i = 0; i < this.particles.length; i++) {
+              const p = this.particles[i];
+              p.angle += p.speed * burst;
+              p.y += p.vy * burst;
+              p.twinkle += 0.12;
+              if (this.opening) p.radius += 1.9;
+              if (p.y < -12) {
+                p.y = canvas.height + 12;
+                p.radius = 28 + Math.random() * Math.min(canvas.width, canvas.height) * 0.42;
+              }
+              const x = cx + Math.cos(p.angle) * p.radius;
+              const alpha = 0.42 + 0.55 * Math.abs(Math.sin(p.twinkle));
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              ctx.fillStyle = p.color;
+              ctx.translate(x, p.y);
+              // 4-point diamond star sparkle
+              const s = p.size * (this.opening ? 1.35 : 1);
+              ctx.beginPath();
+              ctx.moveTo(0, -s * 1.5);
+              ctx.lineTo(s * 0.45, -s * 0.45);
+              ctx.lineTo(s * 1.5, 0);
+              ctx.lineTo(s * 0.45, s * 0.45);
+              ctx.lineTo(0, s * 1.5);
+              ctx.lineTo(-s * 0.45, s * 0.45);
+              ctx.lineTo(-s * 1.5, 0);
+              ctx.lineTo(-s * 0.45, -s * 0.45);
+              ctx.closePath();
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+          this.rafId = requestAnimationFrame(frame);
+        };
+        this.rafId = requestAnimationFrame(frame);
+      },
+
+      stopDust() {
+        this.running = false;
+        if (this.rafId) cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      },
+
+      openGateModal({ requirePasscode = true, isPreview = false } = {}) {
+        const overlay = document.getElementById("cinderellaPortalOverlay");
+        if (!overlay) return;
+        this.opening = false;
+        this.previewMode = isPreview;
+        overlay.classList.remove("hidden", "portal-opening", "portal-fade-out");
+
+        const passWrap = document.getElementById("portalPasswordWrap");
+        const passInput = document.getElementById("portalPasscodeInput");
+        const errEl = document.getElementById("portalPasscodeErr");
+        const titleEl = document.getElementById("portalGateTitle");
+        const subEl = document.getElementById("portalGateSubtitle");
+        const btnEl = document.getElementById("portalUnlockSubmitBtn");
+
+        if (errEl) errEl.classList.add("hidden");
+        if (passInput) passInput.value = "";
+
+        const needsPass = requirePasscode && !state.akanshaUnlocked && !isPreview;
+        if (passWrap) passWrap.classList.toggle("hidden", !needsPass);
+        if (passInput) passInput.required = needsPass;
+
+        if (needsPass) {
+          titleEl.textContent = "Akansha's Midnight Gate";
+          subEl.textContent = "The clock struck twelve! Enter your secret passcode to open the Cinderella Portal & reveal your tree.";
+          btnEl.textContent = "Unlock & Open Portal ✨";
+        } else {
+          titleEl.textContent = isPreview ? "Cinderella Portal Preview" : "Welcome Home, Akansha 👑";
+          subEl.textContent = "Midnight has arrived! Tap below to open the enchanted gates with your Birthday Soundtrack.";
+          btnEl.textContent = "Open the Midnight Portal ✨";
+        }
+
+        this.startDust();
+      },
+
+      closeOverlay() {
+        const overlay = document.getElementById("cinderellaPortalOverlay");
+        if (overlay) overlay.classList.add("hidden");
+        overlay?.classList.remove("portal-opening", "portal-fade-out");
+        this.opening = false;
+        this.stopDust();
+      },
+
+      triggerOpeningSequence() {
+        const overlay = document.getElementById("cinderellaPortalOverlay");
+        if (!overlay || this.opening) return;
+        this.opening = true;
+        state.portalShownThisSession = true;
+        try { localStorage.setItem("akansha_midnight_portal_seen_2026", "1"); } catch {}
+
+        // Start dedicated 3-song Midnight Portal Soundtrack & Cinderella chime inside user gesture
+        audioEngine.playMidnightChime();
+        audioEngine.startPortalSoundtrack();
+
+        // Unlock vault cleanly
+        if (this.previewMode) {
+          state.vipPreview = true;
+        } else {
+          state.akanshaUnlocked = true;
+          try { localStorage.setItem("akansha_vault_key", AKANSHA_PASSCODE); } catch {}
+        }
+        syncVaultUI();
+
+        // Swing the 3D Cinderella Royal Gates wide open & expand celestial vortex
+        overlay.classList.add("portal-opening");
+
+        // Scroll tree smoothly into view underneath while portal blooms
+        setTimeout(() => {
+          const treeSec = document.getElementById("treeCardSection");
+          if (treeSec) treeSec.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 1150);
+
+        // Fade portal out into the magically appearing Birthday Christmas Tree
+        setTimeout(() => {
+          overlay.classList.add("portal-fade-out");
+          const treeStage = document.getElementById("treeStageWrap");
+          const treeSec = document.getElementById("treeCardSection");
+          if (treeStage) {
+            treeStage.classList.remove("tree-magic-appear");
+            void treeStage.offsetWidth;
+            treeStage.classList.add("tree-magic-appear");
+          }
+          if (treeSec) {
+            treeSec.classList.remove("tree-section-flash");
+            void treeSec.offsetWidth;
+            treeSec.classList.add("tree-section-flash");
+          }
+        }, 2050);
+
+        // Finish portal cleanup & show Akansha's Royal Choice Card
+        setTimeout(() => {
+          this.closeOverlay();
+          document.getElementById("akanshaChoiceOverlay")?.classList.remove("hidden");
+        }, 2850);
+      }
+    };
+
+    function isBirthdayMidnightReached() {
+      return Date.now() >= UNLOCK_TIMESTAMP;
+    }
+
     function updateCountdown() {
       const diff = Math.max(0, UNLOCK_TIMESTAMP - Date.now());
       document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
       document.getElementById("cdHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
       document.getElementById("cdMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
       document.getElementById("cdSecs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-      if (diff === 0 && !isVaultUnlocked()) syncVaultUI();
+
+      const reached = diff === 0;
+      const banner = document.getElementById("midnightPortalBanner");
+      const subText = document.getElementById("countdownSubText");
+      if (banner) banner.classList.toggle("hidden", !reached);
+      if (subText) {
+        subText.textContent = reached
+          ? "It's December 25! Only Akansha's Secret Passcode can open the Midnight Portal Gate 👑✨"
+          : "All friend wishes remain sealed and private until December 25, 2026 at 12:00 AM IST. 😰";
+      }
+
+      // If clock hits midnight live (or Akansha opens on Dec 25 for the first time with her unlocked device/link)
+      if (reached && !state.portalShownThisSession) {
+        let alreadySeen = false;
+        try { alreadySeen = localStorage.getItem("akansha_midnight_portal_seen_2026") === "1"; } catch {}
+        if (state.akanshaUnlocked && !alreadySeen) {
+          state.portalShownThisSession = true;
+          cinderellaPortal.openGateModal({ requirePasscode: false, isPreview: false });
+        }
+      }
     }
 
     function detectImageTransparency(imgEl, callback) {
@@ -3161,8 +3862,13 @@
           try { localStorage.setItem("akansha_vault_key", AKANSHA_PASSCODE); } catch {}
           errEl.classList.add("hidden");
           modal.classList.add("hidden");
-          syncVaultUI();
-          showToast("Welcome Akansha! Vault & Stamp Kit unlocked 👑🎀");
+          if (isBirthdayMidnightReached()) {
+            cinderellaPortal.openGateModal({ requirePasscode: false, isPreview: false });
+            cinderellaPortal.triggerOpeningSequence();
+          } else {
+            syncVaultUI();
+            showToast("Welcome Akansha! Vault & Stampbook unlocked 👑🎀");
+          }
         } else {
           errEl.textContent = "Wrong passcode. Only Akansha can unlock & stamp letters 🔒";
           errEl.classList.remove("hidden");
@@ -3295,8 +4001,11 @@
       wireTreePagerControls();
 
       const count = state.wishes.length;
+      const capDisplay = Math.max(MAX_ORNAMENT_CAPACITY, count);
       document.getElementById("wishCounterLine").textContent =
-        count === 1 ? "1 friend has hung an ornament on the tree so far." : `${count} friends have hung ornaments on the tree so far.`;
+        count === 1
+          ? `1 / ${capDisplay} ornament hung on the tree so far.`
+          : `${count} / ${capDisplay} ornaments hung on the tree so far.`;
       document.getElementById("fbWishCount").textContent = String(count);
 
       const unlocked = isVaultUnlocked();
@@ -3353,7 +4062,7 @@
         if (totalPages > 1) {
           const shownEnd = Math.min(count, startIdx + pageWishes.length);
           if (pageLabel) pageLabel.textContent = `Tree ${state.treePageIdx + 1} of ${totalPages}`;
-          if (pageSubLabel) pageSubLabel.textContent = `Showing ${startIdx + 1}–${shownEnd} of ${count} wishes`;
+          if (pageSubLabel) pageSubLabel.textContent = `Showing ${startIdx + 1}–${shownEnd} of ${count} • Tree Capacity ${capDisplay}`;
           if (prevBtn) prevBtn.disabled = state.treePageIdx <= 0;
           if (nextBtn) nextBtn.disabled = state.treePageIdx >= totalPages - 1;
           if (dotsWrap) {
@@ -3425,7 +4134,7 @@
       if (wall && wallGrid) {
         wall.classList.toggle("hidden", !state.showAllOrnamentsWall || count === 0);
         if (state.showAllOrnamentsWall && count > 0) {
-          if (wallTitle) wallTitle.textContent = `All ${count} Ornaments`;
+          if (wallTitle) wallTitle.textContent = `All ${count} / ${capDisplay} Ornaments`;
           wallGrid.innerHTML = "";
           state.wishes.forEach((w, realIdx) => {
             const tile = document.createElement("button");
@@ -4014,6 +4723,32 @@
           </div>
         `);
       }
+      // Also check the 3 dedicated Cinderella Midnight Portal tracks
+      rows.push(`<div class="pt-1 text-[10px] font-extrabold uppercase tracking-wider text-[#7dd3fc]">Midnight Portal Soundtrack (3 Tracks)</div>`);
+      for (let j = 0; j < PORTAL_PLAYLIST.length; j++) {
+        const pTrack = PORTAL_PLAYLIST[j];
+        let pOk = false, pStatus = "404 Missing", pSize = "—";
+        const pUrls = buildAudioFallbacks(pTrack.file).slice(0, 6);
+        for (const u of pUrls) {
+          try {
+            let res = await fetch(u, { method: "HEAD", cache: "no-store" });
+            if (!res.ok) res = await fetch(u, { method: "GET", cache: "no-store" });
+            if (res.ok) {
+              pOk = true;
+              const len = res.headers.get("content-length");
+              pSize = len ? `${(Number(len) / (1024 * 1024)).toFixed(2)} MB` : "OK";
+              pStatus = `OK (${res.status})`;
+              break;
+            }
+          } catch {}
+        }
+        rows.push(`
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg ${pOk ? "bg-sky-950/60 border border-sky-400/40 text-sky-200" : "bg-rose-950/70 border border-rose-500/50 text-rose-200"}">
+            <span class="font-bold truncate">✨ ${escapeHtml(pTrack.file)} (${escapeHtml(pTrack.title)})</span>
+            <span class="font-extrabold shrink-0">${escapeHtml(pStatus)} • ${escapeHtml(pSize)}</span>
+          </div>
+        `);
+      }
       box.innerHTML = rows.join("");
     }
 
@@ -4133,10 +4868,14 @@
         }
       });
 
-      // Cassette Controls
+      // Cassette Controls (supports both Full Mixtape & Midnight Portal 3-song soundtrack)
       document.getElementById("cassettePlayBtn").addEventListener("click", () => audioEngine.togglePlay());
-      document.getElementById("cassettePrevBtn").addEventListener("click", () => audioEngine.selectTrack(state.currentTrackIdx - 1, true));
-      document.getElementById("cassetteNextBtn").addEventListener("click", () => audioEngine.selectTrack(state.currentTrackIdx + 1, true));
+      document.getElementById("cassettePrevBtn").addEventListener("click", () => audioEngine.stepTrack(-1));
+      document.getElementById("cassetteNextBtn").addEventListener("click", () => audioEngine.stepTrack(1));
+      document.getElementById("exitPortalMusicBtn")?.addEventListener("click", () => {
+        audioEngine.exitPortalSoundtrack();
+        showToast("Switched back to Full Jobro Mixtape 🎵");
+      });
       document.getElementById("toggleMixtapeDrawerBtn").addEventListener("click", () => document.getElementById("mixtapeDrawer").classList.toggle("hidden"));
       document.getElementById("cassetteScrubber").addEventListener("input", (e) => {
         if (cassetteAudioEl.duration && !isNaN(cassetteAudioEl.duration)) {
@@ -4445,8 +5184,77 @@
         }
       }, { passive: true });
 
+      // Optional Stamp Kit Show/Hide Toggle inside Notebook (Akansha's Choice)
+      document.getElementById("toggleStampKitBodyBtn")?.addEventListener("click", (e) => {
+        state.stampKitVisible = !state.stampKitVisible;
+        document.getElementById("stampKitCollapsibleBody")?.classList.toggle("hidden", !state.stampKitVisible);
+        e.currentTarget.textContent = state.stampKitVisible ? "Hide Stamps" : "Show Stamps 💅🏻";
+      });
+
+      // Cinderella Midnight Portal Gate Controls
+      document.getElementById("enterMidnightPortalBtn")?.addEventListener("click", () => {
+        cinderellaPortal.openGateModal({ requirePasscode: !state.akanshaUnlocked, isPreview: false });
+      });
+      document.getElementById("replayPortalBtn")?.addEventListener("click", () => {
+        cinderellaPortal.openGateModal({ requirePasscode: false, isPreview: state.vipPreview && !state.akanshaUnlocked });
+      });
+      document.getElementById("closeCinderellaPortalBtn")?.addEventListener("click", () => {
+        cinderellaPortal.closeOverlay();
+      });
+      document.getElementById("cinderellaPortalForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const passWrap = document.getElementById("portalPasswordWrap");
+        const needsPass = passWrap && !passWrap.classList.contains("hidden");
+        if (needsPass) {
+          const entered = (document.getElementById("portalPasscodeInput")?.value || "").trim();
+          const errEl = document.getElementById("portalPasscodeErr");
+          if (entered.toLowerCase() !== AKANSHA_PASSCODE.toLowerCase()) {
+            if (errEl) {
+              errEl.textContent = "Only Akansha's Secret Passcode can open the Midnight Portal 🔒";
+              errEl.classList.remove("hidden");
+            }
+            const formEl = document.getElementById("cinderellaPortalForm");
+            if (formEl) {
+              formEl.classList.remove("portal-shake");
+              void formEl.offsetWidth;
+              formEl.classList.add("portal-shake");
+            }
+            return;
+          }
+          if (errEl) errEl.classList.add("hidden");
+        }
+        cinderellaPortal.triggerOpeningSequence();
+      });
+
+      // Akansha's Post-Portal Choice Card Actions
+      document.getElementById("choiceExploreTreeBtn")?.addEventListener("click", () => {
+        document.getElementById("akanshaChoiceOverlay")?.classList.add("hidden");
+        document.getElementById("treeCardSection")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("Tap any ornament on the tree to read each wish 🎄✨");
+      });
+      document.getElementById("choiceOpenStampbookBtn")?.addEventListener("click", () => {
+        document.getElementById("akanshaChoiceOverlay")?.classList.add("hidden");
+        state.currentPageIdx = 0;
+        renderNotebookPage();
+        renderAkanshaStampTray();
+        document.getElementById("notebookModal")?.classList.remove("hidden");
+      });
+      document.getElementById("choiceViewJobroBtn")?.addEventListener("click", () => {
+        document.getElementById("akanshaChoiceOverlay")?.classList.add("hidden");
+        setTimeout(() => document.getElementById("jobroSurpriseSection")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+      });
+
       // VIP Preview Controls
-      document.getElementById("exitVipPreviewBtn").addEventListener("click", () => { state.vipPreview = false; syncVaultUI(); });
+      document.getElementById("exitVipPreviewBtn").addEventListener("click", () => {
+        state.vipPreview = false;
+        state.portalAudioMode = false;
+        syncVaultUI();
+        renderCassetteDeck();
+      });
+      document.getElementById("previewCinderellaPortalBtn")?.addEventListener("click", () => {
+        document.getElementById("masterControlModal").classList.add("hidden");
+        cinderellaPortal.openGateModal({ requirePasscode: false, isPreview: true });
+      });
       document.getElementById("previewVipNotebookBtn").addEventListener("click", () => {
         state.vipPreview = true; syncVaultUI();
         document.getElementById("masterControlModal").classList.add("hidden");
