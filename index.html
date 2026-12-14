@@ -1015,6 +1015,121 @@
       pointer-events: none;
     }
 
+    /* Midnight Fireworks Canvas (Zero CPU when hidden) */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 76;
+      pointer-events: none;
+    }
+
+    /* Floating Wish Lanterns Layer in Background Night Sky */
+    #skyLanternsLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    @keyframes floatSkyLantern {
+      0% { transform: translate3d(0, 0, 0) rotate(-2deg); opacity: 0; }
+      10% { opacity: 0.96; }
+      50% { transform: translate3d(18px, -55vh, 0) rotate(2.5deg); opacity: 0.94; }
+      92% { opacity: 0.85; }
+      100% { transform: translate3d(-12px, -118vh, 0) rotate(-1.5deg); opacity: 0; }
+    }
+    .sky-lantern-item {
+      position: absolute;
+      bottom: -95px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: auto;
+      cursor: pointer;
+      will-change: transform, opacity;
+      animation: floatSkyLantern var(--ldur, 24s) linear forwards;
+    }
+    .sky-lantern-body {
+      width: 32px;
+      height: 40px;
+      border-radius: 11px 11px 6px 6px;
+      background: radial-gradient(circle at 50% 62%, #fffbeb 0%, #fde047 38%, #fb923c 76%, #c2410c 100%);
+      border: 1.5px solid rgba(254, 240, 138, 0.88);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.72), 0 0 8px rgba(251, 146, 60, 0.6);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 3px;
+    }
+    .sky-lantern-flame {
+      width: 7px;
+      height: 9px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffffff 0%, #fef08a 60%, transparent 100%);
+    }
+    .sky-lantern-tag {
+      margin-top: 3px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: rgba(15, 24, 59, 0.86);
+      border: 1px solid rgba(255, 209, 102, 0.65);
+      color: #fef3c7;
+      font-size: 9px;
+      font-weight: 800;
+      max-width: 115px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Interactive Birthday Cake Candles */
+    @keyframes candleFlameFlicker {
+      0%, 100% { transform: scaleY(1) rotate(-3deg); opacity: 0.96; }
+      50% { transform: scaleY(1.12) scaleX(0.92) rotate(3deg); opacity: 1; }
+    }
+    .cake-candle-flame {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: candleFlameFlicker 0.55s ease-in-out infinite;
+    }
+    .cake-candle-btn {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .cake-candle-btn:hover {
+      filter: brightness(1.08);
+    }
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.7); opacity: 0.75; }
+      100% { transform: translateY(-20px) scale(1.6); opacity: 0; }
+    }
+    .candle-smoke-puff {
+      animation: smokeRise 1.2s ease-out forwards;
+    }
+
+    /* Sequential Journey Stepper Pills */
+    .journey-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e0f2fe;
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .journey-pill:hover {
+      background: rgba(255, 209, 102, 0.24);
+      color: #ffd166;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1031,6 +1146,12 @@
 
   <!-- ANIMATED SNOWFALL CANVAS -->
   <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- FLOATING WISH LANTERNS SKY LAYER -->
+  <div id="skyLanternsLayer" aria-hidden="true"></div>
+
+  <!-- MIDNIGHT FIREWORKS CANVAS -->
+  <canvas id="fireworksCanvas" class="hidden"></canvas>
 
   <!-- TOP DRAPED CHRISTMAS STRING LIGHTS -->
   <div class="fairy-lights-header" aria-hidden="true">
@@ -1103,6 +1224,9 @@
         <button id="snowToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold flex items-center gap-1 bg-[#5eead4] text-[#111c48] transition-colors">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
           <span id="snowModeLabel">Snow On</span>
+        </button>
+        <button id="launchFireworksBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold flex items-center gap-1 bg-gradient-to-r from-[#f59e0b] to-[#e11d48] text-white border border-[#ffd166]/80 shadow-sm active:scale-95 transition-transform">
+          <span>🎆 Fireworks</span>
         </button>
       </div>
     </section>
@@ -1576,6 +1700,9 @@
           <button id="replayPortalBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-gradient-to-r from-[#1d4ed8] to-[#0ea5e9] text-white text-xs font-extrabold border border-[#ffd166]/80 shadow-md active:scale-95 transition-transform">
             ✨ Replay Midnight Portal
           </button>
+          <button id="treeSavePdfBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold shadow-md active:scale-95 transition-transform">
+            📚 Save Memory Book PDF
+          </button>
         </div>
         <button id="lockAkanshaBtn" type="button" class="hidden px-3.5 py-2 rounded-2xl bg-white/15 text-[#e0f2fe] text-xs font-extrabold border border-white/25 active:scale-95 transition-transform">
           🔒 Lock Vault
@@ -1592,12 +1719,122 @@
       </div>
     </section>
 
-    <!-- 7. VIP REVEAL: AADITYA'S 7-ITEM JOBRO SURPRISE & WAX-SEALED LETTER -->
+    <!-- 7. AKANSHA'S SEQUENTIAL BIRTHDAY JOURNEY (CHAPTERS 01 TO 07) -->
     <section id="vipRevealSection" class="hidden flex-col space-y-6">
+
+      <!-- SEQUENTIAL JOURNEY CHAPTER NAVIGATOR -->
+      <div class="aurora-card rounded-3xl p-4 text-center space-y-2.5">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-[#ffd166] text-[#1f2937] text-[10px] font-extrabold uppercase tracking-wider">
+          Akansha's Birthday Journey 👑
+        </span>
+        <h2 class="font-display text-xl sm:text-2xl text-[#ffd166]">Your Midnight Chapters</h2>
+        <p class="text-[11px] text-[#e0f2fe]/85">Scroll through each chapter in order, or jump directly to any moment below ✨</p>
+        <div class="flex items-center justify-center gap-1.5 flex-wrap pt-1">
+          <a href="#cakeChapterSection" class="journey-pill">01 • Cake 🎂</a>
+          <a href="#jobroSurpriseSection" class="journey-pill">02 • Jobro 🦁</a>
+          <a href="#waxLetterSection" class="journey-pill">03 • Letter 💌</a>
+          <a href="#friendsPhotoWallSection" class="journey-pill">04 • Photos 📸</a>
+          <a href="#selfieBoothSection" class="journey-pill">05 • Selfie 📷</a>
+          <a href="#timeCapsuleSection" class="journey-pill">06 • Capsule ⏳</a>
+          <a href="#memoryBookPdfSection" class="journey-pill">07 • PDF Book 📚</a>
+        </div>
+      </div>
+
+      <!-- CHAPTER 01: INTERACTIVE MIDNIGHT BIRTHDAY CAKE & CANDLES -->
+      <div id="cakeChapterSection" class="aurora-card rounded-3xl p-5 space-y-4 text-center">
+        <div class="space-y-1">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider">
+            Chapter 01 • Make a Wish 🕯️
+          </span>
+          <h2 class="font-display text-2xl text-[#ffd166]">Midnight Birthday Cake 🎂</h2>
+          <p id="cakePromptText" class="text-xs text-[#e0f2fe]/90">
+            Tap each glowing candle or blow into your microphone to extinguish all 5 flames and launch midnight fireworks!
+          </p>
+        </div>
+
+        <!-- Coded Multi Tier Birthday Cake SVG with 5 Interactive Candles -->
+        <div class="relative w-full max-w-[320px] mx-auto select-none">
+          <svg id="birthdayCakeSvg" viewBox="0 0 320 250" class="w-full h-auto block">
+            <defs>
+              <linearGradient id="cakeFrostTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff1f2" />
+                <stop offset="100%" stop-color="#fecdd3" />
+              </linearGradient>
+              <linearGradient id="cakeTier1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fb7185" />
+                <stop offset="100%" stop-color="#be123c" />
+              </linearGradient>
+              <linearGradient id="cakeTier2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f43f5e" />
+                <stop offset="100%" stop-color="#881337" />
+              </linearGradient>
+              <linearGradient id="cakePlate" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b45309" />
+                <stop offset="50%" stop-color="#fef08a" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+              <radialGradient id="flameGrad" cx="50%" cy="65%" r="55%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="45%" stop-color="#fef08a" />
+                <stop offset="100%" stop-color="#f97316" />
+              </radialGradient>
+            </defs>
+
+            <!-- Golden Cake Stand & Glow -->
+            <ellipse cx="160" cy="224" rx="126" ry="16" fill="url(#cakePlate)" stroke="#fffbeb" stroke-width="1.5" />
+            <ellipse cx="160" cy="221" rx="112" ry="11" fill="#fffdf7" opacity="0.28" />
+
+            <!-- Bottom Cake Tier -->
+            <rect x="64" y="154" width="192" height="66" rx="14" fill="url(#cakeTier2)" stroke="#ffd166" stroke-width="2" />
+            <path d="M64 166 Q80 180 96 166 Q112 180 128 166 Q144 180 160 166 Q176 180 192 166 Q208 180 224 166 Q240 180 256 166 L256 154 L64 154 Z" fill="url(#cakeFrostTop)" />
+            <!-- Gold Pearl Dots -->
+            <g fill="#ffd166">
+              <circle cx="88" cy="196" r="3.5" /><circle cx="116" cy="196" r="3.5" /><circle cx="144" cy="196" r="3.5" />
+              <circle cx="176" cy="196" r="3.5" /><circle cx="204" cy="196" r="3.5" /><circle cx="232" cy="196" r="3.5" />
+            </g>
+
+            <!-- Top Cake Tier -->
+            <rect x="94" y="96" width="132" height="58" rx="12" fill="url(#cakeTier1)" stroke="#ffd166" stroke-width="2" />
+            <path d="M94 108 Q108 122 122 108 Q136 122 150 108 Q164 122 178 108 Q192 122 206 108 Q216 120 226 108 L226 96 L94 96 Z" fill="url(#cakeFrostTop)" />
+            <text x="160" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#fef08a" letter-spacing="1.5">AKANSHA</text>
+
+            <!-- 5 Interactive Candles (populated & animated via JS) -->
+            <g id="cakeCandlesGroup"></g>
+          </svg>
+        </div>
+
+        <!-- Mic Blow Volume Indicator -->
+        <div id="micBlowMeterWrap" class="hidden max-w-xs mx-auto space-y-1">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#5eead4]">Blow steadily into your microphone 🌬️</div>
+          <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden border border-[#5eead4]/40">
+            <div id="micBlowBar" class="h-full bg-gradient-to-r from-[#5eead4] to-[#ffd166] transition-all duration-75" style="width: 4%;"></div>
+          </div>
+        </div>
+
+        <!-- Wish Granted Celebration Banner -->
+        <div id="cakeWishCelebration" class="hidden rounded-2xl bg-gradient-to-r from-[#ffd166]/20 via-[#38bdf8]/20 to-[#f43f5e]/20 border border-[#ffd166] p-3.5 space-y-1">
+          <div class="font-display text-xl text-[#ffd166]">✨ Wish Made! Happy Birthday Akansha! ✨</div>
+          <p class="text-xs text-[#e0f2fe]">All 5 candles are out. May every single birthday wish come true 🎀🩷</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <button id="blowMicBtn" type="button" class="px-4 py-2 rounded-xl bg-[#5eead4] text-[#111c48] text-xs font-extrabold shadow-md active:scale-95 transition-transform">
+            🌬️ Blow Out with Mic
+          </button>
+          <button id="blowAllCandlesBtn" type="button" class="px-4 py-2 rounded-xl bg-[#ffd166] text-[#1f2937] text-xs font-extrabold shadow-md active:scale-95 transition-transform">
+            💨 Blow All Candles
+          </button>
+          <button id="relightCandlesBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-extrabold border border-white/25 active:scale-95 transition-transform">
+            🕯️ Relight
+          </button>
+        </div>
+      </div>
+
+      <!-- CHAPTER 02: AADITYA'S 7 ITEM JOBRO SURPRISE -->
       <div id="jobroSurpriseSection" class="aurora-card rounded-3xl p-5 space-y-4">
         <div class="text-center space-y-1">
           <span class="inline-block px-3 py-0.5 rounded-full bg-[#ffd166] text-[#1f2937] text-[10px] font-extrabold uppercase tracking-wider">
-            Limited Edition Keepsake 🦁
+            Chapter 02 • Limited Edition Keepsake 🦁
           </span>
           <h2 class="font-display text-2xl text-[#ffd166]">Aaditya's 7 Item Jobro Surprise</h2>
           <p class="text-xs text-[#e0f2fe]/85">Tap any Polaroid memory to zoom in.</p>
@@ -1605,10 +1842,11 @@
         <div id="jobroPolaroidGrid" class="grid grid-cols-2 gap-3.5"></div>
       </div>
 
+      <!-- CHAPTER 03: WAX SEALED BIRTHDAY LETTER FROM AADITYA -->
       <div id="waxLetterSection" class="ivory-card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex items-start justify-between gap-3 border-b border-rose-200 pb-3">
           <div>
-            <span id="letterEyebrow" class="text-[10px] font-extrabold uppercase tracking-widest text-[#e11d48]">WAX SEALED LETTER</span>
+            <span id="letterEyebrow" class="text-[10px] font-extrabold uppercase tracking-widest text-[#e11d48]">CHAPTER 03 • WAX SEALED LETTER</span>
             <h2 id="letterHeading" class="font-display text-xl sm:text-2xl text-slate-900 leading-snug">A Wax Sealed Birthday Letter from Aaditya</h2>
           </div>
           <button id="toggleLetterSealBtn" type="button" class="hidden px-3.5 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166] shrink-0">
@@ -1625,7 +1863,6 @@
         </div>
 
         <div id="letterUnfoldedState" class="hidden space-y-4">
-          <!-- Custom Letter Banner Image (tries bannerbg.jpg -> bannerbg.png -> letter-banner.jpg -> letter-banner.png) -->
           <div class="w-full rounded-2xl overflow-hidden border-2 border-[#ffd166] shadow-sm">
             <img id="letterBannerImg" src="" alt="Birthday Letter Banner" class="w-full max-h-60 object-cover cursor-pointer block" />
             <div id="letterBannerFallback" class="hidden w-full py-10 px-4 bg-gradient-to-r from-[#059669] via-[#10b981] to-[#047857] text-center">
@@ -1636,6 +1873,154 @@
           <div id="letterBodyContent" class="font-hand text-[24px] leading-[31px] text-slate-800 space-y-3 px-1"></div>
         </div>
       </div>
+
+      <!-- CHAPTER 04: ALL FRIENDS PHOTO WALL -->
+      <div id="friendsPhotoWallSection" class="aurora-card rounded-3xl p-5 space-y-4">
+        <div class="text-center space-y-1">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#5eead4] text-[#111c48] text-[10px] font-extrabold uppercase tracking-wider">
+            Chapter 04 • Shared Memories 📸
+          </span>
+          <h2 class="font-display text-2xl text-[#ffd166]">All Friends Photo Wall</h2>
+          <p id="friendsPhotoWallSub" class="text-xs text-[#e0f2fe]/85">Every photo uploaded by your friends gathered in one Polaroid gallery. Tap any photo to zoom.</p>
+        </div>
+        <div id="friendsPhotoWallGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- CHAPTER 05: BIRTHDAY POLAROID SELFIE BOOTH -->
+      <div id="selfieBoothSection" class="ivory-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="text-center space-y-1">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#db2777] text-white text-[10px] font-extrabold uppercase tracking-wider">
+            Chapter 05 • Instant Keepsake 📷
+          </span>
+          <h2 class="font-display text-2xl text-[#be123c]">Birthday Polaroid Selfie Booth</h2>
+          <p class="text-xs text-slate-600">Snap or upload a Dec 25 selfie, customize your Polaroid frame &amp; stickers, and save it straight to your phone 🎀</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <label class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#be123c] to-[#e11d48] text-white text-xs font-extrabold cursor-pointer shadow-md active:scale-95 transition-transform">
+            📸 Snap or Choose Photo
+            <input id="selfiePhotoInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="selfieClearBtn" type="button" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-100 text-[#be123c] text-xs font-extrabold">Clear Photo</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Polaroid Caption</label>
+            <input id="selfieCaptionInput" type="text" maxlength="46" value="Birthday Midnight Glow ✨" placeholder="Write a caption..." class="w-full rounded-xl bg-white border-2 border-amber-200 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#e11d48]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Frame Style</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-selfie-theme="gold" class="selfie-theme-btn py-2 rounded-xl text-[11px] font-extrabold border-2 border-[#e11d48] bg-amber-50 text-amber-900">Gold</button>
+              <button type="button" data-selfie-theme="rose" class="selfie-theme-btn py-2 rounded-xl text-[11px] font-extrabold border-2 border-slate-200 bg-white text-rose-800">Rose</button>
+              <button type="button" data-selfie-theme="frost" class="selfie-theme-btn py-2 rounded-xl text-[11px] font-extrabold border-2 border-slate-200 bg-white text-sky-900">Frost</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <span class="block text-[11px] font-extrabold uppercase tracking-wider text-[#be123c] text-center">Corner Stickers</span>
+          <div id="selfieStickerRow" class="flex items-center justify-center gap-2 flex-wrap"></div>
+        </div>
+
+        <!-- Live Rendered Polaroid Preview Canvas -->
+        <div class="flex flex-col items-center space-y-3 pt-1">
+          <canvas id="selfiePreviewCanvas" width="760" height="940" class="w-full max-w-[290px] h-auto rounded-2xl shadow-xl border border-amber-300 bg-white"></canvas>
+          <button id="saveSelfiePolaroidBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#059669] to-[#10b981] text-white text-xs font-extrabold border-2 border-[#ffd166] shadow-lg active:scale-95 transition-transform">
+            💾 Download / Share Birthday Polaroid
+          </button>
+        </div>
+      </div>
+
+      <!-- CHAPTER 06: FUTURE BIRTHDAY TIME CAPSULE (2027 / 2030 / 2077) -->
+      <div id="timeCapsuleSection" class="aurora-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="text-center space-y-1">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#f59e0b] text-[#1f2937] text-[10px] font-extrabold uppercase tracking-wider">
+            Chapter 06 • Sealed in Time ⏳
+          </span>
+          <h2 class="font-display text-2xl text-[#ffd166]">Future Birthday Time Capsule</h2>
+          <p class="text-xs text-[#e0f2fe]/85">Write a private note to your future self today. Seal it in the cloud until your chosen future December 25 💌</p>
+        </div>
+
+        <!-- Compose Form (Shown when no capsule sealed yet) -->
+        <form id="timeCapsuleForm" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#ffd166] mb-1">Choose Unlock Date</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-capsule-year="2027" class="capsule-year-btn py-2 rounded-xl text-xs font-extrabold bg-[#ffd166] text-[#1f2937] border-2 border-white">Dec 25, 2027</button>
+              <button type="button" data-capsule-year="2030" class="capsule-year-btn py-2 rounded-xl text-xs font-extrabold bg-white/10 text-white border border-white/25">Dec 25, 2030</button>
+              <button type="button" data-capsule-year="2077" class="capsule-year-btn py-2 rounded-xl text-xs font-extrabold bg-white/10 text-white border border-white/25">Dec 25, 2077</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#ffd166] mb-1">Letter to Future Akansha *</label>
+            <textarea id="timeCapsuleInput" rows="4" maxlength="1600" required placeholder="Dear Future Me, today on my birthday I hope..." class="w-full rounded-2xl bg-[#0f183b] border-2 border-[#ffd166]/55 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#5eead4]"></textarea>
+          </div>
+          <button id="sealTimeCapsuleBtn" type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold shadow-lg active:scale-95 transition-transform">
+            🔒 Seal My Time Capsule in Cloud
+          </button>
+        </form>
+
+        <!-- Sealed State (Shown once Akansha seals her letter) -->
+        <div id="timeCapsuleSealedView" class="hidden rounded-2xl bg-[#0f183b]/95 border-2 border-[#ffd166]/65 p-4 text-center space-y-3">
+          <div class="w-14 h-14 rounded-full mx-auto bg-gradient-to-br from-[#be123c] to-[#881337] border-2 border-[#ffd166] flex items-center justify-center text-2xl shadow-lg">⏳</div>
+          <div class="space-y-1">
+            <h3 id="capsuleSealedHeading" class="font-display text-xl text-[#ffd166]">Time Capsule Sealed</h3>
+            <p id="capsuleCountdownLine" class="text-xs font-extrabold text-[#5eead4]">Unlocks on December 25, 2027</p>
+            <p id="capsuleSealedDateInfo" class="text-[10px] text-[#e0f2fe]/70"></p>
+          </div>
+          <div id="capsuleUnlockedMessageBox" class="hidden rounded-xl bg-[#fffdf7] text-slate-800 p-4 text-left font-hand text-2xl leading-8 whitespace-pre-line border-2 border-[#ffd166]"></div>
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <button id="capsuleEditAgainBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/10 text-[#e0f2fe] text-[11px] font-extrabold border border-white/20">
+              Rewrite Capsule
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTER 07: SAVE FULL MEMORY BOOK (PDF KEEPSAKE) -->
+      <div id="memoryBookPdfSection" class="ivory-card rounded-3xl p-5 sm:p-6 text-center space-y-3.5">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-[#111c48] text-[#ffd166] text-[10px] font-extrabold uppercase tracking-wider">
+          Chapter 07 • Forever Offline Archive 📚
+        </span>
+        <h2 class="font-display text-2xl text-[#111c48]">Save Full Birthday Memory Book</h2>
+        <p class="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
+          Compiles Aaditya's Birthday Letter, every friend's wish, uploaded photos, wax seals, your applied stamps, and the Yearbook Credits page into one clean printable PDF keepsake 💾
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <button id="exportFullPdfBookBtn" type="button" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#be123c] to-[#e11d48] text-white text-xs sm:text-sm font-extrabold border-2 border-[#ffd166] shadow-lg active:scale-95 transition-transform">
+            📚 Save Full Memory Book (PDF Keepsake)
+          </button>
+          <button id="jumpToYearbookBtn" type="button" class="px-4 py-3 rounded-2xl bg-[#111c48] text-[#ffd166] text-xs font-extrabold border border-[#ffd166]/60 active:scale-95 transition-transform">
+            📖 Open Yearbook Credits
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOATING WISH LANTERNS RELEASE CARD (PUBLIC + VIP) -->
+    <section id="floatingLanternsSection" class="aurora-card rounded-3xl p-5 space-y-3.5">
+      <div class="text-center space-y-1">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-[#f59e0b] text-[#1f2937] text-[10px] font-extrabold uppercase tracking-wider">
+          Midnight Sky Wishes 🏮
+        </span>
+        <h2 class="font-display text-2xl text-[#ffd166]">Floating Wish Lanterns</h2>
+        <p class="text-xs text-[#e0f2fe]/85">Release a glowing golden sky lantern with a quick one line wish that drifts gently across the night sky ✨</p>
+      </div>
+
+      <form id="lanternForm" class="space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="lanternNameInput" type="text" required maxlength="24" placeholder="Your Name" class="rounded-xl bg-[#0f183b] border border-[#ffd166]/50 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-[#5eead4]" />
+          <input id="lanternWishInput" type="text" required maxlength="72" placeholder="One line wish for Akansha..." class="sm:col-span-2 rounded-xl bg-[#0f183b] border border-[#ffd166]/50 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-[#5eead4]" />
+        </div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span id="lanternCountNote" class="text-[11px] font-bold text-[#5eead4]">0 sky lanterns released so far 🏮</span>
+          <button id="releaseLanternBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f59e0b] to-[#ea580c] text-white text-xs font-extrabold border border-[#fef08a] shadow-md active:scale-95 transition-transform">
+            🏮 Release Sky Lantern
+          </button>
+        </div>
+      </form>
     </section>
 
     <!-- 8. ISOLATED FRIEND STUDIO (TRANSPARENT PNG ORNAMENTS + WAX SEAL + 1 MB GAUGE) -->
@@ -1877,14 +2262,24 @@
        MODAL 2: AKANSHA'S 3D PAGE-FLIPPING NOTEBOOK + STAMP & SHARE KIT
        ===================================================================== -->
   <div id="notebookModal" class="hidden modal-backdrop z-50 flex flex-col items-center justify-start p-3 sm:p-5">
-    <div class="w-full max-w-lg flex items-center justify-between mb-2 px-1 mt-1 shrink-0">
-      <div>
-        <span class="text-xs font-extrabold text-[#ffd166] block">Akansha's Birthday Notebook 🎀</span>
-        <span class="text-[10px] text-[#e0f2fe]/85">Scroll inside page to read &amp; view photo • Swipe or tap Prev/Next to flip</span>
+    <div class="w-full max-w-lg space-y-1.5 mb-2 px-1 mt-1 shrink-0">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-extrabold text-[#ffd166] block">Akansha's Birthday Notebook 🎀</span>
+          <span class="text-[10px] text-[#e0f2fe]/85">Scroll inside page to read &amp; view photo • Swipe or tap Prev/Next to flip</span>
+        </div>
+        <button id="closeNotebookBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166] shrink-0">
+          Close
+        </button>
       </div>
-      <button id="closeNotebookBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166] shrink-0">
-        Close
-      </button>
+      <!-- Notebook Reading Progress Tracker -->
+      <div class="flex items-center gap-2 bg-[#0f183b]/85 border border-[#ffd166]/35 rounded-xl px-2.5 py-1.5">
+        <span id="nbReadProgressLabel" class="text-[10px] font-extrabold text-[#5eead4] shrink-0">Read 0 of 0 wishes</span>
+        <div class="flex-1 h-1.5 rounded-full bg-white/15 overflow-hidden">
+          <div id="nbReadProgressBar" class="h-full bg-gradient-to-r from-[#5eead4] to-[#ffd166] transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <button id="nbGoCreditsBtn" type="button" class="text-[9px] font-extrabold text-[#ffd166] underline shrink-0">Yearbook ✨</button>
+      </div>
     </div>
 
     <!-- 3D Flipping Notebook Stage -->
@@ -2614,6 +3009,18 @@
       portalTrackIdx: 0,
       portalShownThisSession: false,
       stampKitVisible: true,
+      readWishIds: (() => {
+        try { return new Set(JSON.parse(localStorage.getItem("akansha_read_wishes_v1") || "[]")); }
+        catch { return new Set(); }
+      })(),
+      lanterns: [],
+      cakeLit: [true, true, true, true, true],
+      cakeBlowCelebrated: false,
+      selfieImage: null,
+      selfieTheme: "gold",
+      selfieStickers: ["👑", "✨"],
+      capsuleYear: 2027,
+      timeCapsuleDoc: null,
       wishes: [],
       treePageIdx: 0,
       showAllOrnamentsWall: false,
@@ -2788,6 +3195,7 @@
             }
           } catch {}
           renderTree();
+          renderFriendsPhotoWall();
           renderMasterModeration();
           if (!document.getElementById("notebookModal").classList.contains("hidden")) {
             renderNotebookPage();
@@ -2822,6 +3230,42 @@
           }
         },
         (err) => console.warn("Mixtape sync warning:", err)
+      );
+
+      // Live Sync: Floating Wish Lanterns
+      onSnapshot(
+        collection(db, "lanterns"),
+        (snap) => {
+          const items = [];
+          snap.forEach((ds) => {
+            const d = ds.data() || {};
+            items.push({ id: ds.id, name: d.name || "Friend", wish: d.wish || "", createdAt: d.createdAt || 0 });
+          });
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          const prevCount = state.lanterns.length;
+          state.lanterns = items;
+          const noteEl = document.getElementById("lanternCountNote");
+          if (noteEl) {
+            noteEl.textContent = items.length === 1
+              ? "1 sky lantern released so far 🏮"
+              : `${items.length} sky lanterns released so far 🏮`;
+          }
+          // Launch newly arrived lantern immediately
+          if (prevCount > 0 && items.length > prevCount && items[0]) {
+            spawnSkyLanternNode(items[0]);
+          }
+        },
+        (err) => console.warn("Lanterns sync warning:", err)
+      );
+
+      // Live Sync: Akansha's Future Birthday Time Capsule
+      onSnapshot(
+        doc(db, "config", "timecapsule"),
+        (docSnap) => {
+          state.timeCapsuleDoc = docSnap.exists() ? docSnap.data() : null;
+          renderTimeCapsuleUI();
+        },
+        (err) => console.warn("Time capsule sync warning:", err)
       );
     }
 
@@ -3058,6 +3502,31 @@
             osc.start(t0);
             osc.stop(t0 + 1.15);
           });
+        } catch { /* waiting for gesture */ }
+      },
+
+      playFireworkPop() {
+        try {
+          this.ensureCtx();
+          const now = this.ctx.currentTime;
+          const len = Math.floor(this.ctx.sampleRate * 0.24);
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.24));
+          }
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = 520 + Math.random() * 480;
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.004, now + 0.24);
+          src.connect(bp);
+          bp.connect(gain);
+          gain.connect(this.masterGain);
+          src.start(now);
         } catch { /* waiting for gesture */ }
       },
 
@@ -4950,6 +5419,69 @@
       }
     }
 
+    function markWishAsRead(wish) {
+      if (!wish || !wish.id) return;
+      if (!state.readWishIds.has(wish.id)) {
+        state.readWishIds.add(wish.id);
+        try { localStorage.setItem("akansha_read_wishes_v1", JSON.stringify(Array.from(state.readWishIds))); } catch {}
+      }
+    }
+
+    function updateNotebookProgressUI() {
+      const total = state.wishes.length;
+      const validIds = new Set(state.wishes.map((w) => w.id));
+      let readCount = 0;
+      state.readWishIds.forEach((id) => { if (validIds.has(id)) readCount++; });
+      const pct = total ? Math.min(100, Math.round((readCount / total) * 100)) : 0;
+      const lbl = document.getElementById("nbReadProgressLabel");
+      const bar = document.getElementById("nbReadProgressBar");
+      if (lbl) lbl.textContent = total ? `Read ${readCount} of ${total} wishes (${pct}%)` : "No wishes yet";
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function buildYearbookCreditsPageHtml() {
+      const total = state.wishes.length;
+      const badges = state.wishes.map((w) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 border border-amber-300 text-xs font-extrabold text-slate-800 shadow-sm">
+          <span>${escapeHtml(w.waxSeal || w.ornamentEmoji || "🎀")}</span>
+          <span>${escapeHtml(w.name)}</span>
+        </span>
+      `).join("");
+
+      return `
+        <div class="relative min-h-full flex flex-col justify-between space-y-4 pb-4 text-center">
+          <div class="space-y-1.5 border-b-2 border-amber-300 pb-3">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-[#be123c] text-white text-[10px] font-extrabold uppercase tracking-widest">
+              Birthday Yearbook Credits ✨
+            </span>
+            <h3 class="font-display text-2xl text-[#be123c]">Everyone Who Celebrated You</h3>
+            <p class="text-[11px] font-bold text-slate-600">
+              ${total} ${total === 1 ? "friend" : "friends"} hung ornaments &amp; birthday wishes for Akansha • December 25, 2026
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2 py-2">
+            ${badges || '<span class="text-xs text-slate-500">Signatures will appear here as ornaments are hung.</span>'}
+          </div>
+
+          <div class="pt-2 space-y-2 border-t border-rose-200">
+            <button type="button" class="nb-yearbook-pdf-btn px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#be123c] to-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166] shadow-md active:scale-95 transition-transform">
+              📚 Save Full Memory Book (PDF Keepsake)
+            </button>
+            <p class="font-hand text-xl text-slate-700">With love from your Jobro &amp; everyone 🦁🩷</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function getNotebookTotalPages() {
+      return state.wishes.length > 0 ? state.wishes.length + 1 : 0;
+    }
+
+    function isCreditsPageIndex(idx) {
+      return state.wishes.length > 0 && idx === state.wishes.length;
+    }
+
     function buildNotebookPageHtml(w, animateLastStamp = false) {
       if (!w) {
         return `<div class="h-full flex flex-col items-center justify-center text-center p-4 space-y-2"><p class="font-display text-lg text-[#e11d48]">Notebook Ready 🎀</p><p class="text-xs text-slate-600">Wishes from friends will appear here as soon as ornaments are hung on the tree.</p></div>`;
@@ -4997,10 +5529,18 @@
       `;
     }
 
+    function buildNotebookSlotHtml(slotIdx, animateLastStamp = false) {
+      if (isCreditsPageIndex(slotIdx)) return buildYearbookCreditsPageHtml();
+      return buildNotebookPageHtml(state.wishes[slotIdx], animateLastStamp);
+    }
+
     let isNotebookFlipping = false;
 
     function renderNotebookPage(animateLastStamp = false) {
-      const list = state.wishes;
+      const totalPages = getNotebookTotalPages();
+      if (state.currentPageIdx >= totalPages && totalPages > 0) {
+        state.currentPageIdx = totalPages - 1;
+      }
       const idx = state.currentPageIdx;
       const front = document.getElementById("notebookFrontFace");
       const under = document.getElementById("notebookUnderPage");
@@ -5008,18 +5548,25 @@
       const curlShadow = document.getElementById("notebookCurlShadow");
       const peelBtn = document.getElementById("pageCornerPeelBtn");
 
+      if (!isCreditsPageIndex(idx) && state.wishes[idx]) {
+        markWishAsRead(state.wishes[idx]);
+      }
+      updateNotebookProgressUI();
+
       topSheet.classList.remove("is-turning");
       topSheet.style.transition = "none";
       topSheet.style.transform = "rotateY(0deg)";
       if (curlShadow) curlShadow.style.opacity = "0";
-      if (peelBtn) peelBtn.classList.toggle("hidden", idx >= list.length - 1);
+      if (peelBtn) peelBtn.classList.toggle("hidden", idx >= totalPages - 1);
 
-      front.innerHTML = buildNotebookPageHtml(list[idx], animateLastStamp);
-      under.innerHTML = idx + 1 < list.length
-        ? buildNotebookPageHtml(list[idx + 1], false)
-        : '<div class="h-full flex items-center justify-center font-display text-rose-300">End of Notebook 🎀</div>';
+      front.innerHTML = totalPages ? buildNotebookSlotHtml(idx, animateLastStamp) : buildNotebookPageHtml(null, false);
+      under.innerHTML = idx + 1 < totalPages
+        ? buildNotebookSlotHtml(idx + 1, false)
+        : '<div class="h-full flex items-center justify-center font-display text-rose-300">End of Yearbook 🎀</div>';
 
-      document.getElementById("pageNumberLabel").textContent = list.length ? `Page ${idx + 1} of ${list.length}` : "Page 0 of 0";
+      document.getElementById("pageNumberLabel").textContent = !totalPages
+        ? "Page 0 of 0"
+        : (isCreditsPageIndex(idx) ? `Yearbook Credits • Page ${idx + 1} of ${totalPages}` : `Page ${idx + 1} of ${totalPages}`);
 
       front.querySelectorAll(".nb-photo").forEach((img) => {
         img.addEventListener("click", (e) => {
@@ -5027,10 +5574,16 @@
           openLightbox(img.dataset.src, img.dataset.cap);
         });
       });
+      front.querySelectorAll(".nb-yearbook-pdf-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          exportFullMemoryBookPdf();
+        });
+      });
     }
 
     function flipNotebookPage(dir) {
-      const total = state.wishes.length;
+      const total = getNotebookTotalPages();
       if (isNotebookFlipping || total <= 1) return;
       const topSheet = document.getElementById("notebookTopPage");
       const under = document.getElementById("notebookUnderPage");
@@ -5039,7 +5592,7 @@
 
       if (dir === "next" && state.currentPageIdx < total - 1) {
         isNotebookFlipping = true;
-        under.innerHTML = buildNotebookPageHtml(state.wishes[state.currentPageIdx + 1], false);
+        under.innerHTML = buildNotebookSlotHtml(state.currentPageIdx + 1, false);
         topSheet.classList.add("is-turning");
         if (curlShadow) curlShadow.style.opacity = "0.85";
         audioEngine.playPageTurn();
@@ -5056,10 +5609,10 @@
         }, 600);
       } else if (dir === "prev" && state.currentPageIdx > 0) {
         isNotebookFlipping = true;
-        const currentHtml = buildNotebookPageHtml(state.wishes[state.currentPageIdx], false);
+        const currentHtml = buildNotebookSlotHtml(state.currentPageIdx, false);
         state.currentPageIdx--;
         under.innerHTML = currentHtml;
-        front.innerHTML = buildNotebookPageHtml(state.wishes[state.currentPageIdx], false);
+        front.innerHTML = buildNotebookSlotHtml(state.currentPageIdx, false);
         topSheet.classList.add("is-turning");
         topSheet.style.transition = "none";
         topSheet.style.transform = "rotateY(-180deg)";
@@ -5488,6 +6041,582 @@
     }
 
     /* ---------------------------------------------------------------------
+       10B. MIDNIGHT FIREWORKS, FLOATING LANTERNS & SEQUENTIAL VIP CHAPTERS
+       --------------------------------------------------------------------- */
+    // --- A. MIDNIGHT FIREWORKS ENGINE (Zero CPU when idle) ---
+    const fireworksEngine = {
+      rafId: null,
+      rockets: [],
+      sparks: [],
+      running: false,
+
+      launchShow(burstCount = 5) {
+        const canvas = document.getElementById("fireworksCanvas");
+        if (!canvas) return;
+        canvas.classList.remove("hidden");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const w = canvas.width, h = canvas.height;
+        const palettes = [
+          ["#ffd166", "#fef08a", "#ffffff"],
+          ["#fb7185", "#f43f5e", "#fde68a"],
+          ["#38bdf8", "#5eead4", "#e0f2fe"],
+          ["#c084fc", "#f472b6", "#fef08a"]
+        ];
+
+        for (let i = 0; i < burstCount; i++) {
+          setTimeout(() => {
+            const tx = w * (0.16 + Math.random() * 0.68);
+            const ty = h * (0.14 + Math.random() * 0.34);
+            this.rockets.push({
+              x: tx + (Math.random() - 0.5) * 60,
+              y: h + 10,
+              tx, ty,
+              t: 0,
+              speed: 0.045 + Math.random() * 0.02,
+              colors: palettes[i % palettes.length]
+            });
+            if (!this.running) this.startLoop();
+          }, i * 320);
+        }
+      },
+
+      explode(x, y, colors) {
+        audioEngine.playFireworkPop();
+        const count = 34;
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+          const spd = 1.8 + Math.random() * 4.8;
+          this.sparks.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            color: colors[i % colors.length],
+            size: 2 + Math.random() * 2.5,
+            life: 1
+          });
+        }
+      },
+
+      startLoop() {
+        const canvas = document.getElementById("fireworksCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        this.running = true;
+
+        const frame = () => {
+          if (!this.running) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          this.rockets = this.rockets.filter((r) => {
+            r.t += r.speed;
+            const cx = r.x + (r.tx - r.x) * r.t;
+            const cy = r.y + (r.ty - r.y) * r.t;
+            ctx.fillStyle = "#fffbeb";
+            ctx.beginPath();
+            ctx.arc(cx, cy, 2.8, 0, Math.PI * 2);
+            ctx.fill();
+            if (r.t >= 1) {
+              this.explode(r.tx, r.ty, r.colors);
+              return false;
+            }
+            return true;
+          });
+
+          this.sparks = this.sparks.filter((s) => {
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += 0.06;
+            s.vx *= 0.98;
+            s.life -= 0.019;
+            if (s.life > 0) {
+              ctx.globalAlpha = s.life;
+              ctx.fillStyle = s.color;
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.globalAlpha = 1;
+            }
+            return s.life > 0;
+          });
+
+          if (!this.rockets.length && !this.sparks.length) {
+            this.running = false;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas.classList.add("hidden");
+            return;
+          }
+          this.rafId = requestAnimationFrame(frame);
+        };
+        this.rafId = requestAnimationFrame(frame);
+      }
+    };
+
+    // --- B. FLOATING WISH LANTERNS ENGINE ---
+    let lanternSpawnCursor = 0;
+    function spawnSkyLanternNode(item) {
+      const layer = document.getElementById("skyLanternsLayer");
+      if (!layer || !item) return;
+      if (layer.children.length >= 9) return;
+      const el = document.createElement("div");
+      el.className = "sky-lantern-item";
+      const leftPct = 8 + Math.random() * 82;
+      const dur = 19 + Math.random() * 11;
+      el.style.left = `${leftPct}%`;
+      el.style.setProperty("--ldur", `${dur.toFixed(1)}s`);
+      el.innerHTML = `
+        <div class="sky-lantern-body"><div class="sky-lantern-flame"></div></div>
+        <div class="sky-lantern-tag">${escapeHtml(item.name)}: ${escapeHtml(item.wish)}</div>
+      `;
+      el.addEventListener("click", () => {
+        showToast(`🏮 ${item.name}: "${item.wish}"`);
+      });
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), dur * 1000 + 250);
+    }
+
+    function startAmbientSkyLanterns() {
+      setInterval(() => {
+        if (document.hidden || isAnyModalOpen() || !state.lanterns.length) return;
+        const item = state.lanterns[lanternSpawnCursor % state.lanterns.length];
+        lanternSpawnCursor++;
+        spawnSkyLanternNode(item);
+      }, 4600);
+    }
+
+    // --- C. CHAPTER 01: INTERACTIVE BIRTHDAY CAKE & MIC BLOW ---
+    let micBlowStream = null;
+    let micBlowRaf = null;
+
+    function stopMicBlowListener() {
+      if (micBlowRaf) cancelAnimationFrame(micBlowRaf);
+      micBlowRaf = null;
+      if (micBlowStream) {
+        micBlowStream.getTracks().forEach((t) => t.stop());
+        micBlowStream = null;
+      }
+      document.getElementById("micBlowMeterWrap")?.classList.add("hidden");
+      const btn = document.getElementById("blowMicBtn");
+      if (btn) btn.textContent = "🌬️ Blow Out with Mic";
+    }
+
+    function renderBirthdayCake() {
+      const group = document.getElementById("cakeCandlesGroup");
+      if (!group) return;
+      const xs = [114, 137, 160, 183, 206];
+      const stripes = ["#38bdf8", "#facc15", "#a78bfa", "#34d399", "#fb7185"];
+      group.innerHTML = xs.map((cx, i) => {
+        const lit = state.cakeLit[i];
+        return `
+          <g class="cake-candle-btn" data-candle-idx="${i}">
+            <rect x="${cx - 10}" y="42" width="20" height="58" fill="transparent" />
+            <rect x="${cx - 4.5}" y="60" width="9" height="36" rx="2.5" fill="#fffdf7" stroke="${stripes[i]}" stroke-width="1.6" />
+            <line x1="${cx - 4}" y1="68" x2="${cx + 4}" y2="73" stroke="${stripes[i]}" stroke-width="2" />
+            <line x1="${cx - 4}" y1="80" x2="${cx + 4}" y2="85" stroke="${stripes[i]}" stroke-width="2" />
+            <line x1="${cx}" y1="56" x2="${cx}" y2="60" stroke="#1e293b" stroke-width="1.6" />
+            ${lit ? `
+              <g class="cake-candle-flame" style="animation-delay:${i * 0.11}s;">
+                <ellipse cx="${cx}" cy="46" rx="9" ry="12" fill="#fde047" opacity="0.28" />
+                <path d="M${cx} 35 Q${cx + 6.5} 45 ${cx} 56 Q${cx - 6.5} 45 ${cx} 35 Z" fill="url(#flameGrad)" />
+              </g>
+            ` : `
+              <circle cx="${cx}" cy="50" r="3.5" fill="#cbd5e1" class="candle-smoke-puff" />
+            `}
+          </g>
+        `;
+      }).join("");
+
+      group.querySelectorAll(".cake-candle-btn").forEach((el) => {
+        el.addEventListener("click", () => {
+          const idx = Number(el.dataset.candleIdx);
+          if (state.cakeLit[idx]) extinguishCandle(idx);
+        });
+      });
+
+      const allOut = state.cakeLit.every((v) => !v);
+      document.getElementById("cakeWishCelebration")?.classList.toggle("hidden", !allOut);
+      if (allOut && !state.cakeBlowCelebrated) {
+        state.cakeBlowCelebrated = true;
+        stopMicBlowListener();
+        audioEngine.playTreeLightCascade();
+        fireworksEngine.launchShow(6);
+        showToast("🎂 All 5 candles out! Happy Birthday Akansha! 🎆");
+      }
+    }
+
+    function extinguishCandle(idx) {
+      if (!state.cakeLit[idx]) return;
+      state.cakeLit[idx] = false;
+      audioEngine.playKeyLockClick();
+      renderBirthdayCake();
+    }
+
+    async function toggleMicBlowMode() {
+      if (micBlowStream) {
+        stopMicBlowListener();
+        return;
+      }
+      if (state.cakeLit.every((v) => !v)) {
+        state.cakeLit = [true, true, true, true, true];
+        state.cakeBlowCelebrated = false;
+        renderBirthdayCake();
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        micBlowStream = stream;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AC();
+        const src = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        document.getElementById("micBlowMeterWrap")?.classList.remove("hidden");
+        const btn = document.getElementById("blowMicBtn");
+        if (btn) btn.textContent = "⏹ Stop Mic";
+        let lastBlowTs = 0;
+
+        const sample = () => {
+          if (!micBlowStream) { ctx.close().catch(() => {}); return; }
+          analyser.getByteFrequencyData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) sum += data[i];
+          const avg = sum / data.length;
+          const pct = Math.min(100, Math.round((avg / 68) * 100));
+          const bar = document.getElementById("micBlowBar");
+          if (bar) bar.style.width = `${Math.max(4, pct)}%`;
+
+          const now = performance.now();
+          if (avg > 34 && now - lastBlowTs > 300) {
+            lastBlowTs = now;
+            const litIdx = state.cakeLit.findIndex((v) => v);
+            if (litIdx !== -1) extinguishCandle(litIdx);
+          }
+          if (state.cakeLit.every((v) => !v)) {
+            ctx.close().catch(() => {});
+            stopMicBlowListener();
+            return;
+          }
+          micBlowRaf = requestAnimationFrame(sample);
+        };
+        micBlowRaf = requestAnimationFrame(sample);
+      } catch {
+        showToast("Mic access unavailable, tap each candle or tap Blow All Candles 🕯️");
+      }
+    }
+
+    // --- D. CHAPTER 04: ALL FRIENDS PHOTO WALL ---
+    function renderFriendsPhotoWall() {
+      const grid = document.getElementById("friendsPhotoWallGrid");
+      const sub = document.getElementById("friendsPhotoWallSub");
+      if (!grid) return;
+      const photoWishes = state.wishes.filter((w) => Boolean(w.photoData));
+      grid.innerHTML = "";
+      if (!photoWishes.length) {
+        if (sub) sub.textContent = "Photos uploaded by your friends will automatically appear here as a Polaroid gallery.";
+        grid.innerHTML = '<div class="col-span-2 sm:col-span-3 text-center py-6 text-xs text-[#e0f2fe]/70">No friend photos uploaded yet 📸</div>';
+        return;
+      }
+      if (sub) sub.textContent = `${photoWishes.length} shared ${photoWishes.length === 1 ? "photo" : "photos"} from your friends. Tap any Polaroid to view full size.`;
+      const tilts = [-2.2, 2.0, -1.6, 2.4, -1.8, 1.5];
+      photoWishes.forEach((w, i) => {
+        const card = document.createElement("div");
+        card.className = "polaroid-card cursor-pointer";
+        card.style.transform = `rotate(${tilts[i % tilts.length]}deg)`;
+        card.innerHTML = `
+          <img src="${w.photoData}" alt="Photo from ${escapeHtml(w.name)}" class="w-full h-32 sm:h-36 object-cover rounded-sm" />
+          <div class="mt-2 px-0.5 flex items-center justify-between gap-1">
+            <span class="font-hand text-base font-bold text-slate-800 truncate">${escapeHtml(w.name)}</span>
+            <span class="text-xs shrink-0">${escapeHtml(w.waxSeal || "🎀")}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => openLightbox(w.photoData, `Memory from ${w.name}`));
+        grid.appendChild(card);
+      });
+    }
+
+    // --- E. CHAPTER 05: BIRTHDAY POLAROID SELFIE BOOTH ---
+    const SELFIE_STICKER_CHOICES = ["👑", "🎀", "✨", "🐺", "🩷", "🎂"];
+
+    function renderSelfieStickerBar() {
+      const row = document.getElementById("selfieStickerRow");
+      if (!row) return;
+      row.innerHTML = "";
+      SELFIE_STICKER_CHOICES.forEach((em) => {
+        const active = state.selfieStickers.includes(em);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-3 py-1.5 rounded-xl text-base border-2 transition-all active:scale-95 ${active ? "border-[#e11d48] bg-rose-50 scale-105 shadow-sm" : "border-slate-200 bg-white opacity-70"}`;
+        btn.textContent = em;
+        btn.addEventListener("click", () => {
+          if (state.selfieStickers.includes(em)) {
+            state.selfieStickers = state.selfieStickers.filter((s) => s !== em);
+          } else {
+            state.selfieStickers = [...state.selfieStickers.slice(-3), em];
+          }
+          renderSelfieStickerBar();
+          drawSelfiePolaroidCanvas();
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    function drawSelfiePolaroidCanvas() {
+      const canvas = document.getElementById("selfiePreviewCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const themes = {
+        gold: { bg: "#fffdf7", border: "#ffd166", text: "#1f2937", accent: "#b45309", photoBg: "#14245e" },
+        rose: { bg: "#fff1f2", border: "#fb7185", text: "#881337", accent: "#be123c", photoBg: "#4c0519" },
+        frost: { bg: "#f0f9ff", border: "#38bdf8", text: "#0c4a6e", accent: "#0284c7", photoBg: "#0c1e3e" }
+      };
+      const th = themes[state.selfieTheme] || themes.gold;
+
+      ctx.fillStyle = th.bg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = th.border;
+      ctx.lineWidth = 14;
+      ctx.strokeRect(7, 7, W - 14, H - 14);
+
+      // Photo Window
+      const px = 48, py = 54, pw = W - 96, ph = 640;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(px, py, pw, ph, 14);
+      ctx.clip();
+      ctx.fillStyle = th.photoBg;
+      ctx.fillRect(px, py, pw, ph);
+
+      if (state.selfieImage) {
+        const im = state.selfieImage;
+        const sc = Math.max(pw / im.width, ph / im.height);
+        const dw = im.width * sc, dh = im.height * sc;
+        ctx.drawImage(im, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
+      } else {
+        ctx.fillStyle = "#e0f2fe";
+        ctx.font = "bold 28px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Tap Snap or Choose Photo Above 📸", W / 2, py + ph / 2 - 12);
+        ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = "#ffd166";
+        ctx.fillText("Your Dec 25 Polaroid appears here ✨", W / 2, py + ph / 2 + 28);
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = th.border;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(px, py, pw, ph, 14);
+      ctx.stroke();
+
+      // Corner Stickers
+      const cornerCoords = [
+        [px + 26, py + 26],
+        [px + pw - 26, py + 26],
+        [px + 26, py + ph - 26],
+        [px + pw - 26, py + ph - 26]
+      ];
+      ctx.font = "54px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      state.selfieStickers.slice(0, 4).forEach((st, idx) => {
+        const [sx, sy] = cornerCoords[idx];
+        ctx.fillText(st, sx, sy);
+      });
+
+      // Polaroid Caption & Date Stamp
+      const caption = (document.getElementById("selfieCaptionInput")?.value || "Birthday Midnight Glow ✨").trim();
+      ctx.fillStyle = th.text;
+      ctx.font = "bold 44px 'Caveat', Georgia, cursive";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(caption, W / 2, 778);
+
+      ctx.fillStyle = th.accent;
+      ctx.font = "800 22px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("DEC 25, 2026 • AKANSHA THE ALPHA", W / 2, 845);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "700 16px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("Birthday Keepsake Polaroid 🎀", W / 2, 888);
+    }
+
+    function saveSelfiePolaroid() {
+      drawSelfiePolaroidCanvas();
+      const canvas = document.getElementById("selfiePreviewCanvas");
+      if (!canvas) return;
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const fileName = "Akansha-Birthday-Polaroid-2026.png";
+        const file = new File([blob], fileName, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ title: "Akansha Birthday Polaroid 2026", files: [file] });
+            showToast("Birthday Polaroid shared! 📷");
+            return;
+          } catch {}
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = fileName;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        showToast("Birthday Polaroid saved to your device! 📷✨");
+      }, "image/png");
+    }
+
+    // --- F. CHAPTER 06: FUTURE BIRTHDAY TIME CAPSULE (2027 / 2030 / 2077) ---
+    function renderTimeCapsuleUI() {
+      const formEl = document.getElementById("timeCapsuleForm");
+      const sealedEl = document.getElementById("timeCapsuleSealedView");
+      if (!formEl || !sealedEl) return;
+
+      const cap = state.timeCapsuleDoc;
+      if (!cap || !cap.message) {
+        formEl.classList.remove("hidden");
+        sealedEl.classList.add("hidden");
+        return;
+      }
+
+      formEl.classList.add("hidden");
+      sealedEl.classList.remove("hidden");
+      const unlockTs = cap.unlockTimestamp || new Date(`${cap.unlockYear || 2027}-12-25T00:00:00+05:30`).getTime();
+      const isDue = Date.now() >= unlockTs;
+      const yr = cap.unlockYear || 2027;
+
+      document.getElementById("capsuleSealedHeading").textContent = isDue
+        ? `Time Capsule Unlocked (Dec 25, ${yr}) ✨`
+        : `Time Capsule Sealed Until Dec 25, ${yr}`;
+
+      const daysLeft = Math.max(0, Math.ceil((unlockTs - Date.now()) / 86400000));
+      document.getElementById("capsuleCountdownLine").textContent = isDue
+        ? "Your letter from December 25, 2026 is now open!"
+        : `${daysLeft.toLocaleString()} days remaining until December 25, ${yr} 🔒`;
+
+      const sealedOn = cap.sealedAt ? new Date(cap.sealedAt).toLocaleDateString() : "Dec 25, 2026";
+      document.getElementById("capsuleSealedDateInfo").textContent = `Sealed privately in cloud on ${sealedOn}`;
+
+      const msgBox = document.getElementById("capsuleUnlockedMessageBox");
+      if (msgBox) {
+        msgBox.classList.toggle("hidden", !isDue);
+        if (isDue) msgBox.textContent = cap.message;
+      }
+    }
+
+    // --- G. CHAPTER 07: SAVE FULL MEMORY BOOK (PRINTABLE PDF KEEPSAKE) ---
+    function exportFullMemoryBookPdf() {
+      const wishesHtml = state.wishes.map((w, idx) => {
+        const stampsMarkup = (w.akanshaStamps || []).map((st) => {
+          if (st.kind === "art") {
+            const art = getArtisanStamp(st.artId);
+            return `<span style="display:inline-block;width:44px;height:44px;vertical-align:middle;margin:2px;">${art.svg}</span>`;
+          }
+          if (st.kind === "emoji") {
+            return `<span style="font-size:22px;margin:0 4px;">${escapeHtml(st.text)}</span>`;
+          }
+          return `<span style="display:inline-block;border:1.5px solid ${escapeHtml(st.color || "#be123c")};color:${escapeHtml(st.color || "#be123c")};border-radius:8px;padding:2px 8px;font-size:10px;font-weight:800;margin:2px;">✦ ${escapeHtml(st.text)} ✦</span>`;
+        }).join("");
+
+        return `
+          <article class="wish-card">
+            <div class="wish-head">
+              <div>
+                <div class="wish-num">Wish ${String(idx + 1).padStart(2, "0")}</div>
+                <h3>${escapeHtml(w.name)}</h3>
+              </div>
+              <div class="seal-pill" style="background:${escapeHtml(w.waxColor || "#be123c")};">${escapeHtml(w.waxSeal || "🎀")}</div>
+            </div>
+            <p class="wish-body">${escapeHtml(w.message)}</p>
+            ${w.photoData ? `<div class="wish-photo-wrap"><img src="${w.photoData}" alt="Photo from ${escapeHtml(w.name)}" /></div>` : ""}
+            ${stampsMarkup ? `<div class="stamps-bar"><div class="stamps-lbl">Akansha's Stamps</div><div>${stampsMarkup}</div></div>` : ""}
+          </article>
+        `;
+      }).join("");
+
+      const creditsBadges = state.wishes.map((w) => `<span class="credit-pill">${escapeHtml(w.waxSeal || "🎀")} ${escapeHtml(w.name)}</span>`).join("");
+
+      const docHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Akansha Birthday Memory Book 2026</title>
+<style>
+  body { font-family: Georgia, serif; background: #fffdf7; color: #1f2937; margin: 0; padding: 24px; }
+  .print-bar { position: sticky; top: 0; background: #14245e; color: #ffd166; padding: 12px 16px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; font-family: sans-serif; }
+  .print-bar button { background: #ffd166; color: #1f2937; border: none; padding: 8px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+  .cover { text-align: center; padding: 38px 20px; border: 3px double #d97706; border-radius: 22px; background: linear-gradient(180deg, #fffdf7 0%, #fff7e6 100%); margin-bottom: 28px; }
+  .cover h1 { color: #be123c; font-size: 32px; margin: 8px 0; }
+  .cover p { color: #475569; font-family: sans-serif; font-size: 13px; margin: 4px 0; }
+  .letter-box, .wish-card, .credits-box { border: 1.5px solid #f59e0b; border-radius: 16px; padding: 20px; margin-bottom: 18px; background: #ffffff; page-break-inside: avoid; }
+  .wish-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #fecdd3; padding-bottom: 10px; margin-bottom: 12px; }
+  .wish-num { font-family: sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #059669; font-weight: 800; }
+  .wish-head h3 { margin: 2px 0 0; font-size: 20px; color: #be123c; }
+  .seal-pill { width: 38px; height: 38px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; border: 2px solid #ffd166; }
+  .wish-body { font-size: 16px; line-height: 1.65; white-space: pre-line; margin: 0; }
+  .wish-photo-wrap { margin-top: 14px; text-align: center; }
+  .wish-photo-wrap img { max-width: 100%; max-height: 320px; border-radius: 12px; border: 2px solid #ffd166; object-fit: contain; }
+  .stamps-bar { margin-top: 14px; padding-top: 10px; border-top: 1px dashed #fcd34d; }
+  .stamps-lbl { font-family: sans-serif; font-size: 10px; text-transform: uppercase; color: #b45309; font-weight: 800; margin-bottom: 6px; }
+  .credits-box { text-align: center; }
+  .credit-pill { display: inline-block; padding: 5px 12px; margin: 4px; border-radius: 9999px; background: #fff1f2; border: 1px solid #fcd34d; font-family: sans-serif; font-size: 12px; font-weight: 700; }
+  @media print { .print-bar { display: none; } body { padding: 0; } }
+</style>
+</head>
+<body>
+  <div class="print-bar">
+    <span><strong>Akansha's Birthday Memory Book</strong> • Choose "Save as PDF"</span>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+  <section class="cover">
+    <p>DECEMBER 25, 2026 • BIRTHDAY KEEPSAKE ARCHIVE</p>
+    <h1>For Akansha The Alpha 👑🎀</h1>
+    <p>${state.wishes.length} Friend Wishes • Built by Aadii 🦁🫶🏻</p>
+  </section>
+  <section class="letter-box">
+    <div class="wish-num">WAX SEALED BIRTHDAY LETTER</div>
+    <h3 style="color:#be123c;margin:4px 0 12px;">${escapeHtml(AADITYA_LETTER.heading)}</h3>
+    <p class="wish-body"><strong>${escapeHtml(AADITYA_LETTER.salutation)}</strong>
+
+${AADITYA_LETTER.paragraphs.map((p) => escapeHtml(p)).join("
+
+")}
+
+${escapeHtml(AADITYA_LETTER.closing)}
+<strong>${escapeHtml(AADITYA_LETTER.signature)}</strong></p>
+  </section>
+  ${wishesHtml}
+  <section class="credits-box">
+    <div class="wish-num">BIRTHDAY YEARBOOK CREDITS</div>
+    <h3 style="color:#be123c;margin:6px 0 12px;">Everyone Who Hung an Ornament ✨</h3>
+    <div>${creditsBadges}</div>
+  </section>
+  <script>setTimeout(function(){ window.print(); }, 450);<\/script>
+</body>
+</html>`;
+
+      const win = window.open("", "_blank");
+      if (win) {
+        win.document.open();
+        win.document.write(docHtml);
+        win.document.close();
+        showToast("Memory Book ready! Tap Save as PDF 📚");
+      } else {
+        // Fallback for strict popup blockers: download clean printable HTML keepsake
+        const blob = new Blob([docHtml], { type: "text/html" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Akansha-Birthday-Memory-Book-2026.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2500);
+        showToast("Memory Book downloaded! Open it and Print to Save PDF 📚");
+      }
+    }
+
+    /* ---------------------------------------------------------------------
        11. EVENT WIRING & BOOT
        --------------------------------------------------------------------- */
     function bindEvents() {
@@ -5537,6 +6666,145 @@
         snowEnabled = !snowEnabled;
         document.getElementById("snowModeLabel").textContent = snowEnabled ? "Snow On" : "Snow Off";
         if (!snowEnabled) snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      });
+
+      // Midnight Fireworks Button
+      document.getElementById("launchFireworksBtn")?.addEventListener("click", () => {
+        fireworksEngine.launchShow(5);
+      });
+
+      // Floating Wish Lanterns Form
+      document.getElementById("lanternForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nm = (document.getElementById("lanternNameInput")?.value || "").trim();
+        const wish = (document.getElementById("lanternWishInput")?.value || "").trim();
+        if (!nm || !wish) return;
+        const btn = document.getElementById("releaseLanternBtn");
+        if (btn) { btn.disabled = true; btn.textContent = "Releasing..."; }
+        const item = { name: nm, wish, createdAt: Date.now() };
+        spawnSkyLanternNode(item);
+        audioEngine.playKeyLockClick();
+        try {
+          if (db) await addDoc(collection(db, "lanterns"), item);
+          document.getElementById("lanternForm").reset();
+          showToast("Sky lantern released into the midnight sky 🏮✨");
+        } catch (err) {
+          showToast(`Lantern floated locally (${err.message})`);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "🏮 Release Sky Lantern"; }
+        }
+      });
+
+      // Chapter 01: Interactive Birthday Cake Controls
+      document.getElementById("blowMicBtn")?.addEventListener("click", toggleMicBlowMode);
+      document.getElementById("blowAllCandlesBtn")?.addEventListener("click", () => {
+        stopMicBlowListener();
+        state.cakeLit.forEach((isLit, idx) => {
+          if (isLit) setTimeout(() => extinguishCandle(idx), idx * 140);
+        });
+      });
+      document.getElementById("relightCandlesBtn")?.addEventListener("click", () => {
+        stopMicBlowListener();
+        state.cakeLit = [true, true, true, true, true];
+        state.cakeBlowCelebrated = false;
+        renderBirthdayCake();
+        showToast("Candles relit! Make another wish 🕯️");
+      });
+
+      // Chapter 05: Birthday Polaroid Selfie Booth Controls
+      document.getElementById("selfiePhotoInput")?.addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const im = new Image();
+          im.onload = () => {
+            state.selfieImage = im;
+            document.getElementById("selfieClearBtn")?.classList.remove("hidden");
+            drawSelfiePolaroidCanvas();
+            showToast("Selfie loaded into Polaroid frame! 📷");
+          };
+          im.src = ev.target.result;
+        };
+        reader.readAsDataURL(f);
+      });
+      document.getElementById("selfieClearBtn")?.addEventListener("click", () => {
+        state.selfieImage = null;
+        document.getElementById("selfiePhotoInput").value = "";
+        document.getElementById("selfieClearBtn")?.classList.add("hidden");
+        drawSelfiePolaroidCanvas();
+      });
+      document.getElementById("selfieCaptionInput")?.addEventListener("input", drawSelfiePolaroidCanvas);
+      document.querySelectorAll(".selfie-theme-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selfieTheme = btn.dataset.selfieTheme;
+          document.querySelectorAll(".selfie-theme-btn").forEach((b) => {
+            const active = b.dataset.selfieTheme === state.selfieTheme;
+            b.className = active
+              ? "selfie-theme-btn py-2 rounded-xl text-[11px] font-extrabold border-2 border-[#e11d48] bg-amber-50 text-amber-900"
+              : "selfie-theme-btn py-2 rounded-xl text-[11px] font-extrabold border-2 border-slate-200 bg-white text-slate-700";
+          });
+          drawSelfiePolaroidCanvas();
+        });
+      });
+      document.getElementById("saveSelfiePolaroidBtn")?.addEventListener("click", saveSelfiePolaroid);
+
+      // Chapter 06: Future Birthday Time Capsule Controls (2027 / 2030 / 2077)
+      document.querySelectorAll(".capsule-year-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.capsuleYear = Number(btn.dataset.capsuleYear) || 2027;
+          document.querySelectorAll(".capsule-year-btn").forEach((b) => {
+            const active = Number(b.dataset.capsuleYear) === state.capsuleYear;
+            b.className = active
+              ? "capsule-year-btn py-2 rounded-xl text-xs font-extrabold bg-[#ffd166] text-[#1f2937] border-2 border-white"
+              : "capsule-year-btn py-2 rounded-xl text-xs font-extrabold bg-white/10 text-white border border-white/25";
+          });
+        });
+      });
+      document.getElementById("timeCapsuleForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = (document.getElementById("timeCapsuleInput")?.value || "").trim();
+        if (!msg) return;
+        const btn = document.getElementById("sealTimeCapsuleBtn");
+        if (btn) { btn.disabled = true; btn.textContent = "Sealing in Cloud..."; }
+        const yr = state.capsuleYear || 2027;
+        const payload = {
+          message: msg,
+          unlockYear: yr,
+          unlockTimestamp: new Date(`${yr}-12-25T00:00:00+05:30`).getTime(),
+          sealedAt: Date.now()
+        };
+        try {
+          if (db) await setDoc(doc(db, "config", "timecapsule"), payload);
+          state.timeCapsuleDoc = payload;
+          renderTimeCapsuleUI();
+          audioEngine.playKeyLockClick();
+          showToast(`Time Capsule sealed until December 25, ${yr} ⏳🔒`);
+        } catch (err) {
+          showToast(`Could not seal capsule: ${err.message}`);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "🔒 Seal My Time Capsule in Cloud"; }
+        }
+      });
+      document.getElementById("capsuleEditAgainBtn")?.addEventListener("click", () => {
+        document.getElementById("timeCapsuleSealedView")?.classList.add("hidden");
+        document.getElementById("timeCapsuleForm")?.classList.remove("hidden");
+      });
+
+      // Chapter 07 & Notebook PDF / Yearbook Buttons
+      document.getElementById("exportFullPdfBookBtn")?.addEventListener("click", exportFullMemoryBookPdf);
+      document.getElementById("treeSavePdfBtn")?.addEventListener("click", exportFullMemoryBookPdf);
+      document.getElementById("jumpToYearbookBtn")?.addEventListener("click", () => {
+        state.currentPageIdx = Math.max(0, getNotebookTotalPages() - 1);
+        renderNotebookPage();
+        renderAkanshaStampTray();
+        document.getElementById("notebookModal")?.classList.remove("hidden");
+      });
+      document.getElementById("nbGoCreditsBtn")?.addEventListener("click", () => {
+        if (getNotebookTotalPages() > 0) {
+          state.currentPageIdx = getNotebookTotalPages() - 1;
+          renderNotebookPage();
+        }
       });
 
       // Snowman Controls
@@ -5739,6 +7007,7 @@
       // Tap directly on notebook page to place Akansha's selected stamp at exact spot
       document.getElementById("notebookFrontFace").addEventListener("click", (e) => {
         if (suppressStampClick) { suppressStampClick = false; return; }
+        if (isCreditsPageIndex(state.currentPageIdx)) return;
         if (e.target.closest("audio") || e.target.closest("button") || e.target.closest(".nb-photo")) return;
         const rect = e.currentTarget.getBoundingClientRect();
         const xPct = Math.max(12, Math.min(88, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
@@ -5784,7 +7053,7 @@
           isDraggingPage = true;
           suppressStampClick = true;
         }
-        if (isDraggingPage && dx < 0 && state.currentPageIdx < state.wishes.length - 1) {
+        if (isDraggingPage && dx < 0 && state.currentPageIdx < getNotebookTotalPages() - 1) {
           const width = Math.max(220, nbStage.clientWidth);
           dragProgress = Math.min(1, Math.max(0, -dx / width));
           const topSheet = document.getElementById("notebookTopPage");
@@ -5803,7 +7072,7 @@
           isDraggingPage = false;
           const topSheet = document.getElementById("notebookTopPage");
           const curlShadow = document.getElementById("notebookCurlShadow");
-          if (dx < -48 && state.currentPageIdx < state.wishes.length - 1) {
+          if (dx < -48 && state.currentPageIdx < getNotebookTotalPages() - 1) {
             isNotebookFlipping = true;
             audioEngine.playPageTurn();
             topSheet.style.transition = "transform 0.42s cubic-bezier(0.25, 0.85, 0.3, 1)";
@@ -6005,6 +7274,12 @@
       updateEnvelopeWaxPreview(false);
       renderCassetteDeck();
       renderVipJobroAndLetter();
+      renderBirthdayCake();
+      renderFriendsPhotoWall();
+      renderSelfieStickerBar();
+      drawSelfiePolaroidCanvas();
+      renderTimeCapsuleUI();
+      startAmbientSkyLanterns();
       updatePayloadMeter();
       syncVaultUI();
       resizeSnow();
