@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>For Akansha The Alpha — dr. Dumb-ahh🤬💅🏻</title>
+  <title>For Akansha The Alpha • dr. Dumb ahh 🤬💅🏻</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -666,7 +666,7 @@
     }
 
     /* =====================================================================
-       CINDERELLA MIDNIGHT PORTAL GATE & MAGICAL TREE REVEAL
+       GRAND CINDERELLA MIDNIGHT PORTAL, CRYSTAL KEY & MAGICAL TREE SEQUENCE
        ===================================================================== */
     .cinderella-portal-overlay {
       position: fixed;
@@ -678,9 +678,9 @@
       justify-content: center;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.28) 0%, rgba(30, 58, 138, 0.48) 38%, rgba(4, 11, 36, 0.98) 82%),
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.28) 0%, rgba(30, 58, 138, 0.5) 38%, rgba(4, 11, 36, 0.99) 82%),
         linear-gradient(180deg, #03081c 0%, #0b1b4a 52%, #050d26 100%);
-      transition: opacity 0.75s ease;
+      transition: opacity 0.9s ease;
     }
     .cinderella-portal-overlay.portal-fade-out {
       opacity: 0;
@@ -696,22 +696,42 @@
       transform: scale(0.55);
       background:
         radial-gradient(circle, rgba(255, 253, 240, 0.98) 0%, rgba(186, 230, 253, 0.85) 26%, rgba(56, 189, 248, 0.45) 54%, rgba(255, 209, 102, 0.18) 72%, transparent 82%);
-      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+      transition: transform 2.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
     }
     .cinderella-portal-overlay.portal-opening .portal-vortex-glow {
-      opacity: 1;
-      transform: scale(2.85);
+      opacity: 0.95;
+      transform: scale(2.8);
+    }
+    .cinderella-portal-overlay.portal-walkthrough .portal-vortex-glow {
+      opacity: 0.28;
+      transform: scale(3.4);
     }
     .portal-gate-stage {
       position: relative;
       width: min(92vw, 390px);
-      height: min(74vh, 520px);
+      height: min(72vh, 515px);
       perspective: 1400px;
       transform-style: preserve-3d;
       z-index: 3;
       display: flex;
       align-items: stretch;
       justify-content: center;
+      transition: transform 1.85s cubic-bezier(0.32, 0.04, 0.22, 1), opacity 1.15s ease 0.45s;
+      will-change: transform, opacity;
+    }
+    /* Camera Walkthrough Zoom Through the Open Arch */
+    .cinderella-portal-overlay.portal-walkthrough .portal-gate-stage {
+      transform: scale(2.75) translateY(8%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .portal-header-bar,
+    .portal-bottom-hint {
+      transition: opacity 0.6s ease;
+    }
+    .cinderella-portal-overlay.portal-walkthrough .portal-header-bar,
+    .cinderella-portal-overlay.portal-walkthrough .portal-bottom-hint {
+      opacity: 0.85;
     }
     .portal-arch-frame {
       position: relative;
@@ -738,8 +758,8 @@
       text-align: center;
       opacity: 0;
       transform: scale(0.86);
-      background: radial-gradient(circle at 50% 48%, rgba(255, 251, 235, 0.94) 0%, rgba(186, 230, 253, 0.72) 40%, rgba(29, 78, 216, 0.45) 75%, rgba(10, 22, 62, 0.9) 100%);
-      transition: opacity 1.1s ease 0.35s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      background: radial-gradient(circle at 50% 48%, rgba(255, 251, 235, 0.92) 0%, rgba(186, 230, 253, 0.68) 40%, rgba(29, 78, 216, 0.42) 75%, rgba(10, 22, 62, 0.9) 100%);
+      transition: opacity 1.1s ease 0.25s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
     }
     .cinderella-portal-overlay.portal-opening .portal-inner-bloom {
       opacity: 1;
@@ -753,7 +773,7 @@
       z-index: 6;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transition: transform 1.85s cubic-bezier(0.25, 0.9, 0.28, 1);
+      transition: transform 2.05s cubic-bezier(0.22, 0.88, 0.26, 1);
       will-change: transform;
     }
     .portal-door-left {
@@ -767,10 +787,10 @@
       border-left: 1.5px solid rgba(255, 209, 102, 0.85);
     }
     .cinderella-portal-overlay.portal-opening .portal-door-left {
-      transform: rotateY(-112deg);
+      transform: rotateY(-116deg);
     }
     .cinderella-portal-overlay.portal-opening .portal-door-right {
-      transform: rotateY(112deg);
+      transform: rotateY(116deg);
     }
     .portal-clock-crest {
       position: absolute;
@@ -811,13 +831,64 @@
       align-items: center;
       justify-content: center;
       padding: 1.25rem;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
     .cinderella-portal-overlay.portal-opening .portal-lock-panel {
       opacity: 0;
-      transform: scale(0.85);
+      transform: scale(0.84);
       pointer-events: none;
     }
+
+    /* Interactive Crystal Key & Royal Keyhole Lock */
+    @keyframes crystalFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.04); }
+    }
+    @keyframes crystalKeyTurn {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      35% { transform: translateY(-28px) rotate(0deg) scale(1.12); opacity: 1; }
+      72% { transform: translateY(-28px) rotate(90deg) scale(1.18); opacity: 1; }
+      100% { transform: translateY(-28px) rotate(90deg) scale(1.55); opacity: 0; }
+    }
+    .crystal-key-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 40%, rgba(125, 211, 252, 0.24), rgba(15, 29, 77, 0.72));
+      border: 2px solid rgba(255, 209, 102, 0.85);
+      box-shadow: 0 0 24px rgba(125, 211, 252, 0.42), 0 0 14px rgba(255, 209, 102, 0.35);
+      cursor: pointer;
+      animation: crystalFloat 2.6s ease-in-out infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .crystal-key-btn:active {
+      transform: scale(0.95);
+    }
+    .crystal-key-btn.key-turning {
+      animation: crystalKeyTurn 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .keyhole-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, rgba(254, 240, 138, 0.35), rgba(11, 29, 82, 0.92));
+      border: 2.5px solid #ffd166;
+      box-shadow: 0 0 22px rgba(255, 209, 102, 0.55), inset 0 0 12px rgba(125, 211, 252, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.65s ease, box-shadow 0.65s ease;
+    }
+    .keyhole-ring.lock-unlocked {
+      transform: rotate(90deg) scale(1.22);
+      box-shadow: 0 0 38px rgba(186, 230, 253, 0.95), 0 0 28px rgba(255, 209, 102, 0.9);
+    }
+
     @keyframes portalShake {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-8px); }
@@ -829,34 +900,119 @@
       animation: portalShake 0.4s ease;
     }
 
-    /* Magical Tree Appearing Animation */
+    /* Cinematic Sky Caption During Walkthrough & Constellation */
+    .portal-sky-caption {
+      position: fixed;
+      bottom: 11vh;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      width: min(90vw, 360px);
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    .portal-sky-caption.visible {
+      opacity: 1;
+    }
+
+    /* Magical Tree Silhouette Awaiting Topper Star Tap (#10) */
+    #treeStageWrap.tree-awaiting-star #christmasTreeSvg {
+      filter: brightness(0.42) saturate(0.58) contrast(1.08);
+      transition: filter 1.2s ease;
+    }
+    #treeStageWrap:not(.tree-awaiting-star) #christmasTreeSvg {
+      filter: brightness(1) saturate(1) contrast(1);
+      transition: filter 1.2s ease;
+    }
+    #treeStageWrap.tree-awaiting-star #treeLightsLayer .fairy-dot {
+      opacity: 0 !important;
+      animation: none !important;
+    }
+    #treeStageWrap.tree-awaiting-star #treeOrnamentsOverlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #treeTopperStarGroup {
+      cursor: pointer;
+    }
+    @keyframes starBeaconPulse {
+      0%, 100% { transform: translateX(-50%) scale(0.96); box-shadow: 0 0 18px rgba(255, 209, 102, 0.75); }
+      50% { transform: translateX(-50%) scale(1.06); box-shadow: 0 0 32px rgba(125, 211, 252, 0.95), 0 0 24px rgba(255, 209, 102, 0.95); }
+    }
+    .tap-star-prompt {
+      position: absolute;
+      top: 1.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 50%, #0ea5e9 100%);
+      color: #fffbeb;
+      border: 2px solid #ffd166;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      animation: starBeaconPulse 1.6s ease-in-out infinite;
+    }
+    /* Tier-by-Tier Light Cascade Wave */
+    .fairy-dot.light-off {
+      opacity: 0 !important;
+      animation: none !important;
+    }
+    @keyframes ornamentFireflyGlide {
+      0% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--glide-x, 0px)), var(--glide-y, -40px)) scale(0.35);
+        filter: drop-shadow(0 0 16px #fef08a) brightness(1.8);
+      }
+      70% {
+        opacity: 1;
+        transform: translate(-50%, 3px) scale(1.08);
+        filter: drop-shadow(0 0 10px #7dd3fc) brightness(1.25);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+        filter: none;
+      }
+    }
+    .ornament-glide-in {
+      animation: ornamentFireflyGlide 0.95s cubic-bezier(0.22, 1.12, 0.36, 1) var(--glide-delay, 0ms) both,
+                 ornamentSway 4.2s ease-in-out calc(var(--glide-delay, 0ms) + 950ms) infinite !important;
+    }
     @keyframes treeMagicAppear {
       0% {
-        opacity: 0.15;
-        transform: scale(0.84) translateY(22px);
-        filter: brightness(1.6);
-      }
-      55% {
-        opacity: 1;
-        transform: scale(1.03) translateY(-4px);
-        filter: brightness(1.22);
+        opacity: 0.2;
+        transform: scale(0.88) translateY(20px);
       }
       100% {
         opacity: 1;
         transform: scale(1) translateY(0);
-        filter: brightness(1);
       }
     }
     .tree-magic-appear {
-      animation: treeMagicAppear 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: treeMagicAppear 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes treeAuraHaloFlash {
       0% { box-shadow: 0 0 0 rgba(125, 211, 252, 0); }
-      40% { box-shadow: 0 0 54px rgba(125, 211, 252, 0.78), 0 0 36px rgba(255, 209, 102, 0.75); }
+      40% { box-shadow: 0 0 54px rgba(125, 211, 252, 0.8), 0 0 38px rgba(255, 209, 102, 0.78); }
       100% { box-shadow: var(--card-glow); }
     }
     .tree-section-flash {
       animation: treeAuraHaloFlash 1.8s ease-out forwards;
+    }
+    /* Bokeh & Stardust Finale Sweep Canvas (#12) */
+    #finaleBokehCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 78;
+      pointer-events: none;
     }
 
     .modal-backdrop {
@@ -1064,20 +1220,18 @@
       </h1>
 
       <p class="text-xs sm:text-sm font-bold tracking-wide text-[#e0f2fe]">
-        dr. Dumb-ahh • December 25, 2026 • Midnight Christmas Celebration
+        dr. Dumb ahh • December 25, 2026 • Midnight Christmas Celebration
       </p>
 
-      <p id="wishCounterLine" class="text-xs font-extrabold text-[#5eead4]">
-        0 friends have hung ornaments on the tree so far.
-      </p>
+
     </section>
 
     <!-- 4. INTERACTIVE MINI-GAME: WINTER COURTYARD — ICE BALL TOSS (ZERO EMOJIS IN CANVAS) -->
     <section class="aurora-card rounded-3xl p-4 sm:p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#5eead4]">INTERACTIVE MINI-GAME 😈</span>
-          <h2 class="font-display text-xl text-[#ffd166] leading-tight">Winter Courtyard — Ice Ball Toss</h2>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#5eead4]">INTERACTIVE MINI GAME 😈</span>
+          <h2 class="font-display text-xl text-[#ffd166] leading-tight">Winter Courtyard • Ice Ball Toss</h2>
         </div>
         <div class="flex items-center gap-1.5 text-[11px] font-extrabold">
           <span class="px-2.5 py-1 rounded-full bg-[#111c48] border border-[#5eead4]/60 text-[#e0f2fe]">Hits: <span id="statHits" class="text-[#5eead4]">0</span></span>
@@ -1087,7 +1241,7 @@
       </div>
 
       <p class="text-xs text-[#e0f2fe]/90">
-        Tap or click anywhere on the courtyard to throw a coded ice ball at the snowman. Watch out — he throws back! 🤭
+        Tap or click anywhere on the courtyard to throw a coded ice ball at the snowman. Watch out, he throws back! 🤭
       </p>
 
       <div id="snowmanArenaWrap" class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-[#ffd166]/60 bg-[#0f183b] select-none cursor-crosshair shadow-inner">
@@ -1140,7 +1294,7 @@
       <!-- Appears automatically when clock hits Dec 25 Midnight IST -->
       <div id="midnightPortalBanner" class="hidden pt-1 space-y-2">
         <div class="text-xs font-extrabold uppercase tracking-widest text-[#1d4ed8]">
-          ✨ The Clock Has Struck Twelve — Happy Birthday Akansha! ✨
+          ✨ The Clock Has Struck Twelve • Happy Birthday Akansha! ✨
         </div>
         <button id="enterMidnightPortalBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#1d4ed8] via-[#2563eb] to-[#0ea5e9] text-white text-xs sm:text-sm font-extrabold border-2 border-[#ffd166] shadow-xl active:scale-95 transition-transform">
           👑 Enter Cinderella's Midnight Portal ✨
@@ -1364,8 +1518,9 @@
             <polygon points="0,4 14,4 7,-1" fill="#1e293b" />
           </g>
 
-          <!-- RADIANT GOLDEN STAR TOPPER -->
-          <g>
+          <!-- RADIANT GOLDEN STAR TOPPER (Interactive: Tap to Light the Tree!) -->
+          <g id="treeTopperStarGroup" role="button" tabindex="0" aria-label="Tap Star to Light the Tree">
+            <circle cx="260" cy="60" r="56" fill="transparent" />
             <circle cx="260" cy="60" r="48" fill="url(#starRadiant)" class="star-aura-pulse" />
             <g stroke="#fffbeb" stroke-width="1.6" opacity="0.72" stroke-linecap="round">
               <line x1="260" y1="12" x2="260" y2="24" />
@@ -1380,7 +1535,12 @@
           </g>
         </svg>
 
-        <!-- HTML ORNAMENTS LAYER (10 Spaced Non-Overlapping Ornaments Per Tree Page — Supports 40+ Wishes) -->
+        <!-- Interactive Tap the Star Beacon (Shown right after Midnight Portal reveals the silhouetted tree) -->
+        <button id="tapStarToLightBtn" type="button" class="hidden tap-star-prompt">
+          ✨ Tap the Topper Star to Light the Tree ⭐
+        </button>
+
+        <!-- HTML ORNAMENTS LAYER (10 Spaced Non Overlapping Ornaments Per Tree Page) -->
         <div id="treeOrnamentsOverlay" class="absolute inset-0 pointer-events-none"></div>
       </div>
 
@@ -1392,7 +1552,7 @@
           </button>
           <div class="text-center min-w-0">
             <div id="treePageLabel" class="text-[11px] font-extrabold text-[#fef3c7] truncate">Tree 1 of 1</div>
-            <div id="treePageSubLabel" class="text-[9px] font-bold text-[#5eead4]">Wishes 1–10</div>
+            <div id="treePageSubLabel" class="text-[9px] font-bold text-[#5eead4]">Wishes 1 to 10</div>
           </div>
           <button id="treeNextPageBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 text-[#ffd166] text-[11px] font-extrabold border border-[#ffd166]/40 active:scale-95 transition-transform disabled:opacity-35">
             Next ▶
@@ -1439,7 +1599,7 @@
           <span class="inline-block px-3 py-0.5 rounded-full bg-[#ffd166] text-[#1f2937] text-[10px] font-extrabold uppercase tracking-wider">
             Limited Edition Keepsake 🦁
           </span>
-          <h2 class="font-display text-2xl text-[#ffd166]">Aaditya's 7-Item Jobro Surprise</h2>
+          <h2 class="font-display text-2xl text-[#ffd166]">Aaditya's 7 Item Jobro Surprise</h2>
           <p class="text-xs text-[#e0f2fe]/85">Tap any Polaroid memory to zoom in.</p>
         </div>
         <div id="jobroPolaroidGrid" class="grid grid-cols-2 gap-3.5"></div>
@@ -1448,8 +1608,8 @@
       <div id="waxLetterSection" class="ivory-card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex items-start justify-between gap-3 border-b border-rose-200 pb-3">
           <div>
-            <span id="letterEyebrow" class="text-[10px] font-extrabold uppercase tracking-widest text-[#e11d48]">WAX-SEALED LETTER</span>
-            <h2 id="letterHeading" class="font-display text-xl sm:text-2xl text-slate-900 leading-snug">A Wax-Sealed Birthday Letter from Aaditya</h2>
+            <span id="letterEyebrow" class="text-[10px] font-extrabold uppercase tracking-widest text-[#e11d48]">WAX SEALED LETTER</span>
+            <h2 id="letterHeading" class="font-display text-xl sm:text-2xl text-slate-900 leading-snug">A Wax Sealed Birthday Letter from Aaditya</h2>
           </div>
           <button id="toggleLetterSealBtn" type="button" class="hidden px-3.5 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166] shrink-0">
             Fold Letter
@@ -1486,7 +1646,7 @@
             Isolated Friend Studio 🪷
           </span>
           <h2 class="font-display text-2xl text-[#e11d48]">Hang Your Ornament</h2>
-          <p class="text-xs text-slate-600">Leave a private birthday letter, transparent PNG ornament, wax seal, photo, or 20-second voice note for Akansha. 🫶🏻</p>
+          <p class="text-xs text-slate-600">Leave a private birthday letter, transparent PNG ornament, wax seal, photo, or 20 second voice note for Akansha. 🫶🏻</p>
         </div>
 
         <div>
@@ -1502,7 +1662,7 @@
           <div class="pt-1 space-y-2">
             <div class="flex items-center gap-2">
               <label class="flex-1 text-center py-2.5 px-3 rounded-xl bg-[#d1fae5] text-[#047857] text-xs font-extrabold cursor-pointer border border-emerald-300">
-                Upload Custom PNG Ornament (Transparent PNG Only — no background added!)
+                Upload Custom PNG Ornament (Transparent PNG Only, no background added!)
                 <input id="fUploadOrnImg" type="file" accept="image/png,image/*" class="hidden" />
               </label>
               <button id="fClearOrnImgBtn" type="button" class="hidden px-3 py-2.5 rounded-xl bg-[#ffe4e6] text-[#be123c] text-xs font-extrabold">Clear</button>
@@ -1565,7 +1725,7 @@
           <div class="flex items-start gap-2">
             <svg class="w-5 h-5 text-[#d97706] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             <p class="text-xs text-slate-800 leading-relaxed">
-              <strong class="text-[#b45309]">Strict 1 MB Combined Limit:</strong> Your photo, custom ornament, voice note, and message combined must stay under 1 MB (950 KB safe ceiling). Large camera photos are auto-compressed, or lower their pixel quality first. 😔
+              <strong class="text-[#b45309]">Strict 1 MB Combined Limit:</strong> Your photo, custom ornament, voice note, and message combined must stay under 1 MB (950 KB safe ceiling). Large camera photos are automatically compressed, or lower their pixel quality first. 😔
             </p>
           </div>
 
@@ -1586,15 +1746,15 @@
 
           <div id="tutorialAccordion" class="hidden bg-white rounded-xl p-3 border border-amber-200 space-y-2.5 text-xs text-slate-700 leading-relaxed">
             <div>
-              <strong class="text-[#be123c]">Option 1 — WhatsApp Self-Chat Quick Shrink (Android &amp; iPhone):</strong>
-              Send your photo to your own WhatsApp chat in standard quality (do <strong>not</strong> tap HD). Save that sent photo back to your gallery and upload it here — it shrinks 5–8 MB photos to ~150–250 KB in seconds.
+              <strong class="text-[#be123c]">Option 1: WhatsApp Self Chat Quick Shrink (Android &amp; iPhone):</strong>
+              Send your photo to your own WhatsApp chat in standard quality (do <strong>not</strong> tap HD). Save that sent photo back to your gallery and upload it here, it shrinks 5 to 8 MB photos to around 150 to 250 KB in seconds.
             </div>
             <div>
-              <strong class="text-[#047857]">Option 2 — Built-In Phone Screenshot:</strong>
-              Open the photo full-screen in your gallery, take a screenshot, crop the edges, and upload the screenshot.
+              <strong class="text-[#047857]">Option 2: Built In Phone Screenshot:</strong>
+              Open the photo full screen in your gallery, take a screenshot, crop the edges, and upload the screenshot.
             </div>
             <div>
-              <strong class="text-[#1d4ed8]">Option 3 — Free Online Resizer:</strong>
+              <strong class="text-[#1d4ed8]">Option 3: Free Online Resizer:</strong>
               Open <strong>imageresizer.com</strong> or <strong>reduceimages.com</strong>, upload your photo, set width to <strong>960px</strong> (or quality <strong>70%</strong>), download, and upload here.
             </div>
           </div>
@@ -1602,7 +1762,7 @@
 
         <!-- Optional Photo Upload -->
         <div>
-          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Optional Photo (Auto-Compressed to ~180–250 KB)</label>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#be123c] mb-1">Optional Photo (Automatically Compressed to around 180 to 250 KB)</label>
           <label class="flex items-center justify-center w-full rounded-xl border-2 border-dashed border-[#e11d48]/60 bg-white px-4 py-3 text-xs font-extrabold text-[#be123c] cursor-pointer hover:bg-rose-50 transition-colors">
             <span>Select a Photo from Your Device</span>
             <input id="fPhotoInput" type="file" accept="image/*" class="hidden" />
@@ -1808,7 +1968,7 @@
     <form id="masterPinForm" class="aurora-card w-full max-w-xs rounded-3xl p-6 text-center space-y-4 relative my-auto">
       <button type="button" id="closePinModalBtn" class="absolute top-3.5 right-3.5 text-[#fef3c7] text-xs font-extrabold px-2 py-1">X</button>
       <h3 class="font-display text-xl text-[#ffd166]">Master Control Gate</h3>
-      <p class="text-xs text-[#e0f2fe]">Enter your 4-digit PIN to open Master Control.</p>
+      <p class="text-xs text-[#e0f2fe]">Enter your 4 digit PIN to open Master Control.</p>
       <input id="masterPinInput" type="password" inputmode="numeric" maxlength="8" required placeholder="PIN" class="w-full text-center tracking-[0.35em] rounded-xl bg-[#0f183b] border-2 border-[#ffd166]/60 px-4 py-3 text-lg font-extrabold text-white" />
       <div id="pinErrorMsg" class="hidden text-xs font-bold text-rose-300"></div>
       <button type="submit" class="w-full py-3 rounded-xl bg-[#ffd166] text-[#1f2937] font-extrabold text-sm">
@@ -1855,7 +2015,7 @@
           </button>
           <div class="grid grid-cols-2 gap-2">
             <button id="masterPreviewJobroBtn" type="button" class="py-2 px-3 rounded-xl bg-[#ffd166] text-[#1f2937] text-xs font-extrabold">
-              Preview Aaditya's 7-Item Jobro
+              Preview Aaditya's 7 Item Jobro
             </button>
             <button id="backToFriendBtn" type="button" class="py-2 px-3 rounded-xl bg-white/15 text-white text-xs font-extrabold">
               Back to Friend Studio
@@ -1904,27 +2064,27 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 6: CINDERELLA MIDNIGHT PORTAL GATE (AKANSHA ONLY — DEC 25)
+       MODAL 6: CINDERELLA MIDNIGHT PORTAL GATE (PRETTY GATE + CRYSTAL KEY)
        ===================================================================== -->
   <div id="cinderellaPortalOverlay" class="hidden cinderella-portal-overlay p-4">
-    <!-- Fairy Godmother Stardust Canvas -->
+    <!-- Enchanted Sky Canvas (Fairy Dust + Lanterns + Shooting Stars + AKANSHA Constellation + Fairy Swirl) -->
     <canvas id="cinderellaDustCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
 
     <!-- Celestial Light Vortex Burst -->
     <div class="portal-vortex-glow" aria-hidden="true"></div>
 
-    <!-- Top Title & Dismiss -->
-    <div class="relative z-[14] w-full max-w-sm flex items-center justify-between mb-6 px-1">
+    <!-- Top Title & Close -->
+    <div class="portal-header-bar relative z-[14] w-full max-w-sm flex items-center justify-between mb-6 px-1">
       <div class="text-left">
         <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#7dd3fc] block">December 25 • 12:00 AM IST</span>
-        <h2 class="font-display text-lg sm:text-xl text-[#ffd166] leading-tight">Midnight Fairy-Tale Portal</h2>
+        <h2 id="portalHeaderTitle" class="font-display text-lg sm:text-xl text-[#ffd166] leading-tight">Midnight Fairy Tale Portal</h2>
       </div>
       <button id="closeCinderellaPortalBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/15 text-[#fef3c7] text-[11px] font-extrabold border border-white/25">
         Close
       </button>
     </div>
 
-    <!-- 3D Enchanted Royal Arch & Twin Filigree Gates -->
+    <!-- 3D Enchanted Royal Arch & Twin Filigree Gates (Zooms Around Camera on Walkthrough) -->
     <div class="portal-gate-stage">
       <!-- Golden Midnight Clock Crest at Top of Arch -->
       <div class="portal-clock-crest" aria-hidden="true">
@@ -1942,15 +2102,9 @@
       </div>
 
       <div class="portal-arch-frame">
-        <!-- Celestial Inner Reveal Behind Gates -->
+        <!-- Celestial Inner Light Behind Gates -->
         <div class="portal-inner-bloom">
-          <div class="text-4xl mb-2">✨🎄👑✨</div>
-          <h3 class="font-display text-2xl sm:text-3xl text-[#0f172a] font-extrabold drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)]">
-            Happy Birthday Akansha!
-          </h3>
-          <p class="text-xs sm:text-sm font-extrabold text-[#1e3a8a] mt-1.5">
-            The Birthday Tree &amp; Wishes Are Appearing...
-          </p>
+          <div class="text-4xl mb-1">✨👑✨</div>
         </div>
 
         <!-- LEFT CINDERELLA ROYAL FILIGREE GATE -->
@@ -1974,16 +2128,13 @@
               <line x1="48" y1="22" x2="48" y2="438" stroke-width="2" opacity="0.55" />
               <line x1="92" y1="22" x2="92" y2="438" stroke-width="2" opacity="0.55" />
               <line x1="136" y1="22" x2="136" y2="438" stroke-width="2.2" opacity="0.65" />
-              <!-- Royal Scrollwork Filigree -->
               <path d="M18 110 C48 64 118 64 168 118" stroke-width="3.2" />
               <path d="M18 154 C62 118 116 118 168 164" stroke-width="2.4" opacity="0.8" />
               <path d="M18 352 C66 392 122 392 168 344" stroke-width="3.2" />
               <path d="M18 310 C66 346 122 346 168 302" stroke-width="2.4" opacity="0.8" />
-              <!-- Half Royal Medallion at Center Seam -->
               <path d="M180 178 A52 52 0 0 0 180 282" stroke-width="4" fill="rgba(125,211,252,0.16)" />
               <path d="M180 194 A36 36 0 0 0 180 266" stroke-width="2" stroke-dasharray="4 4" />
             </g>
-            <!-- Sparkle Stars on Left Gate -->
             <g fill="#fef08a" opacity="0.88">
               <circle cx="52" cy="86" r="3" /><circle cx="116" cy="76" r="2.5" />
               <circle cx="66" cy="230" r="2.8" /><circle cx="114" cy="378" r="3" />
@@ -2013,16 +2164,13 @@
               <line x1="44" y1="22" x2="44" y2="438" stroke-width="2.2" opacity="0.65" />
               <line x1="88" y1="22" x2="88" y2="438" stroke-width="2" opacity="0.55" />
               <line x1="132" y1="22" x2="132" y2="438" stroke-width="2" opacity="0.55" />
-              <!-- Royal Scrollwork Filigree -->
               <path d="M162 110 C132 64 62 64 12 118" stroke-width="3.2" />
               <path d="M162 154 C118 118 64 118 12 164" stroke-width="2.4" opacity="0.8" />
               <path d="M162 352 C114 392 58 392 12 344" stroke-width="3.2" />
               <path d="M162 310 C114 346 58 346 12 302" stroke-width="2.4" opacity="0.8" />
-              <!-- Half Royal Medallion at Center Seam -->
               <path d="M0 178 A52 52 0 0 1 0 282" stroke-width="4" fill="rgba(125,211,252,0.16)" />
               <path d="M0 194 A36 36 0 0 1 0 266" stroke-width="2" stroke-dasharray="4 4" />
             </g>
-            <!-- Sparkle Stars on Right Gate -->
             <g fill="#fef08a" opacity="0.88">
               <circle cx="128" cy="86" r="3" /><circle cx="64" cy="76" r="2.5" />
               <circle cx="114" cy="230" r="2.8" /><circle cx="66" cy="378" r="3" />
@@ -2031,63 +2179,72 @@
           </svg>
         </div>
 
-        <!-- CENTER LOCK / ENTER FORM OVER THE CLOSED GATES -->
+        <!-- CENTER ROYAL KEYHOLE & INTERACTIVE CRYSTAL KEY OVER THE CLOSED GATES -->
         <div class="portal-lock-panel">
-          <form id="cinderellaPortalForm" class="w-full max-w-[270px] rounded-3xl bg-[#071133]/92 border-2 border-[#ffd166] p-5 text-center space-y-3.5 shadow-2xl">
-            <div class="text-3xl leading-none">👑✨</div>
-            <div>
-              <h3 id="portalGateTitle" class="font-display text-xl text-[#ffd166]">Akansha's Midnight Gate</h3>
-              <p id="portalGateSubtitle" class="text-[11px] text-[#bae6fd] mt-1 leading-relaxed">
-                Enter your secret birthday passcode to open the Cinderella Portal &amp; reveal your magical tree.
-              </p>
+          <form id="cinderellaPortalForm" class="w-full max-w-[268px] flex flex-col items-center text-center space-y-3.5">
+            <!-- Custom Title & Message (Editable manually in PORTAL_GATE_TEXT at top of script) -->
+            <div id="portalCustomTextWrap" class="hidden rounded-2xl bg-[#071133]/80 border border-[#ffd166]/45 px-4 py-2.5 space-y-1">
+              <h3 id="portalGateTitle" class="hidden font-display text-xl text-[#ffd166]"></h3>
+              <p id="portalGateSubtitle" class="hidden text-xs text-[#e0f2fe] leading-relaxed"></p>
             </div>
-            <div id="portalPasswordWrap" class="space-y-2">
-              <input id="portalPasscodeInput" type="password" placeholder="Akansha's Secret Passcode" class="w-full text-center rounded-xl bg-[#0f1d4d] border-2 border-[#7dd3fc]/60 px-3.5 py-2.5 text-sm font-extrabold text-white focus:outline-none focus:border-[#ffd166]" />
-              <div id="portalPasscodeErr" class="hidden text-[11px] font-bold text-rose-300"></div>
+
+            <!-- Royal Keyhole Medallion -->
+            <div id="portalKeyholeRing" class="keyhole-ring" aria-hidden="true">
+              <svg width="26" height="32" viewBox="0 0 26 32" fill="none">
+                <circle cx="13" cy="11" r="6.5" fill="#fef08a" stroke="#78350f" stroke-width="1.6" />
+                <path d="M10.2 16 L8.2 28 L17.8 28 L15.8 16 Z" fill="#fef08a" stroke="#78350f" stroke-width="1.6" stroke-linejoin="round" />
+              </svg>
             </div>
-            <button id="portalUnlockSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#ffd166] via-[#fef08a] to-[#f59e0b] text-[#1e1b4b] font-extrabold text-sm shadow-lg active:scale-95 transition-transform">
-              Open the Midnight Portal ✨
+
+            <!-- Passcode Input (Shown only when Akansha hasn't unlocked yet) -->
+            <div id="portalPasswordWrap" class="w-full space-y-1.5">
+              <input id="portalPasscodeInput" type="password" placeholder="Secret Passcode" class="w-full text-center rounded-xl bg-[#071133]/92 border-2 border-[#7dd3fc]/70 px-3.5 py-2.5 text-sm font-extrabold text-white focus:outline-none focus:border-[#ffd166] shadow-lg" />
+              <div id="portalPasscodeErr" class="hidden text-[11px] font-bold text-rose-300 bg-[#071133]/85 rounded-lg py-1 px-2"></div>
+            </div>
+
+            <!-- Interactive Crystal Key Turn Button (#2) -->
+            <button id="portalCrystalKeyBtn" type="submit" class="crystal-key-btn">
+              <svg width="118" height="44" viewBox="0 0 118 44" fill="none">
+                <defs>
+                  <linearGradient id="crysKeyGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="45%" stop-color="#bae6fd" />
+                    <stop offset="80%" stop-color="#ffd166" />
+                    <stop offset="100%" stop-color="#38bdf8" />
+                  </linearGradient>
+                </defs>
+                <!-- Faceted Crystal Key Bow -->
+                <polygon points="22,6 34,15 34,29 22,38 10,29 10,15" fill="url(#crysKeyGrad)" stroke="#fef08a" stroke-width="2" />
+                <polygon points="22,12 28,17 28,27 22,32 16,27 16,17" fill="#0b1d52" stroke="#e0f2fe" stroke-width="1.3" />
+                <circle cx="22" cy="22" r="2.6" fill="#fef08a" />
+                <!-- Key Collar & Shaft -->
+                <rect x="34" y="18.5" width="74" height="7" rx="3.5" fill="url(#crysKeyGrad)" stroke="#fef08a" stroke-width="1.6" />
+                <rect x="44" y="15" width="4" height="14" rx="2" fill="#ffd166" />
+                <!-- Ornate Key Teeth -->
+                <path d="M88 25.5 L88 35 L94 35 L94 29 L99 29 L99 36 L105 36 L105 25.5 Z" fill="url(#crysKeyGrad)" stroke="#fef08a" stroke-width="1.4" stroke-linejoin="round" />
+                <!-- Sparkle Glints -->
+                <path d="M12,8 L13.5,11 L16.5,12.5 L13.5,14 L12,17 L10.5,14 L7.5,12.5 L10.5,11 Z" fill="#ffffff" />
+                <path d="M106,8 L107,10.5 L109.5,11.5 L107,12.5 L106,15 L105,12.5 L102.5,11.5 L105,10.5 Z" fill="#fef08a" />
+              </svg>
+              <span id="portalKeyLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-[#fef08a]">Turn Crystal Key ✨</span>
             </button>
           </form>
         </div>
       </div>
     </div>
 
-    <p id="portalBottomHint" class="relative z-[14] mt-5 text-[11px] font-bold text-[#bae6fd]/90 text-center max-w-xs">
-      Only Akansha can open this portal • Plays your special Midnight Birthday Soundtrack 🎵
-    </p>
-  </div>
-
-  <!-- =====================================================================
-       MODAL 7: AKANSHA'S ROYAL CHOICE CARD (APPEARS AFTER MAGICAL TREE REVEAL)
-       ===================================================================== -->
-  <div id="akanshaChoiceOverlay" class="hidden modal-backdrop z-[72] flex items-center justify-center p-4">
-    <div class="aurora-card w-full max-w-sm rounded-3xl p-6 text-center space-y-4 my-auto border-2 border-[#ffd166] shadow-2xl">
-      <div class="text-4xl leading-none">👑🎄✨</div>
-      <div class="space-y-1">
-        <span class="inline-block px-3 py-0.5 rounded-full bg-[#38bdf8]/20 text-[#7dd3fc] border border-[#7dd3fc]/40 text-[10px] font-extrabold uppercase tracking-widest">
-          Portal Unlocked • Your Choice
-        </span>
-        <h3 class="font-display text-2xl text-[#ffd166]">Welcome, Akansha!</h3>
-        <p class="text-xs text-[#e0f2fe]/90 leading-relaxed">
-          Your magical Birthday Tree has appeared. Tap every ornament on the tree to read each friend's wish, or open your Stampbook — it's completely your choice 🎀
-        </p>
-      </div>
-      <div class="space-y-2.5 pt-1">
-        <button id="choiceExploreTreeBtn" type="button" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#059669] to-[#10b981] text-white text-xs font-extrabold border-2 border-[#ffd166] shadow-lg active:scale-95 transition-transform">
-          🎄 Explore the Tree &amp; Click Every Ornament
-        </button>
-        <button id="choiceOpenStampbookBtn" type="button" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold shadow-lg active:scale-95 transition-transform">
-          📖 Open Akansha's Stampbook (Optional Stamping)
-        </button>
-        <button id="choiceViewJobroBtn" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-white/12 text-[#fef3c7] text-xs font-extrabold border border-white/25 active:scale-95 transition-transform">
-          💌 Read Aaditya's Jobro Surprise &amp; Wax Letter
-        </button>
-      </div>
+    <!-- Cinematic Sequence Caption -->
+    <div id="portalSkyCaption" class="portal-sky-caption">
+      <p id="portalSkyCaptionText" class="font-display text-lg sm:text-xl text-[#fef08a] drop-shadow-[0_2px_12px_rgba(56,189,248,0.8)]"></p>
     </div>
+
+    <p id="portalBottomHint" class="portal-bottom-hint hidden relative z-[14] mt-5 text-[11px] font-bold text-[#bae6fd]/90 text-center max-w-xs"></p>
   </div>
 
-  <!-- Audio Elements -->
+  <!-- BOKEH & STARDUST FINALE SWEEP CANVAS (#12) -->
+  <canvas id="finaleBokehCanvas" class="hidden"></canvas>
+
+  <!-- Audio Elements -->  <!-- Audio Elements -->
   <audio id="cassetteAudioEl" playsinline preload="metadata" class="hidden"></audio>
   <audio id="adminPreviewAudioEl" playsinline preload="metadata" class="hidden"></audio>
 
@@ -2113,8 +2270,8 @@
 
     /* === EDIT YOUR BIRTHDAY LETTER HERE === */
     const AADITYA_LETTER = {
-      eyebrow: "WAX-SEALED LETTER",
-      heading: "A Wax-Sealed Birthday Letter from Aaditya",
+      eyebrow: "WAX SEALED LETTER",
+      heading: "A Wax Sealed Birthday Letter from Aaditya",
       bannerSources: ["photos/bannerbg.jpg", "photos/bannerbg.png", "photos/letter-banner.jpg", "photos/letter-banner.png"],
       salutation: "Dear Akansha,",
       paragraphs: [
@@ -2123,6 +2280,14 @@
       ],
       closing: "Warmest wishes,",
       signature: "Aaditya"
+    };
+
+    /* === EDIT YOUR MIDNIGHT PORTAL GATE MESSAGE HERE === */
+    const PORTAL_GATE_TEXT = {
+      topTitle: "Midnight Fairy Tale Portal",
+      title: "",       // Add your own custom gate title here (leave blank for clean crystal key gate)
+      message: "",     // Add your own custom gate message here
+      bottomHint: ""   // Optional note below the gate
     };
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -2216,7 +2381,7 @@
       { text: "ALPHA APPROVED", color: "#be123c" },
       { text: "CERTIFIED JOBRO", color: "#047857" },
       { text: "MADE ME CRY", color: "#1d4ed8" },
-      { text: "DR. DUMB-AHH SEAL", color: "#9333ea" },
+      { text: "DR. DUMB AHH SEAL", color: "#9333ea" },
       { text: "CORE MEMORY", color: "#b45309" },
       { text: "LOVED THIS!", color: "#db2777" }
     ];
@@ -2561,7 +2726,7 @@
     }
 
     function isAnyModalOpen() {
-      const ids = ["cinderellaPortalOverlay", "akanshaChoiceOverlay", "notebookModal", "masterControlModal", "masterPinModal", "photoLightbox", "sealedNoticeModal", "akanshaPasscodeModal"];
+      const ids = ["cinderellaPortalOverlay", "notebookModal", "masterControlModal", "masterPinModal", "photoLightbox", "sealedNoticeModal", "akanshaPasscodeModal"];
       return ids.some((id) => {
         const el = document.getElementById(id);
         return el && !el.classList.contains("hidden");
@@ -2830,11 +2995,32 @@
         } catch { /* waiting for gesture */ }
       },
 
+      playKeyLockClick() {
+        try {
+          this.ensureCtx();
+          const now = this.ctx.currentTime;
+          [1174.66, 1567.98, 2349.32].forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "sine";
+            const t0 = now + i * 0.08;
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.linearRampToValueAtTime(0.14, t0 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.45);
+            osc.connect(gain);
+            gain.connect(this.masterGain);
+            osc.start(t0);
+            osc.stop(t0 + 0.48);
+          });
+        } catch { /* waiting for gesture */ }
+      },
+
       playMidnightChime() {
         try {
           this.ensureCtx();
           const now = this.ctx.currentTime;
-          // Fairy-tale Cinderella harp sparkle + royal midnight bell chime
+          // Fairy tale Cinderella harp sparkle and royal midnight bell chime
           const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0];
           notes.forEach((freq, i) => {
             const osc = this.ctx.createOscillator();
@@ -2849,6 +3035,28 @@
             gain.connect(this.masterGain);
             osc.start(t0);
             osc.stop(t0 + 1.4);
+          });
+        } catch { /* waiting for gesture */ }
+      },
+
+      playTreeLightCascade() {
+        try {
+          this.ensureCtx();
+          const now = this.ctx.currentTime;
+          const harp = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5, 1567.98, 2093];
+          harp.forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "sine";
+            const t0 = now + i * 0.095;
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.linearRampToValueAtTime(0.12, t0 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0008, t0 + 1.1);
+            osc.connect(gain);
+            gain.connect(this.masterGain);
+            osc.start(t0);
+            osc.stop(t0 + 1.15);
           });
         } catch { /* waiting for gesture */ }
       },
@@ -2917,7 +3125,7 @@
           renderCassetteDeck();
           this.playWithFallbacks(track.file, token, () => {
             if (failedCount + 1 < list.length) {
-              showToast(`${track.file} missing — playing next Midnight song ✨`);
+              showToast(`${track.file} missing, playing next Midnight song ✨`);
               this.selectPortalTrack(state.portalTrackIdx + 1, true, failedCount + 1);
             } else {
               this.playing = false;
@@ -3582,74 +3790,333 @@
     }
 
     /* ---------------------------------------------------------------------
-       7A. CINDERELLA MIDNIGHT PORTAL ENGINE (AKANSHA ONLY — DEC 25)
+       7A. GRAND CINDERELLA MIDNIGHT PORTAL SEQUENCE (9 MAGICAL STAGES)
        --------------------------------------------------------------------- */
+    const CONSTELLATION_LETTERS = {
+      A: { pts: [[0,1],[0.5,0],[1,1],[0.24,0.62],[0.76,0.62]], segs: [[0,1],[1,2],[3,4]] },
+      K: { pts: [[0,0],[0,0.5],[0,1],[0.95,0],[0.95,1]], segs: [[0,2],[1,3],[1,4]] },
+      N: { pts: [[0,1],[0,0],[1,1],[1,0]], segs: [[0,1],[1,2],[2,3]] },
+      S: { pts: [[0.95,0.12],[0.5,0],[0.05,0.2],[0.5,0.5],[0.95,0.78],[0.5,1],[0.05,0.88]], segs: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]] },
+      H: { pts: [[0,0],[0,0.5],[0,1],[1,0],[1,0.5],[1,1]], segs: [[0,2],[3,5],[1,4]] }
+    };
+
     const cinderellaPortal = {
       rafId: null,
-      particles: [],
+      bokehRafId: null,
+      timers: [],
       running: false,
       opening: false,
       previewMode: false,
+      awaitingStarTap: false,
+      phase: "closed",
+      seqStartTs: 0,
+      dust: [],
+      keySparks: [],
+      lanterns: [],
+      shootingStars: [],
+      constellationNodes: [],
+      constellationSegs: [],
 
-      startDust() {
+      clearTimers() {
+        this.timers.forEach((id) => clearTimeout(id));
+        this.timers = [];
+      },
+
+      schedule(fn, ms) {
+        this.timers.push(setTimeout(fn, ms));
+      },
+
+      buildConstellation(w, h) {
+        const word = "AKANSHA";
+        const count = word.length;
+        const totalW = Math.min(w * 0.86, 460);
+        const gap = totalW * 0.042;
+        const charW = (totalW - gap * (count - 1)) / count;
+        const charH = Math.min(charW * 1.48, 76);
+        const startX = (w - totalW) * 0.5;
+        const startY = h * 0.37 - charH * 0.5;
+
+        const nodes = [];
+        const segs = [];
+        for (let ci = 0; ci < count; ci++) {
+          const def = CONSTELLATION_LETTERS[word[ci]];
+          const baseIdx = nodes.length;
+          const ox = startX + ci * (charW + gap);
+          def.pts.forEach(([px, py]) => {
+            nodes.push({
+              x: ox + px * charW,
+              y: startY + py * charH,
+              tw: Math.random() * Math.PI * 2,
+              vx: (Math.random() - 0.5) * 1.6,
+              vy: -0.6 - Math.random() * 1.5
+            });
+          });
+          def.segs.forEach(([a, b]) => segs.push([baseIdx + a, baseIdx + b]));
+        }
+        this.constellationNodes = nodes;
+        this.constellationSegs = segs;
+      },
+
+      spawnKeySparks(cx, cy) {
+        this.keySparks = Array.from({ length: 34 }, () => {
+          const a = Math.random() * Math.PI * 2;
+          const spd = 2.4 + Math.random() * 5.6;
+          return {
+            x: cx, y: cy,
+            vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+            size: 2.2 + Math.random() * 3.4,
+            life: 1,
+            color: Math.random() > 0.45 ? "#fef08a" : "#7dd3fc"
+          };
+        });
+      },
+
+      spawnLanterns(w, h) {
+        this.lanterns = Array.from({ length: 18 }, (_, i) => ({
+          x: w * (0.06 + Math.random() * 0.88),
+          y: h + 24 + i * (h * 0.065),
+          vy: 0.75 + Math.random() * 0.95,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.018 + Math.random() * 0.016,
+          size: 11 + Math.random() * 9,
+          alpha: 0.72 + Math.random() * 0.25
+        }));
+      },
+
+      spawnShootingStars(w, h) {
+        this.shootingStars = [
+          { delay: 2600, dur: 1450, sx: w * 0.08, sy: h * 0.16, cx: w * 0.46, cy: h * 0.08, ex: w * 0.88, ey: h * 0.34, color: "#fef08a", trail: [] },
+          { delay: 3350, dur: 1400, sx: w * 0.92, sy: h * 0.14, cx: w * 0.52, cy: h * 0.24, ex: w * 0.14, ey: h * 0.42, color: "#7dd3fc", trail: [] },
+          { delay: 4050, dur: 1500, sx: w * 0.12, sy: h * 0.54, cx: w * 0.5, cy: h * 0.22, ex: w * 0.5, ey: h * 0.44, color: "#ffffff", trail: [] }
+        ];
+      },
+
+      drawStarShape(ctx, x, y, r, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.translate(x, y);
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 1.5);
+        ctx.lineTo(r * 0.42, -r * 0.42);
+        ctx.lineTo(r * 1.5, 0);
+        ctx.lineTo(r * 0.42, r * 0.42);
+        ctx.lineTo(0, r * 1.5);
+        ctx.lineTo(-r * 0.42, r * 0.42);
+        ctx.lineTo(-r * 1.5, 0);
+        ctx.lineTo(-r * 0.42, -r * 0.42);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      },
+
+      startCanvas() {
         const canvas = document.getElementById("cinderellaDustCanvas");
         if (!canvas) return;
         const ctx = canvas.getContext("2d");
-        const resize = () => {
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
-        };
-        resize();
-        this.particles = Array.from({ length: 65 }, (_, i) => ({
-          angle: (i / 65) * Math.PI * 2,
-          radius: 26 + Math.random() * Math.min(canvas.width, canvas.height) * 0.44,
-          y: Math.random() * canvas.height,
-          vy: -(0.6 + Math.random() * 1.4),
-          speed: (0.012 + Math.random() * 0.022) * (i % 2 === 0 ? 1 : -1),
-          size: 1.8 + Math.random() * 3.4,
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const w = canvas.width, h = canvas.height;
+
+        this.dust = Array.from({ length: 62 }, (_, i) => ({
+          angle: (i / 62) * Math.PI * 2,
+          radius: 26 + Math.random() * Math.min(w, h) * 0.44,
+          y: Math.random() * h,
+          vy: -(0.55 + Math.random() * 1.25),
+          speed: (0.011 + Math.random() * 0.02) * (i % 2 === 0 ? 1 : -1),
+          size: 1.7 + Math.random() * 3.1,
           color: i % 3 === 0 ? "#ffd166" : (i % 3 === 1 ? "#7dd3fc" : "#ffffff"),
           twinkle: Math.random() * Math.PI * 2
         }));
+        this.keySparks = [];
+        this.lanterns = [];
+        this.shootingStars = [];
+        this.buildConstellation(w, h);
+
         this.running = true;
         let lastTs = 0;
 
         const frame = (ts) => {
           if (!this.running) return;
-          if (!lastTs || ts - lastTs >= 28) {
+          if (!lastTs || ts - lastTs >= 26) {
             lastTs = ts;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            const cx = canvas.width * 0.5;
-            const burst = this.opening ? 2.4 : 1;
-            for (let i = 0; i < this.particles.length; i++) {
-              const p = this.particles[i];
+            ctx.clearRect(0, 0, w, h);
+            const cx = w * 0.5;
+            const elapsed = this.seqStartTs ? (performance.now() - this.seqStartTs) : 0;
+
+            // 1. Ambient Swirling Cinderella Stardust
+            const burst = this.opening ? 1.85 : 1;
+            for (let i = 0; i < this.dust.length; i++) {
+              const p = this.dust[i];
               p.angle += p.speed * burst;
               p.y += p.vy * burst;
-              p.twinkle += 0.12;
-              if (this.opening) p.radius += 1.9;
-              if (p.y < -12) {
-                p.y = canvas.height + 12;
-                p.radius = 28 + Math.random() * Math.min(canvas.width, canvas.height) * 0.42;
+              p.twinkle += 0.11;
+              if (p.y < -14) {
+                p.y = h + 14;
+                p.radius = 28 + Math.random() * Math.min(w, h) * 0.44;
               }
               const x = cx + Math.cos(p.angle) * p.radius;
-              const alpha = 0.42 + 0.55 * Math.abs(Math.sin(p.twinkle));
-              ctx.save();
-              ctx.globalAlpha = alpha;
-              ctx.fillStyle = p.color;
-              ctx.translate(x, p.y);
-              // 4-point diamond star sparkle
-              const s = p.size * (this.opening ? 1.35 : 1);
-              ctx.beginPath();
-              ctx.moveTo(0, -s * 1.5);
-              ctx.lineTo(s * 0.45, -s * 0.45);
-              ctx.lineTo(s * 1.5, 0);
-              ctx.lineTo(s * 0.45, s * 0.45);
-              ctx.lineTo(0, s * 1.5);
-              ctx.lineTo(-s * 0.45, s * 0.45);
-              ctx.lineTo(-s * 1.5, 0);
-              ctx.lineTo(-s * 0.45, -s * 0.45);
-              ctx.closePath();
-              ctx.fill();
-              ctx.restore();
+              const a = 0.35 + 0.55 * Math.abs(Math.sin(p.twinkle));
+              this.drawStarShape(ctx, x, p.y, p.size, p.color, a);
+            }
+
+            // 2. Crystal Key Unlock Sparks (#2)
+            if (this.keySparks.length) {
+              this.keySparks = this.keySparks.filter((sp) => {
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.vx *= 0.96;
+                sp.vy *= 0.96;
+                sp.life -= 0.032;
+                if (sp.life > 0) this.drawStarShape(ctx, sp.x, sp.y, sp.size * sp.life, sp.color, sp.life);
+                return sp.life > 0;
+              });
+            }
+
+            // 3. Floating Royal Lanterns (#8)
+            if (this.lanterns.length && elapsed > 1800) {
+              for (let i = 0; i < this.lanterns.length; i++) {
+                const L = this.lanterns[i];
+                L.y -= L.vy;
+                L.sway += L.swaySpeed;
+                const lx = L.x + Math.sin(L.sway) * 14;
+                if (L.y < -40) L.y = h + 36;
+                const fadeEdge = Math.min(1, Math.max(0, (h - L.y + 40) / 110));
+                const alpha = L.alpha * fadeEdge;
+                ctx.save();
+                ctx.globalAlpha = alpha * 0.32;
+                ctx.fillStyle = "#fbbf24";
+                ctx.beginPath();
+                ctx.arc(lx, L.y, L.size * 1.75, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = alpha;
+                const lg = ctx.createLinearGradient(lx, L.y - L.size, lx, L.y + L.size);
+                lg.addColorStop(0, "#fffbeb");
+                lg.addColorStop(0.55, "#fcd34d");
+                lg.addColorStop(1, "#ea580c");
+                ctx.fillStyle = lg;
+                ctx.beginPath();
+                ctx.roundRect(lx - L.size * 0.56, L.y - L.size * 0.72, L.size * 1.12, L.size * 1.44, L.size * 0.36);
+                ctx.fill();
+                ctx.fillStyle = "#78350f";
+                ctx.fillRect(lx - L.size * 0.35, L.y + L.size * 0.65, L.size * 0.7, 2.5);
+                ctx.restore();
+              }
+            }
+
+            // 4. Three Shooting Star Wish Trails (#6)
+            if (this.shootingStars.length && elapsed > 2500) {
+              this.shootingStars.forEach((st) => {
+                const t = (elapsed - st.delay) / st.dur;
+                if (t < 0 || t > 1.35) return;
+                const clamped = Math.min(1, t);
+                const inv = 1 - clamped;
+                const x = inv * inv * st.sx + 2 * inv * clamped * st.cx + clamped * clamped * st.ex;
+                const y = inv * inv * st.sy + 2 * inv * clamped * st.cy + clamped * clamped * st.ey;
+                if (t <= 1) {
+                  st.trail.push({ x, y });
+                  if (st.trail.length > 22) st.trail.shift();
+                } else if (st.trail.length) {
+                  st.trail.shift();
+                }
+                for (let k = 1; k < st.trail.length; k++) {
+                  const ratio = k / st.trail.length;
+                  ctx.save();
+                  ctx.strokeStyle = st.color;
+                  ctx.globalAlpha = ratio * 0.85;
+                  ctx.lineWidth = ratio * 4.2;
+                  ctx.lineCap = "round";
+                  ctx.beginPath();
+                  ctx.moveTo(st.trail[k - 1].x, st.trail[k - 1].y);
+                  ctx.lineTo(st.trail[k].x, st.trail[k].y);
+                  ctx.stroke();
+                  ctx.restore();
+                }
+                if (t <= 1) {
+                  this.drawStarShape(ctx, x, y, 5.2, "#ffffff", 1);
+                  this.drawStarShape(ctx, x, y, 3.6, st.color, 0.95);
+                }
+              });
+            }
+
+            // 5. AKANSHA Constellation Name Reveal (#7)
+            if (elapsed >= 4500 && elapsed <= 8200 && this.constellationNodes.length) {
+              const drawProg = Math.min(1, (elapsed - 4500) / 1450);
+              const dissolveProg = elapsed > 7000 ? Math.min(1, (elapsed - 7000) / 1100) : 0;
+              const lineAlpha = Math.max(0, 1 - dissolveProg * 1.45) * 0.82;
+
+              if (lineAlpha > 0.02) {
+                const segCount = this.constellationSegs.length;
+                const drawnExact = drawProg * segCount;
+                ctx.save();
+                ctx.strokeStyle = "#fde68a";
+                ctx.lineWidth = 2;
+                ctx.lineCap = "round";
+                ctx.globalAlpha = lineAlpha;
+                for (let sIdx = 0; sIdx < segCount; sIdx++) {
+                  const localP = Math.max(0, Math.min(1, drawnExact - sIdx));
+                  if (localP <= 0) break;
+                  const [a, b] = this.constellationSegs[sIdx];
+                  const na = this.constellationNodes[a];
+                  const nb = this.constellationNodes[b];
+                  ctx.beginPath();
+                  ctx.moveTo(na.x, na.y);
+                  ctx.lineTo(na.x + (nb.x - na.x) * localP, na.y + (nb.y - na.y) * localP);
+                  ctx.stroke();
+                }
+                ctx.restore();
+              }
+
+              const nodeVisibleCount = Math.ceil(drawProg * this.constellationNodes.length);
+              for (let ni = 0; ni < nodeVisibleCount; ni++) {
+                const n = this.constellationNodes[ni];
+                n.tw += 0.14;
+                const dx = dissolveProg > 0 ? n.vx * dissolveProg * 48 : 0;
+                const dy = dissolveProg > 0 ? n.vy * dissolveProg * 48 : 0;
+                const alpha = (1 - dissolveProg) * (0.72 + 0.28 * Math.sin(n.tw));
+                if (alpha > 0.02) {
+                  this.drawStarShape(ctx, n.x + dx, n.y + dy, 3.6, "#fffbeb", alpha);
+                  this.drawStarShape(ctx, n.x + dx, n.y + dy, 2.2, "#ffd166", alpha);
+                }
+              }
+            }
+
+            // 6. Fairy Godmother Double Helix Swirl Transformation (#5)
+            if (elapsed >= 7100) {
+              const sp = Math.min(1, (elapsed - 7100) / 2400);
+              const baseY = h * 0.84;
+              const topY = h * 0.18;
+              const currentTopY = baseY - (baseY - topY) * sp;
+
+              for (let strand = 0; strand < 2; strand++) {
+                ctx.save();
+                ctx.beginPath();
+                const steps = 46;
+                for (let k = 0; k <= steps; k++) {
+                  const frac = (k / steps) * sp;
+                  const yy = baseY - (baseY - topY) * frac;
+                  const coneR = Math.min(w * 0.36, 170) * (1 - frac * 0.88);
+                  const theta = frac * Math.PI * 7.5 + strand * Math.PI + (elapsed * 0.0045);
+                  const xx = cx + Math.cos(theta) * coneR;
+                  if (k === 0) ctx.moveTo(xx, yy);
+                  else ctx.lineTo(xx, yy);
+                }
+                ctx.strokeStyle = strand === 0 ? "rgba(186, 230, 253, 0.88)" : "rgba(254, 240, 138, 0.85)";
+                ctx.lineWidth = strand === 0 ? 4.5 : 3;
+                ctx.lineCap = "round";
+                ctx.stroke();
+                ctx.restore();
+              }
+
+              for (let d = 0; d < 24; d++) {
+                const frac = (d / 24) * sp;
+                const yy = baseY - (baseY - topY) * frac;
+                const coneR = Math.min(w * 0.38, 178) * (1 - frac * 0.84);
+                const theta = frac * Math.PI * 8 + d + elapsed * 0.006;
+                const xx = cx + Math.cos(theta) * coneR;
+                this.drawStarShape(ctx, xx, yy, 2.5 + (1 - frac) * 2.5, d % 2 === 0 ? "#e0f2fe" : "#ffd166", 0.9);
+              }
+              this.drawStarShape(ctx, cx, currentTopY, 6 + sp * 6, "#fffbeb", 0.96);
             }
           }
           this.rafId = requestAnimationFrame(frame);
@@ -3657,25 +4124,71 @@
         this.rafId = requestAnimationFrame(frame);
       },
 
-      stopDust() {
+      stopCanvas() {
         this.running = false;
         if (this.rafId) cancelAnimationFrame(this.rafId);
         this.rafId = null;
       },
 
+      setSkyCaption(text) {
+        const wrap = document.getElementById("portalSkyCaption");
+        const el = document.getElementById("portalSkyCaptionText");
+        if (!wrap || !el) return;
+        if (!text) {
+          wrap.classList.remove("visible");
+          return;
+        }
+        el.textContent = text;
+        wrap.classList.add("visible");
+      },
+
+      applyCustomGateText() {
+        const headerTitle = document.getElementById("portalHeaderTitle");
+        if (headerTitle && PORTAL_GATE_TEXT.topTitle) {
+          headerTitle.textContent = PORTAL_GATE_TEXT.topTitle;
+        }
+        const wrap = document.getElementById("portalCustomTextWrap");
+        const titleEl = document.getElementById("portalGateTitle");
+        const subEl = document.getElementById("portalGateSubtitle");
+        const hintEl = document.getElementById("portalBottomHint");
+
+        const t = (PORTAL_GATE_TEXT.title || "").trim();
+        const m = (PORTAL_GATE_TEXT.message || "").trim();
+        const b = (PORTAL_GATE_TEXT.bottomHint || "").trim();
+
+        if (titleEl) {
+          titleEl.textContent = t;
+          titleEl.classList.toggle("hidden", !t);
+        }
+        if (subEl) {
+          subEl.textContent = m;
+          subEl.classList.toggle("hidden", !m);
+        }
+        if (wrap) wrap.classList.toggle("hidden", !t && !m);
+        if (hintEl) {
+          hintEl.textContent = b;
+          hintEl.classList.toggle("hidden", !b);
+        }
+      },
+
       openGateModal({ requirePasscode = true, isPreview = false } = {}) {
         const overlay = document.getElementById("cinderellaPortalOverlay");
         if (!overlay) return;
+        this.clearTimers();
         this.opening = false;
         this.previewMode = isPreview;
-        overlay.classList.remove("hidden", "portal-opening", "portal-fade-out");
+        this.seqStartTs = 0;
+
+        overlay.classList.remove("hidden", "portal-opening", "portal-walkthrough", "portal-fade-out");
+        document.getElementById("portalCrystalKeyBtn")?.classList.remove("key-turning");
+        document.getElementById("portalKeyholeRing")?.classList.remove("lock-unlocked");
+        this.setSkyCaption("");
+        this.applyCustomGateText();
 
         const passWrap = document.getElementById("portalPasswordWrap");
         const passInput = document.getElementById("portalPasscodeInput");
         const errEl = document.getElementById("portalPasscodeErr");
-        const titleEl = document.getElementById("portalGateTitle");
-        const subEl = document.getElementById("portalGateSubtitle");
-        const btnEl = document.getElementById("portalUnlockSubmitBtn");
+        const keyLbl = document.getElementById("portalKeyLabel");
 
         if (errEl) errEl.classList.add("hidden");
         if (passInput) passInput.value = "";
@@ -3683,40 +4196,35 @@
         const needsPass = requirePasscode && !state.akanshaUnlocked && !isPreview;
         if (passWrap) passWrap.classList.toggle("hidden", !needsPass);
         if (passInput) passInput.required = needsPass;
+        if (keyLbl) keyLbl.textContent = needsPass ? "Unlock & Turn Crystal Key ✨" : "Turn Crystal Key ✨";
 
-        if (needsPass) {
-          titleEl.textContent = "Akansha's Midnight Gate";
-          subEl.textContent = "The clock struck twelve! Enter your secret passcode to open the Cinderella Portal & reveal your tree.";
-          btnEl.textContent = "Unlock & Open Portal ✨";
-        } else {
-          titleEl.textContent = isPreview ? "Cinderella Portal Preview" : "Welcome Home, Akansha 👑";
-          subEl.textContent = "Midnight has arrived! Tap below to open the enchanted gates with your Birthday Soundtrack.";
-          btnEl.textContent = "Open the Midnight Portal ✨";
-        }
-
-        this.startDust();
+        this.startCanvas();
       },
 
       closeOverlay() {
+        this.clearTimers();
         const overlay = document.getElementById("cinderellaPortalOverlay");
-        if (overlay) overlay.classList.add("hidden");
-        overlay?.classList.remove("portal-opening", "portal-fade-out");
+        if (overlay) {
+          overlay.classList.add("hidden");
+          overlay.classList.remove("portal-opening", "portal-walkthrough", "portal-fade-out");
+        }
+        this.setSkyCaption("");
         this.opening = false;
-        this.stopDust();
+        this.stopCanvas();
       },
 
       triggerOpeningSequence() {
         const overlay = document.getElementById("cinderellaPortalOverlay");
         if (!overlay || this.opening) return;
         this.opening = true;
+        this.clearTimers();
         state.portalShownThisSession = true;
         try { localStorage.setItem("akansha_midnight_portal_seen_2026", "1"); } catch {}
 
-        // Start dedicated 3-song Midnight Portal Soundtrack & Cinderella chime inside user gesture
-        audioEngine.playMidnightChime();
+        // Start 3 song Midnight Portal Soundtrack & crystal key sound inside user gesture
+        audioEngine.playKeyLockClick();
         audioEngine.startPortalSoundtrack();
 
-        // Unlock vault cleanly
         if (this.previewMode) {
           state.vipPreview = true;
         } else {
@@ -3725,37 +4233,181 @@
         }
         syncVaultUI();
 
-        // Swing the 3D Cinderella Royal Gates wide open & expand celestial vortex
-        overlay.classList.add("portal-opening");
+        // STAGE 1 (0ms): Interactive Crystal Key turns into keyhole medallion (#2)
+        const keyBtn = document.getElementById("portalCrystalKeyBtn");
+        const keyhole = document.getElementById("portalKeyholeRing");
+        if (keyBtn) keyBtn.classList.add("key-turning");
+        if (keyhole) keyhole.classList.add("lock-unlocked");
 
-        // Scroll tree smoothly into view underneath while portal blooms
-        setTimeout(() => {
+        const canvas = document.getElementById("cinderellaDustCanvas");
+        if (canvas) {
+          this.spawnKeySparks(canvas.width * 0.5, canvas.height * 0.48);
+          this.spawnLanterns(canvas.width, canvas.height);
+          this.spawnShootingStars(canvas.width, canvas.height);
+        }
+        this.seqStartTs = performance.now();
+
+        // STAGE 2 (750ms): Midnight clock hits XII & twin sapphire gold gates swing wide open
+        this.schedule(() => {
+          audioEngine.playMidnightChime();
+          overlay.classList.add("portal-opening");
+        }, 750);
+
+        // STAGE 3 (2150ms): Camera walkthrough zoom through the open arch (#3) + lanterns rise (#8)
+        this.schedule(() => {
+          overlay.classList.add("portal-walkthrough");
+        }, 2150);
+
+        // STAGE 4 (4600ms): AKANSHA Constellation traces across the sky (#7) after shooting stars (#6)
+        this.schedule(() => {
+          this.setSkyCaption("✨ Make a Birthday Wish ✨");
+        }, 4600);
+
+        // STAGE 5 (7100ms): Fairy Godmother stardust swirl summons the tree (#5)
+        this.schedule(() => {
+          this.setSkyCaption("🪄 Summoning Your Birthday Tree 🎄");
           const treeSec = document.getElementById("treeCardSection");
           if (treeSec) treeSec.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 1150);
+        }, 7100);
 
-        // Fade portal out into the magically appearing Birthday Christmas Tree
-        setTimeout(() => {
+        // STAGE 6 (9300ms): Fade portal smoothly onto the silhouetted tree awaiting Topper Star tap (#10)
+        this.schedule(() => {
+          this.setSkyCaption("");
+          this.prepareSilhouettedTree();
           overlay.classList.add("portal-fade-out");
-          const treeStage = document.getElementById("treeStageWrap");
-          const treeSec = document.getElementById("treeCardSection");
-          if (treeStage) {
-            treeStage.classList.remove("tree-magic-appear");
-            void treeStage.offsetWidth;
-            treeStage.classList.add("tree-magic-appear");
-          }
-          if (treeSec) {
-            treeSec.classList.remove("tree-section-flash");
-            void treeSec.offsetWidth;
-            treeSec.classList.add("tree-section-flash");
-          }
-        }, 2050);
+        }, 9300);
 
-        // Finish portal cleanup & show Akansha's Royal Choice Card
-        setTimeout(() => {
+        // STAGE 7 (10200ms): Clear portal overlay so Akansha can tap the Topper Star freely
+        this.schedule(() => {
           this.closeOverlay();
-          document.getElementById("akanshaChoiceOverlay")?.classList.remove("hidden");
-        }, 2850);
+          const treeSec = document.getElementById("treeCardSection");
+          if (treeSec) treeSec.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 10200);
+      },
+
+      prepareSilhouettedTree() {
+        this.awaitingStarTap = true;
+        const treeStage = document.getElementById("treeStageWrap");
+        const tapBtn = document.getElementById("tapStarToLightBtn");
+        if (treeStage) {
+          treeStage.classList.add("tree-awaiting-star");
+          treeStage.classList.remove("tree-magic-appear");
+          void treeStage.offsetWidth;
+          treeStage.classList.add("tree-magic-appear");
+        }
+        if (tapBtn) tapBtn.classList.remove("hidden");
+        document.querySelectorAll("#treeLightsLayer .fairy-dot").forEach((el) => el.classList.add("light-off"));
+      },
+
+      lightUpTreeFromStar() {
+        if (!this.awaitingStarTap) return;
+        this.awaitingStarTap = false;
+
+        const treeStage = document.getElementById("treeStageWrap");
+        const treeSec = document.getElementById("treeCardSection");
+        const tapBtn = document.getElementById("tapStarToLightBtn");
+
+        if (tapBtn) tapBtn.classList.add("hidden");
+        if (treeStage) treeStage.classList.remove("tree-awaiting-star");
+        if (treeSec) {
+          treeSec.classList.remove("tree-section-flash");
+          void treeSec.offsetWidth;
+          treeSec.classList.add("tree-section-flash");
+        }
+
+        audioEngine.playTreeLightCascade();
+
+        // Cascade 34 fairy lights ON row by row from top to bottom (#10)
+        const dots = Array.from(document.querySelectorAll("#treeLightsLayer .fairy-dot"));
+        dots.forEach((dot) => {
+          const cy = parseFloat(dot.getAttribute("cy") || "300");
+          const delayMs = Math.max(0, Math.round(((cy - 140) / 400) * 1150));
+          setTimeout(() => dot.classList.remove("light-off"), delayMs);
+        });
+
+        // Ornaments glide smoothly onto their branches like glowing fireflies (#11)
+        const nodes = Array.from(document.querySelectorAll("#treeOrnamentsOverlay .tree-ornament-node"));
+        nodes.forEach((node, idx) => {
+          const leftPct = parseFloat(node.style.left || "50");
+          const fromX = leftPct < 50 ? "-85px" : (leftPct > 50 ? "85px" : "0px");
+          const fromY = "-38px";
+          node.style.setProperty("--glide-x", fromX);
+          node.style.setProperty("--glide-y", fromY);
+          node.style.setProperty("--glide-delay", `${160 + idx * 95}ms`);
+          node.classList.remove("ornament-glide-in");
+          void node.offsetWidth;
+          node.classList.add("ornament-glide-in");
+        });
+
+        // Bokeh & Stardust Finale Sweep across the screen (#12)
+        setTimeout(() => this.runBokehFinaleSweep(), 720);
+        setTimeout(() => {
+          showToast("Your Birthday Tree is lit! Tap any ornament to read each wish 🎄✨");
+        }, 1250);
+      },
+
+      runBokehFinaleSweep() {
+        const canvas = document.getElementById("finaleBokehCanvas");
+        if (!canvas) return;
+        canvas.classList.remove("hidden");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width, h = canvas.height;
+        const cx = w * 0.5, cy = h * 0.46;
+
+        const orbs = Array.from({ length: 48 }, (_, i) => {
+          const ang = (i / 48) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+          const spd = 2.6 + Math.random() * 5.8;
+          return {
+            x: cx + (Math.random() - 0.5) * 40,
+            y: cy + (Math.random() - 0.5) * 40,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.8,
+            r: 5 + Math.random() * 18,
+            color: i % 3 === 0 ? "#7dd3fc" : (i % 3 === 1 ? "#fef08a" : "#ffffff"),
+            isStar: i % 4 === 0,
+            alpha: 0.72 + Math.random() * 0.25
+          };
+        });
+
+        const startTs = performance.now();
+        const dur = 2100;
+        const tick = (now) => {
+          const p = (now - startTs) / dur;
+          if (p >= 1) {
+            ctx.clearRect(0, 0, w, h);
+            canvas.classList.add("hidden");
+            return;
+          }
+          ctx.clearRect(0, 0, w, h);
+          const fade = p < 0.2 ? (p / 0.2) : (1 - (p - 0.2) / 0.8);
+          for (let i = 0; i < orbs.length; i++) {
+            const o = orbs[i];
+            o.x += o.vx;
+            o.y += o.vy;
+            o.vx *= 0.985;
+            o.vy *= 0.985;
+            const a = Math.max(0, o.alpha * fade);
+            if (o.isStar) {
+              this.drawStarShape(ctx, o.x, o.y, Math.min(6, o.r * 0.45), o.color, a);
+            } else {
+              ctx.save();
+              ctx.globalAlpha = a * 0.42;
+              ctx.fillStyle = o.color;
+              ctx.beginPath();
+              ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.globalAlpha = a * 0.65;
+              ctx.strokeStyle = "#ffffff";
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+          this.bokehRafId = requestAnimationFrame(tick);
+        };
+        this.bokehRafId = requestAnimationFrame(tick);
       }
     };
 
@@ -3780,7 +4432,6 @@
           : "All friend wishes remain sealed and private until December 25, 2026 at 12:00 AM IST. 😰";
       }
 
-      // If clock hits midnight live (or Akansha opens on Dec 25 for the first time with her unlocked device/link)
       if (reached && !state.portalShownThisSession) {
         let alreadySeen = false;
         try { alreadySeen = localStorage.getItem("akansha_midnight_portal_seen_2026") === "1"; } catch {}
@@ -4001,11 +4652,6 @@
       wireTreePagerControls();
 
       const count = state.wishes.length;
-      const capDisplay = Math.max(MAX_ORNAMENT_CAPACITY, count);
-      document.getElementById("wishCounterLine").textContent =
-        count === 1
-          ? `1 / ${capDisplay} ornament hung on the tree so far.`
-          : `${count} / ${capDisplay} ornaments hung on the tree so far.`;
       document.getElementById("fbWishCount").textContent = String(count);
 
       const unlocked = isVaultUnlocked();
@@ -4062,7 +4708,7 @@
         if (totalPages > 1) {
           const shownEnd = Math.min(count, startIdx + pageWishes.length);
           if (pageLabel) pageLabel.textContent = `Tree ${state.treePageIdx + 1} of ${totalPages}`;
-          if (pageSubLabel) pageSubLabel.textContent = `Showing ${startIdx + 1}–${shownEnd} of ${count} • Tree Capacity ${capDisplay}`;
+          if (pageSubLabel) pageSubLabel.textContent = `Showing ${startIdx + 1} to ${shownEnd} of ${count} wishes`;
           if (prevBtn) prevBtn.disabled = state.treePageIdx <= 0;
           if (nextBtn) nextBtn.disabled = state.treePageIdx >= totalPages - 1;
           if (dotsWrap) {
@@ -4134,7 +4780,7 @@
       if (wall && wallGrid) {
         wall.classList.toggle("hidden", !state.showAllOrnamentsWall || count === 0);
         if (state.showAllOrnamentsWall && count > 0) {
-          if (wallTitle) wallTitle.textContent = `All ${count} / ${capDisplay} Ornaments`;
+          if (wallTitle) wallTitle.textContent = `All ${count} Ornaments`;
           wallGrid.innerHTML = "";
           state.wishes.forEach((w, realIdx) => {
             const tile = document.createElement("button");
@@ -4172,7 +4818,7 @@
           </div>
         `;
         const imgEl = card.querySelector("img");
-        card.addEventListener("click", () => openLightbox(imgEl.src, `${item.title} — ${item.caption}`));
+        card.addEventListener("click", () => openLightbox(imgEl.src, `${item.title} • ${item.caption}`));
         grid.appendChild(card);
       });
 
@@ -4686,7 +5332,7 @@
       const rows = [];
       for (let i = 0; i < state.playlist.length; i++) {
         const track = state.playlist[i];
-        let ok = false, statusText = "404 Missing", sizeText = "—";
+        let ok = false, statusText = "404 Missing", sizeText = "N/A";
         const testUrls = [
           { url: encodeURI(track.file), tag: "OK" },
           { url: `${GITHUB_RAW_BASE}${encodeURI(track.file.replace(/^\/+/, ""))}`, tag: "OK (GitHub Raw)" }
@@ -4712,7 +5358,7 @@
           const catUrls = await resolveFromGitHubCatalog(track.file);
           if (catUrls.length) {
             ok = true;
-            statusText = "OK (Auto-Matched)";
+            statusText = "OK (Auto Matched)";
             sizeText = "GitHub";
           }
         }
@@ -4727,7 +5373,7 @@
       rows.push(`<div class="pt-1 text-[10px] font-extrabold uppercase tracking-wider text-[#7dd3fc]">Midnight Portal Soundtrack (3 Tracks)</div>`);
       for (let j = 0; j < PORTAL_PLAYLIST.length; j++) {
         const pTrack = PORTAL_PLAYLIST[j];
-        let pOk = false, pStatus = "404 Missing", pSize = "—";
+        let pOk = false, pStatus = "404 Missing", pSize = "N/A";
         const pUrls = buildAudioFallbacks(pTrack.file).slice(0, 6);
         for (const u of pUrls) {
           try {
@@ -5226,22 +5872,17 @@
         cinderellaPortal.triggerOpeningSequence();
       });
 
-      // Akansha's Post-Portal Choice Card Actions
-      document.getElementById("choiceExploreTreeBtn")?.addEventListener("click", () => {
-        document.getElementById("akanshaChoiceOverlay")?.classList.add("hidden");
-        document.getElementById("treeCardSection")?.scrollIntoView({ behavior: "smooth", block: "center" });
-        showToast("Tap any ornament on the tree to read each wish 🎄✨");
+      // Tap the Tree Topper Star (or the Beacon Pill) to Light the Tree Row by Row (#10, #11, #12)
+      document.getElementById("treeTopperStarGroup")?.addEventListener("click", () => {
+        if (cinderellaPortal.awaitingStarTap) {
+          cinderellaPortal.lightUpTreeFromStar();
+        } else {
+          audioEngine.playTreeLightCascade();
+          cinderellaPortal.runBokehFinaleSweep();
+        }
       });
-      document.getElementById("choiceOpenStampbookBtn")?.addEventListener("click", () => {
-        document.getElementById("akanshaChoiceOverlay")?.classList.add("hidden");
-        state.currentPageIdx = 0;
-        renderNotebookPage();
-        renderAkanshaStampTray();
-        document.getElementById("notebookModal")?.classList.remove("hidden");
-      });
-      document.getElementById("choiceViewJobroBtn")?.addEventListener("click", () => {
-        document.getElementById("akanshaChoiceOverlay")?.classList.add("hidden");
-        setTimeout(() => document.getElementById("jobroSurpriseSection")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+      document.getElementById("tapStarToLightBtn")?.addEventListener("click", () => {
+        cinderellaPortal.lightUpTreeFromStar();
       });
 
       // VIP Preview Controls
@@ -5300,7 +5941,7 @@
         });
         renderSongOrderFixer();
         renderCassetteDeck();
-        showToast(`Added songs/song${nextNum}.mp3 — edit title/artist & tap Save.`);
+        showToast(`Added songs/song${nextNum}.mp3, edit title/artist & tap Save.`);
       });
       document.getElementById("runAudioHealthBtn").addEventListener("click", runAudioHealthCheck);
 
