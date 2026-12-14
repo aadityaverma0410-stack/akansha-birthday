@@ -2639,7 +2639,7 @@
   <!-- BOKEH & STARDUST FINALE SWEEP CANVAS (#12) -->
   <canvas id="finaleBokehCanvas" class="hidden"></canvas>
 
-  <!-- Audio Elements -->  <!-- Audio Elements -->
+  <!-- Audio Elements -->
   <audio id="cassetteAudioEl" playsinline preload="metadata" class="hidden"></audio>
   <audio id="adminPreviewAudioEl" playsinline preload="metadata" class="hidden"></audio>
 
@@ -6576,14 +6576,7 @@
   <section class="letter-box">
     <div class="wish-num">WAX SEALED BIRTHDAY LETTER</div>
     <h3 style="color:#be123c;margin:4px 0 12px;">${escapeHtml(AADITYA_LETTER.heading)}</h3>
-    <p class="wish-body"><strong>${escapeHtml(AADITYA_LETTER.salutation)}</strong>
-
-${AADITYA_LETTER.paragraphs.map((p) => escapeHtml(p)).join("
-
-")}
-
-${escapeHtml(AADITYA_LETTER.closing)}
-<strong>${escapeHtml(AADITYA_LETTER.signature)}</strong></p>
+    <p class="wish-body"><strong>${escapeHtml(AADITYA_LETTER.salutation)}</strong><br/><br/>${AADITYA_LETTER.paragraphs.map((p) => escapeHtml(p)).join("<br/><br/>")}<br/><br/>${escapeHtml(AADITYA_LETTER.closing)}<br/><strong>${escapeHtml(AADITYA_LETTER.signature)}</strong></p>
   </section>
   ${wishesHtml}
   <section class="credits-box">
