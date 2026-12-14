@@ -289,15 +289,15 @@
       border: none !important;
       box-shadow: none !important;
       object-fit: contain;
-      filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.52));
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
       display: block;
-      width: 46px;
-      height: 46px;
+      width: 40px;
+      height: 40px;
     }
     .ornament-coded-clean {
-      filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.5));
-      width: 44px;
-      height: 44px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.48));
+      width: 38px;
+      height: 38px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -310,8 +310,8 @@
       align-items: center;
     }
     .bauble-cap {
-      width: 14px;
-      height: 6px;
+      width: 12px;
+      height: 5px;
       border-radius: 3px 3px 1px 1px;
       background: linear-gradient(90deg, #b45309 0%, #fef08a 50%, #b45309 100%);
       border: 1px solid #fffbeb;
@@ -321,16 +321,16 @@
     }
     .ornament-glass-bauble {
       position: relative;
-      width: 48px;
-      height: 48px;
+      width: 42px;
+      height: 42px;
       border-radius: 9999px;
       overflow: hidden;
       border: 2px solid #ffd166;
       background: radial-gradient(circle at 30% 25%, rgba(255, 253, 240, 0.28), rgba(15, 23, 42, 0.55));
       box-shadow:
-        0 6px 14px rgba(0, 0, 0, 0.52),
-        0 0 12px rgba(255, 209, 102, 0.45),
-        inset 0 0 8px rgba(255, 255, 255, 0.35);
+        0 5px 12px rgba(0, 0, 0, 0.52),
+        0 0 10px rgba(255, 209, 102, 0.42),
+        inset 0 0 7px rgba(255, 255, 255, 0.35);
     }
     .ornament-glass-bauble img {
       width: 100%;
@@ -347,10 +347,18 @@
         radial-gradient(ellipse at 30% 22%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.14) 28%, transparent 56%),
         radial-gradient(circle at 74% 78%, rgba(255, 236, 179, 0.28) 0%, transparent 40%);
     }
+    .ornament-name-pill {
+      max-width: 72px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
     @media (min-width: 640px) {
-      .ornament-png-clean { width: 52px; height: 52px; }
-      .ornament-coded-clean { width: 50px; height: 50px; }
-      .ornament-glass-bauble { width: 54px; height: 54px; }
+      .ornament-png-clean { width: 48px; height: 48px; }
+      .ornament-coded-clean { width: 46px; height: 46px; }
+      .ornament-glass-bauble { width: 50px; height: 50px; }
+      .ornament-name-pill { max-width: 92px; }
     }
 
     /* Tree Fairy Lights & Radiant Star Glow (Pure opacity animation — zero GPU filter lag) */
@@ -935,8 +943,8 @@
     </section>
 
     <!-- 6. GRAND DECORATED CHRISTMAS TREE + SMOL MINIATURE VILLAGE -->
-    <section class="aurora-card rounded-3xl p-4 sm:p-5 space-y-3 text-center overflow-hidden">
-      <div>
+    <section class="aurora-card rounded-3xl p-2 sm:p-4 space-y-2.5 text-center overflow-hidden">
+      <div class="px-2 pt-1">
         <span id="treeStatusBadge" class="inline-block px-3 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">
           Vault Sealed Until Dec 25 Midnight
         </span>
@@ -946,11 +954,11 @@
         </p>
       </div>
 
-      <!-- Expanded Grand Tree Stage -->
-      <div class="relative w-full max-w-[560px] mx-auto select-none">
-        <svg id="christmasTreeSvg" viewBox="0 0 520 650" class="w-full h-auto block">
+      <!-- Expanded Full-Width Grand Tree Stage (Swipe Left/Right to switch Tree Pages) -->
+      <div id="treeStageWrap" class="relative w-full max-w-[600px] mx-auto select-none">
+        <svg id="christmasTreeSvg" viewBox="8 14 504 616" class="w-full h-auto block">
           <defs>
-            <radialGradient id="treeAuraGlow" cx="50%" cy="46%" r="52%">
+            <radialGradient id="treeAuraGlow" cx="50%" cy="46%" r="54%">
               <stop offset="0%" stop-color="#fde68a" stop-opacity="0.28" />
               <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.12" />
               <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
@@ -984,39 +992,133 @@
           </defs>
 
           <!-- Radiant Night Sky Aura & Floating Bokeh Sparkles -->
-          <ellipse cx="260" cy="300" rx="250" ry="280" fill="url(#treeAuraGlow)" />
-          <g fill="#fef3c7" opacity="0.28">
-            <circle cx="76" cy="140" r="9" />
-            <circle cx="448" cy="168" r="12" />
-            <circle cx="52" cy="285" r="7" />
-            <circle cx="466" cy="312" r="9" />
-            <circle cx="118" cy="96" r="5" />
-            <circle cx="394" cy="108" r="6" />
-            <circle cx="88" cy="390" r="10" />
-            <circle cx="430" cy="402" r="8" />
+          <ellipse cx="260" cy="306" rx="252" ry="285" fill="url(#treeAuraGlow)" />
+          <g fill="#fef3c7" opacity="0.26">
+            <circle cx="62" cy="126" r="8" />
+            <circle cx="458" cy="148" r="10" />
+            <circle cx="38" cy="260" r="6" />
+            <circle cx="482" cy="282" r="8" />
+            <circle cx="114" cy="84" r="5" />
+            <circle cx="404" cy="94" r="6" />
           </g>
           <!-- Distant Tiny Twinkle Stars -->
           <g fill="#fffbeb" opacity="0.72">
-            <path d="M138,72 L140,78 L146,80 L140,82 L138,88 L136,82 L130,80 L136,78 Z" />
-            <path d="M382,66 L384,72 L390,74 L384,76 L382,82 L380,76 L374,74 L380,72 Z" />
-            <path d="M74,218 L75.5,222 L80,223.5 L75.5,225 L74,229 L72.5,225 L68,223.5 L72.5,222 Z" />
-            <path d="M446,238 L447.5,242 L452,243.5 L447.5,245 L446,249 L444.5,245 L440,243.5 L444.5,242 Z" />
+            <path d="M134,64 L136,70 L142,72 L136,74 L134,80 L132,74 L126,72 L132,70 Z" />
+            <path d="M386,60 L388,66 L394,68 L388,70 L386,76 L384,70 L378,68 L384,66 Z" />
+            <path d="M64,196 L65.5,200 L70,201.5 L65.5,203 L64,207 L62.5,203 L58,201.5 L62.5,200 Z" />
+            <path d="M456,214 L457.5,218 L462,219.5 L457.5,221 L456,225 L454.5,221 L450,219.5 L454.5,218 Z" />
           </g>
 
           <!-- Snowbank Ground & Tree Skirt -->
-          <ellipse cx="260" cy="606" rx="250" ry="38" fill="url(#snowBankGrad)" opacity="0.96" />
-          <ellipse cx="260" cy="590" rx="158" ry="22" fill="#9f1239" stroke="#ffd166" stroke-width="2.5" />
+          <ellipse cx="260" cy="602" rx="250" ry="34" fill="url(#snowBankGrad)" opacity="0.96" />
+          <ellipse cx="260" cy="588" rx="176" ry="22" fill="#9f1239" stroke="#ffd166" stroke-width="2.5" />
 
-          <!-- Background Mini Pine Silhouettes -->
-          <g fill="#0f5132" opacity="0.88">
-            <polygon points="34,580 12,580 23,530" />
-            <polygon points="23,530 18,544 28,544" fill="#f8fafc" />
-            <polygon points="498,582 474,582 486,528" />
-            <polygon points="486,528 480,543 492,543" fill="#f8fafc" />
+          <!-- TREE TRUNK & STACKED WRAPPED GIFTS -->
+          <rect x="236" y="520" width="48" height="68" rx="6" fill="#6b3a1f" stroke="#451a03" stroke-width="1.5" />
+          <g transform="translate(166, 558)">
+            <rect x="0" y="6" width="30" height="24" rx="2.5" fill="#e11d48" stroke="#ffd166" stroke-width="1.4" />
+            <rect x="13" y="6" width="4.5" height="24" fill="#ffd166" />
+            <rect x="0" y="16" width="30" height="4.5" fill="#ffd166" />
+            <circle cx="12" cy="4" r="3.5" fill="none" stroke="#ffd166" stroke-width="1.8" />
+            <circle cx="18" cy="4" r="3.5" fill="none" stroke="#ffd166" stroke-width="1.8" />
+          </g>
+          <g transform="translate(204, 568)">
+            <rect x="0" y="4" width="26" height="20" rx="2.5" fill="#f59e0b" stroke="#fffbeb" stroke-width="1.3" />
+            <rect x="11" y="4" width="4" height="20" fill="#be123c" />
+            <rect x="0" y="12" width="26" height="4" fill="#be123c" />
+          </g>
+          <g transform="translate(288, 562)">
+            <rect x="0" y="4" width="28" height="22" rx="2.5" fill="#2563eb" stroke="#5eead4" stroke-width="1.3" />
+            <rect x="12" y="4" width="4" height="22" fill="#5eead4" />
+            <rect x="0" y="13" width="28" height="4" fill="#5eead4" />
+          </g>
+          <g transform="translate(322, 570)">
+            <rect x="0" y="4" width="24" height="18" rx="2.5" fill="#059669" stroke="#ffd166" stroke-width="1.3" />
+            <rect x="10" y="4" width="4" height="18" fill="#ffd166" />
+            <rect x="0" y="11" width="24" height="4" fill="#ffd166" />
           </g>
 
-          <!-- SMOL MINIATURE COTTAGE LEFT -->
-          <g transform="translate(22, 526)">
+          <!-- 6-TIER FULL, WIDE SCALLOPED EVERGREEN TREE -->
+          <!-- Tier 6 (Bottom Extra-Wide) -->
+          <path d="M260 404 L26 534 Q90 560 156 542 Q208 564 260 546 Q312 564 364 542 Q430 560 494 534 Z" fill="url(#pineDeep)" />
+          <!-- Tier 5 -->
+          <path d="M260 338 L46 474 Q108 498 170 480 Q216 500 260 484 Q304 500 350 480 Q412 498 474 474 Z" fill="url(#pineDeep)" />
+          <!-- Tier 4 -->
+          <path d="M260 274 L68 412 Q126 434 184 416 Q222 434 260 420 Q298 434 336 416 Q394 434 452 412 Z" fill="url(#pineMid)" />
+          <!-- Tier 3 -->
+          <path d="M260 208 L98 344 Q150 364 202 348 Q232 362 260 352 Q288 362 318 348 Q370 364 422 344 Z" fill="url(#pineMid)" />
+          <!-- Tier 2 -->
+          <path d="M260 144 L134 270 Q176 286 218 274 Q240 284 260 278 Q280 284 302 274 Q344 286 386 270 Z" fill="url(#pineBright)" />
+          <!-- Tier 1 (Top Crown) -->
+          <path d="M260 82 L172 196 Q216 212 260 202 Q304 212 348 196 Z" fill="url(#pineBright)" />
+
+          <!-- LUSH GLOWING GOLDEN TINSEL GARLANDS (Matched to Wider Tiers) -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M180 184 Q260 218 340 184" stroke="url(#tinselGold)" stroke-width="5.5" opacity="0.88" />
+            <path d="M180 184 Q260 218 340 184" stroke="#fffbeb" stroke-width="2" stroke-dasharray="2 7" />
+
+            <path d="M144 256 Q260 302 376 256" stroke="url(#tinselGold)" stroke-width="6" opacity="0.88" />
+            <path d="M144 256 Q260 302 376 256" stroke="#fffbeb" stroke-width="2" stroke-dasharray="2 8" />
+
+            <path d="M108 330 Q260 384 412 330" stroke="url(#tinselGold)" stroke-width="6.5" opacity="0.88" />
+            <path d="M108 330 Q260 384 412 330" stroke="#fffbeb" stroke-width="2" stroke-dasharray="2 8" />
+
+            <path d="M78 400 Q260 462 442 400" stroke="url(#tinselGold)" stroke-width="7" opacity="0.88" />
+            <path d="M78 400 Q260 462 442 400" stroke="#fffbeb" stroke-width="2.2" stroke-dasharray="2 9" />
+
+            <path d="M54 468 Q260 532 466 468" stroke="url(#tinselGold)" stroke-width="7.5" opacity="0.88" />
+            <path d="M54 468 Q260 532 466 468" stroke="#fffbeb" stroke-width="2.2" stroke-dasharray="2 9" />
+          </g>
+
+          <!-- BUILT-IN FESTIVE TREE DECORATIONS (Subtle background accents behind friend ornaments) -->
+          <g opacity="0.88">
+            <circle cx="212" cy="196" r="6.5" fill="#e11d48" stroke="#ffd166" stroke-width="1.1" />
+            <circle cx="308" cy="198" r="6.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.1" />
+            <circle cx="176" cy="284" r="7.5" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1" />
+            <circle cx="344" cy="286" r="7.5" fill="#e11d48" stroke="#ffd166" stroke-width="1.1" />
+            <circle cx="132" cy="364" r="8" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.1" />
+            <circle cx="388" cy="366" r="8" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1" />
+            <circle cx="260" cy="378" r="8" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.1" />
+            <circle cx="98" cy="440" r="8.5" fill="#e11d48" stroke="#ffd166" stroke-width="1.2" />
+            <circle cx="422" cy="442" r="8.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2" />
+            <circle cx="216" cy="456" r="8" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.2" />
+            <circle cx="304" cy="456" r="8" fill="#e11d48" stroke="#ffd166" stroke-width="1.2" />
+            <circle cx="156" cy="516" r="8.5" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.2" />
+            <circle cx="364" cy="516" r="8.5" fill="#e11d48" stroke="#ffd166" stroke-width="1.2" />
+            <circle cx="260" cy="524" r="8.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2" />
+
+            <!-- Golden Ribbon Bows -->
+            <g fill="#ffd166" stroke="#b45309" stroke-width="1">
+              <path d="M260,108 L249,102 L251,114 Z M260,108 L271,102 L269,114 Z" />
+              <circle cx="260" cy="108" r="2.8" fill="#fffbeb" />
+              <path d="M188,424 L177,418 L179,430 Z M188,424 L199,418 L197,430 Z" />
+              <circle cx="188" cy="424" r="2.8" fill="#fffbeb" />
+              <path d="M332,424 L321,418 L323,430 Z M332,424 L343,418 L341,430 Z" />
+              <circle cx="332" cy="424" r="2.8" fill="#fffbeb" />
+            </g>
+
+            <!-- Delicate Snowflakes -->
+            <g stroke="#e0f2fe" stroke-width="1.5" stroke-linecap="round" opacity="0.85">
+              <g transform="translate(332, 326)">
+                <line x1="-7" y1="0" x2="7" y2="0" /><line x1="0" y1="-7" x2="0" y2="7" />
+                <line x1="-5" y1="-5" x2="5" y2="5" /><line x1="5" y1="-5" x2="-5" y2="5" />
+              </g>
+              <g transform="translate(188, 326)">
+                <line x1="-7" y1="0" x2="7" y2="0" /><line x1="0" y1="-7" x2="0" y2="7" />
+                <line x1="-5" y1="-5" x2="5" y2="5" /><line x1="5" y1="-5" x2="-5" y2="5" />
+              </g>
+              <g transform="translate(432, 502)">
+                <line x1="-6.5" y1="0" x2="6.5" y2="0" /><line x1="0" y1="-6.5" x2="0" y2="6.5" />
+                <line x1="-4.5" y1="-4.5" x2="4.5" y2="4.5" /><line x1="4.5" y1="-4.5" x2="-4.5" y2="4.5" />
+              </g>
+            </g>
+          </g>
+
+          <!-- TWINKLING FAIRY LIGHTS LAYER (Populated via JS & synced to 4 lighting modes) -->
+          <g id="treeLightsLayer"></g>
+
+          <!-- SMOL MINIATURE VILLAGE FOREGROUND (Cottages & Streetlamps nestled beside tree skirt) -->
+          <g transform="translate(18, 536) scale(0.92)">
             <rect x="48" y="-8" width="11" height="19" fill="#991b1b" />
             <circle cx="53" cy="-15" r="4.5" fill="#e2e8f0" class="smoke-puff" />
             <circle cx="58" cy="-23" r="3.5" fill="#e2e8f0" class="smoke-puff" style="animation-delay:1.4s" />
@@ -1029,21 +1131,15 @@
             <rect x="35" y="38" width="13" height="24" rx="6" fill="#451a03" />
             <circle cx="44" cy="51" r="1.4" fill="#ffd166" />
             <rect x="53" y="31" width="10" height="11" rx="1.5" class="village-win" />
-            <path d="M4,62 L4,45 A4.5,4.5 0 0 1 12,45" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
-            <path d="M4,62 L4,45 A4.5,4.5 0 0 1 12,45" fill="none" stroke="#e11d48" stroke-width="2.6" stroke-dasharray="3 3" stroke-linecap="round" />
           </g>
-
-          <!-- VICTORIAN STREETLAMP LEFT -->
-          <g transform="translate(108, 534)">
-            <circle cx="7" cy="9" r="16" class="lamp-halo" />
-            <rect x="5.5" y="13" width="3" height="44" fill="#1e293b" />
-            <rect x="3" y="55" width="8" height="3.5" rx="1" fill="#1e293b" />
+          <g transform="translate(96, 542) scale(0.92)">
+            <circle cx="7" cy="9" r="15" class="lamp-halo" />
+            <rect x="5.5" y="13" width="3" height="42" fill="#1e293b" />
+            <rect x="3" y="53" width="8" height="3.5" rx="1" fill="#1e293b" />
             <polygon points="1.5,13 12.5,13 10.5,4 3.5,4" class="village-win" />
             <polygon points="0,4 14,4 7,-1" fill="#1e293b" />
           </g>
-
-          <!-- SMOL MINIATURE COTTAGE RIGHT -->
-          <g transform="translate(418, 528)">
+          <g transform="translate(428, 538) scale(0.92)">
             <rect x="13" y="-7" width="10" height="17" fill="#7f1d1d" />
             <circle cx="18" cy="-14" r="4" fill="#e2e8f0" class="smoke-puff" style="animation-delay:0.8s" />
             <rect x="8" y="18" width="58" height="42" rx="3" fill="#1e3a8a" stroke="#1e293b" stroke-width="1.5" />
@@ -1054,157 +1150,56 @@
             <rect x="32" y="38" width="11" height="22" rx="2" fill="#7c2d12" />
             <circle cx="40" cy="49" r="1.3" fill="#ffd166" />
           </g>
-
-          <!-- VICTORIAN STREETLAMP RIGHT -->
-          <g transform="translate(396, 536)">
+          <g transform="translate(408, 544) scale(0.92)">
             <circle cx="7" cy="9" r="15" class="lamp-halo" />
-            <rect x="5.5" y="13" width="3" height="42" fill="#1e293b" />
-            <rect x="3" y="53" width="8" height="3.5" rx="1" fill="#1e293b" />
+            <rect x="5.5" y="13" width="3" height="40" fill="#1e293b" />
+            <rect x="3" y="51" width="8" height="3.5" rx="1" fill="#1e293b" />
             <polygon points="1.5,13 12.5,13 10.5,4 3.5,4" class="village-win" />
             <polygon points="0,4 14,4 7,-1" fill="#1e293b" />
           </g>
 
-          <!-- TREE TRUNK & STACKED WRAPPED GIFTS -->
-          <rect x="238" y="520" width="44" height="68" rx="6" fill="#6b3a1f" stroke="#451a03" stroke-width="1.5" />
-          <g transform="translate(172, 560)">
-            <rect x="0" y="6" width="30" height="24" rx="2.5" fill="#e11d48" stroke="#ffd166" stroke-width="1.4" />
-            <rect x="13" y="6" width="4.5" height="24" fill="#ffd166" />
-            <rect x="0" y="16" width="30" height="4.5" fill="#ffd166" />
-            <circle cx="12" cy="4" r="3.5" fill="none" stroke="#ffd166" stroke-width="1.8" />
-            <circle cx="18" cy="4" r="3.5" fill="none" stroke="#ffd166" stroke-width="1.8" />
-          </g>
-          <g transform="translate(208, 570)">
-            <rect x="0" y="4" width="26" height="20" rx="2.5" fill="#f59e0b" stroke="#fffbeb" stroke-width="1.3" />
-            <rect x="11" y="4" width="4" height="20" fill="#be123c" />
-            <rect x="0" y="12" width="26" height="4" fill="#be123c" />
-          </g>
-          <g transform="translate(284, 564)">
-            <rect x="0" y="4" width="28" height="22" rx="2.5" fill="#2563eb" stroke="#5eead4" stroke-width="1.3" />
-            <rect x="12" y="4" width="4" height="22" fill="#5eead4" />
-            <rect x="0" y="13" width="28" height="4" fill="#5eead4" />
-          </g>
-          <g transform="translate(318, 572)">
-            <rect x="0" y="4" width="24" height="18" rx="2.5" fill="#059669" stroke="#ffd166" stroke-width="1.3" />
-            <rect x="10" y="4" width="4" height="18" fill="#ffd166" />
-            <rect x="0" y="11" width="24" height="4" fill="#ffd166" />
-          </g>
-
-          <!-- 6-TIER LUSH SCALLOPED EVERGREEN TREE -->
-          <!-- Tier 6 (Bottom Wide) -->
-          <path d="M260 392 L58 530 Q110 554 162 536 Q210 558 260 542 Q310 558 358 536 Q410 554 462 530 Z" fill="url(#pineDeep)" />
-          <!-- Tier 5 -->
-          <path d="M260 326 L84 462 Q132 482 178 468 Q220 486 260 472 Q300 486 342 468 Q388 482 436 462 Z" fill="url(#pineDeep)" />
-          <!-- Tier 4 -->
-          <path d="M260 264 L110 394 Q152 412 194 398 Q228 416 260 404 Q292 416 326 398 Q368 412 410 394 Z" fill="url(#pineMid)" />
-          <!-- Tier 3 -->
-          <path d="M260 202 L138 326 Q174 342 210 330 Q236 344 260 334 Q284 344 310 330 Q346 342 382 326 Z" fill="url(#pineMid)" />
-          <!-- Tier 2 -->
-          <path d="M260 144 L166 256 Q198 270 228 260 Q246 270 260 264 Q274 270 292 260 Q322 270 354 256 Z" fill="url(#pineBright)" />
-          <!-- Tier 1 (Top Crown) -->
-          <path d="M260 86 L196 188 Q228 202 260 194 Q292 202 324 188 Z" fill="url(#pineBright)" />
-
-          <!-- LUSH GLOWING GOLDEN TINSEL GARLANDS -->
-          <g fill="none" stroke-linecap="round">
-            <path d="M204 176 Q260 208 316 176" stroke="url(#tinselGold)" stroke-width="5.5" opacity="0.88" />
-            <path d="M204 176 Q260 208 316 176" stroke="#fffbeb" stroke-width="2" stroke-dasharray="2 7" />
-
-            <path d="M174 244 Q260 286 346 244" stroke="url(#tinselGold)" stroke-width="6" opacity="0.88" />
-            <path d="M174 244 Q260 286 346 244" stroke="#fffbeb" stroke-width="2" stroke-dasharray="2 8" />
-
-            <path d="M144 314 Q260 364 376 314" stroke="url(#tinselGold)" stroke-width="6.5" opacity="0.88" />
-            <path d="M144 314 Q260 364 376 314" stroke="#fffbeb" stroke-width="2" stroke-dasharray="2 8" />
-
-            <path d="M114 384 Q260 442 406 384" stroke="url(#tinselGold)" stroke-width="7" opacity="0.88" />
-            <path d="M114 384 Q260 442 406 384" stroke="#fffbeb" stroke-width="2.2" stroke-dasharray="2 9" />
-
-            <path d="M88 456 Q260 518 432 456" stroke="url(#tinselGold)" stroke-width="7.5" opacity="0.88" />
-            <path d="M88 456 Q260 518 432 456" stroke="#fffbeb" stroke-width="2.2" stroke-dasharray="2 9" />
-          </g>
-
-          <!-- BUILT-IN FESTIVE TREE DECORATIONS (Baubles, Bows, Snowflakes, Lanterns, Bells) -->
-          <g>
-            <!-- Glossy Classic Baubles -->
-            <g><circle cx="226" cy="212" r="8" fill="#e11d48" stroke="#ffd166" stroke-width="1.2" /><circle cx="223" cy="209" r="2.2" fill="#fff" opacity="0.65" /></g>
-            <g><circle cx="296" cy="216" r="8" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2" /><circle cx="293" cy="213" r="2.2" fill="#fff" opacity="0.65" /></g>
-            <g><circle cx="192" cy="292" r="9" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.2" /><circle cx="189" cy="289" r="2.5" fill="#fff" opacity="0.7" /></g>
-            <g><circle cx="332" cy="296" r="9" fill="#e11d48" stroke="#ffd166" stroke-width="1.2" /><circle cx="329" cy="293" r="2.5" fill="#fff" opacity="0.7" /></g>
-            <g><circle cx="264" cy="306" r="8.5" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.2" /><circle cx="261" cy="303" r="2.2" fill="#fff" opacity="0.65" /></g>
-            <g><circle cx="164" cy="366" r="9.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2" /><circle cx="161" cy="363" r="2.6" fill="#fff" opacity="0.7" /></g>
-            <g><circle cx="358" cy="368" r="9.5" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.2" /><circle cx="355" cy="365" r="2.6" fill="#fff" opacity="0.7" /></g>
-            <g><circle cx="238" cy="382" r="10" fill="#e11d48" stroke="#ffd166" stroke-width="1.3" /><circle cx="234" cy="378" r="2.8" fill="#fff" opacity="0.7" /></g>
-            <g><circle cx="136" cy="442" r="10" fill="#e11d48" stroke="#ffd166" stroke-width="1.3" /><circle cx="133" cy="439" r="2.8" fill="#fff" opacity="0.7" /></g>
-            <g><circle cx="386" cy="444" r="10" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.3" /><circle cx="383" cy="441" r="2.8" fill="#fff" opacity="0.7" /></g>
-            <g><circle cx="282" cy="456" r="10" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.3" /><circle cx="279" cy="453" r="2.8" fill="#fff" opacity="0.7" /></g>
-            <g><circle cx="186" cy="508" r="10.5" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.3" /><circle cx="182" cy="504" r="2.8" fill="#fff" opacity="0.7" /></g>
-            <g><circle cx="340" cy="508" r="10.5" fill="#e11d48" stroke="#ffd166" stroke-width="1.3" /><circle cx="336" cy="504" r="2.8" fill="#fff" opacity="0.7" /></g>
-            <g><circle cx="258" cy="518" r="10" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.3" /><circle cx="255" cy="514" r="2.8" fill="#fff" opacity="0.7" /></g>
-
-            <!-- Golden Ribbon Bows -->
-            <g fill="#ffd166" stroke="#b45309" stroke-width="1">
-              <path d="M260,114 L249,108 L251,120 Z M260,114 L271,108 L269,120 Z" />
-              <circle cx="260" cy="114" r="3" fill="#fffbeb" />
-              <path d="M312,256 L301,250 L303,262 Z M312,256 L323,250 L321,262 Z" />
-              <circle cx="312" cy="256" r="3" fill="#fffbeb" />
-              <path d="M196,422 L185,416 L187,428 Z M196,422 L207,416 L205,428 Z" />
-              <circle cx="196" cy="422" r="3" fill="#fffbeb" />
-              <path d="M342,418 L331,412 L333,424 Z M342,418 L353,412 L351,424 Z" />
-              <circle cx="342" cy="418" r="3" fill="#fffbeb" />
-            </g>
-
-            <!-- Glowing Miniature Tree Lanterns -->
-            <g transform="translate(208, 336)">
-              <rect x="2" y="4" width="12" height="16" rx="2" fill="#451a03" stroke="#ffd166" stroke-width="1.4" />
-              <rect x="4" y="6" width="8" height="12" rx="1" class="village-win" />
-              <path d="M2,4 L8,0 L14,4 Z" fill="#ffd166" />
-            </g>
-            <g transform="translate(302, 472)">
-              <rect x="2" y="4" width="12" height="16" rx="2" fill="#451a03" stroke="#ffd166" stroke-width="1.4" />
-              <rect x="4" y="6" width="8" height="12" rx="1" class="village-win" />
-              <path d="M2,4 L8,0 L14,4 Z" fill="#ffd166" />
-            </g>
-
-            <!-- Delicate Snowflakes -->
-            <g stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" opacity="0.92">
-              <g transform="translate(324, 336)">
-                <line x1="-8" y1="0" x2="8" y2="0" /><line x1="0" y1="-8" x2="0" y2="8" />
-                <line x1="-5.5" y1="-5.5" x2="5.5" y2="5.5" /><line x1="5.5" y1="-5.5" x2="-5.5" y2="5.5" />
-              </g>
-              <g transform="translate(152, 492)">
-                <line x1="-8" y1="0" x2="8" y2="0" /><line x1="0" y1="-8" x2="0" y2="8" />
-                <line x1="-5.5" y1="-5.5" x2="5.5" y2="5.5" /><line x1="5.5" y1="-5.5" x2="-5.5" y2="5.5" />
-              </g>
-              <g transform="translate(396, 500)">
-                <line x1="-7" y1="0" x2="7" y2="0" /><line x1="0" y1="-7" x2="0" y2="7" />
-                <line x1="-5" y1="-5" x2="5" y2="5" /><line x1="5" y1="-5" x2="-5" y2="5" />
-              </g>
-            </g>
-          </g>
-
-          <!-- TWINKLING FAIRY LIGHTS LAYER (Populated via JS & synced to 4 lighting modes) -->
-          <g id="treeLightsLayer"></g>
-
           <!-- RADIANT GOLDEN STAR TOPPER -->
           <g>
-            <circle cx="260" cy="64" r="52" fill="url(#starRadiant)" class="star-aura-pulse" />
+            <circle cx="260" cy="60" r="48" fill="url(#starRadiant)" class="star-aura-pulse" />
             <g stroke="#fffbeb" stroke-width="1.6" opacity="0.72" stroke-linecap="round">
-              <line x1="260" y1="12" x2="260" y2="26" />
-              <line x1="260" y1="102" x2="260" y2="112" />
-              <line x1="210" y1="64" x2="224" y2="64" />
-              <line x1="296" y1="64" x2="310" y2="64" />
-              <line x1="226" y1="30" x2="236" y2="40" />
-              <line x1="294" y1="30" x2="284" y2="40" />
+              <line x1="260" y1="12" x2="260" y2="24" />
+              <line x1="260" y1="96" x2="260" y2="106" />
+              <line x1="212" y1="60" x2="225" y2="60" />
+              <line x1="295" y1="60" x2="308" y2="60" />
+              <line x1="227" y1="28" x2="237" y2="38" />
+              <line x1="293" y1="28" x2="283" y2="38" />
             </g>
-            <polygon points="260,24 271,50 299,52 277,70 284,98 260,82 236,98 243,70 221,52 249,50" fill="#ffd166" stroke="#fffbeb" stroke-width="2.2" />
-            <polygon points="260,36 266,54 284,56 270,67 274,84 260,74 246,84 250,67 236,56 254,54" fill="#fffbeb" opacity="0.7" />
+            <polygon points="260,22 271,47 298,49 276,66 283,93 260,78 237,93 244,66 222,49 249,47" fill="#ffd166" stroke="#fffbeb" stroke-width="2.2" />
+            <polygon points="260,33 266,50 283,52 269,63 273,79 260,70 247,79 251,63 237,52 254,50" fill="#fffbeb" opacity="0.7" />
           </g>
         </svg>
 
-        <!-- HTML ORNAMENTS LAYER (Compact 46-54px, Transparent PNG OR Circular Glass Bauble) -->
+        <!-- HTML ORNAMENTS LAYER (10 Spaced Non-Overlapping Ornaments Per Tree Page — Supports 40+ Wishes) -->
         <div id="treeOrnamentsOverlay" class="absolute inset-0 pointer-events-none"></div>
       </div>
 
-      <!-- Akansha Secret Key / Notebook Controls -->
-      <div class="pt-1 flex flex-wrap items-center justify-center gap-2">
+      <!-- TREE PAGE NAVIGATION BAR (Supports 40+ Wishes with Zero Overlap) -->
+      <div id="treePagerWrap" class="hidden px-2 pt-1 flex flex-col items-center gap-2">
+        <div class="w-full max-w-sm flex items-center justify-between gap-2 bg-[#0f183b]/90 border border-[#ffd166]/45 rounded-2xl px-2.5 py-1.5">
+          <button id="treePrevPageBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 text-[#ffd166] text-[11px] font-extrabold border border-[#ffd166]/40 active:scale-95 transition-transform disabled:opacity-35">
+            ◀ Prev
+          </button>
+          <div class="text-center min-w-0">
+            <div id="treePageLabel" class="text-[11px] font-extrabold text-[#fef3c7] truncate">Tree 1 of 1</div>
+            <div id="treePageSubLabel" class="text-[9px] font-bold text-[#5eead4]">Wishes 1–10</div>
+          </div>
+          <button id="treeNextPageBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 text-[#ffd166] text-[11px] font-extrabold border border-[#ffd166]/40 active:scale-95 transition-transform disabled:opacity-35">
+            Next ▶
+          </button>
+        </div>
+        <div id="treePageDots" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
+      </div>
+
+      <!-- Akansha Secret Key / View All Ornaments / Notebook Controls -->
+      <div class="px-2 pt-1 pb-1 flex flex-wrap items-center justify-center gap-2">
+        <button id="toggleAllOrnamentsBtn" type="button" class="hidden px-3.5 py-2 rounded-2xl bg-white/10 text-[#5eead4] text-xs font-extrabold border border-[#5eead4]/50 active:scale-95 transition-transform">
+          🎄 View All Ornaments
+        </button>
         <button id="openAkanshaGateBtn" type="button" class="px-4 py-2 rounded-2xl bg-[#111c48] text-[#ffd166] text-xs font-extrabold border-2 border-[#ffd166]/75 shadow-md active:scale-95 transition-transform">
           👑 Akansha's Secret Key
         </button>
@@ -1216,6 +1211,15 @@
         <button id="lockAkanshaBtn" type="button" class="hidden px-3.5 py-2 rounded-2xl bg-white/15 text-[#e0f2fe] text-xs font-extrabold border border-white/25 active:scale-95 transition-transform">
           🔒 Lock Vault
         </button>
+      </div>
+
+      <!-- EXPANDABLE ALL-ORNAMENTS WALL (Zero-Overlap Grid View of All 40+ Wishes) -->
+      <div id="allOrnamentsWall" class="hidden mx-1 mt-1 p-3 rounded-2xl bg-[#0d1638]/95 border border-[#ffd166]/45 space-y-2.5 text-left">
+        <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-1.5">
+          <span id="allOrnamentsWallTitle" class="text-[11px] font-extrabold uppercase tracking-wider text-[#ffd166]">All Ornaments</span>
+          <span class="text-[10px] font-bold text-[#e0f2fe]/75">Tap any ornament to open</span>
+        </div>
+        <div id="allOrnamentsWallGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5"></div>
       </div>
     </section>
 
@@ -1996,14 +2000,19 @@
       return ARTISAN_STAMPS.find((a) => a.id === artId) || ARTISAN_STAMPS[0];
     }
 
-    // Well-spaced percentage coordinates across the expanded 520x650 Christmas Tree
+    // 10 strictly non-overlapping pyramid slots per Tree Page (1 -> 2 -> 3 -> 4)
+    // Automatically paginates for 40+ wishes (unlimited capacity, zero stacking!)
     const TREE_COORDS_PCT = [
-      { x: 50, y: 24 }, { x: 40, y: 33 }, { x: 60, y: 33 }, { x: 49, y: 40 },
-      { x: 33, y: 44 }, { x: 67, y: 44 }, { x: 43, y: 50 }, { x: 57, y: 50 },
-      { x: 27, y: 56 }, { x: 73, y: 56 }, { x: 40, y: 60 }, { x: 60, y: 60 },
-      { x: 50, y: 65 }, { x: 24, y: 68 }, { x: 76, y: 68 }, { x: 36, y: 72 },
-      { x: 64, y: 72 }, { x: 50, y: 74 }
+      // Row 1 (top - 1 ornament)
+      { x: 50, y: 17 },
+      // Row 2 (2 ornaments)
+      { x: 35, y: 34 }, { x: 65, y: 34 },
+      // Row 3 (3 ornaments)
+      { x: 24, y: 51 }, { x: 50, y: 51 }, { x: 76, y: 51 },
+      // Row 4 (bottom wide - 4 ornaments)
+      { x: 15, y: 69 }, { x: 38.5, y: 69 }, { x: 61.5, y: 69 }, { x: 85, y: 69 }
     ];
+    const TREE_PAGE_SIZE = TREE_COORDS_PCT.length; // 10 clean ornaments per tree page (4 pages = 40, auto-expands)
 
     const MASTER_PIN = "2512";
     const AKANSHA_PASSCODE = "Anuu-Omega";
@@ -2030,6 +2039,8 @@
       playlist: DEFAULT_PLAYLIST.map((t) => ({ ...t })),
       currentTrackIdx: 0,
       wishes: [],
+      treePageIdx: 0,
+      showAllOrnamentsWall: false,
       currentPageIdx: 0,
       fOrnStyle: "crimson-gold",
       fOrnPngData: "",
@@ -3182,8 +3193,106 @@
       }
     }
 
+    function openWishFromTree(w, realIdx) {
+      if (!isVaultUnlocked()) {
+        document.getElementById("sealedNoticeIcon").textContent = w.waxSeal || "🎀";
+        document.getElementById("sealedNoticeSeal").style.backgroundColor = w.waxColor || "#be123c";
+        document.getElementById("sealedNoticeTitle").textContent = `Sealed by ${w.name}`;
+        document.getElementById("sealedNoticeText").textContent =
+          `Sealed with ${w.name}'s wish. Only Akansha can unlock & stamp letters using her Secret Key 🔒`;
+        document.getElementById("sealedNoticeModal").classList.remove("hidden");
+      } else {
+        state.currentPageIdx = realIdx;
+        renderNotebookPage();
+        renderAkanshaStampTray();
+        document.getElementById("notebookModal").classList.remove("hidden");
+      }
+    }
+
+    function buildOrnamentVisualHolder(w, codedSize = 38) {
+      const visualHolder = document.createElement("div");
+      if (w.ornamentPng) {
+        // Default to circular glass bauble, then automatically remove frame if image is a true transparent PNG
+        visualHolder.className = "ornament-glass-wrap";
+        visualHolder.innerHTML = `
+          <span class="bauble-cap"></span>
+          <div class="ornament-glass-bauble">
+            <img src="${w.ornamentPng}" alt="${escapeHtml(w.name)}'s ornament" />
+            <span class="bauble-shine"></span>
+          </div>
+        `;
+        const imgEl = visualHolder.querySelector("img");
+        const applyAutoFrame = () => {
+          detectImageTransparency(imgEl, (isTransparent) => {
+            if (isTransparent) {
+              visualHolder.className = "";
+              visualHolder.innerHTML = `<img src="${w.ornamentPng}" alt="${escapeHtml(w.name)}'s ornament" class="ornament-png-clean" />`;
+            }
+          });
+        };
+        if (imgEl.complete && imgEl.naturalWidth > 0) applyAutoFrame();
+        else imgEl.onload = applyAutoFrame;
+      } else {
+        visualHolder.className = "ornament-coded-clean";
+        visualHolder.innerHTML = buildOrnamentSvgMarkup(w.ornamentType, codedSize);
+      }
+      return visualHolder;
+    }
+
+    function wireTreePagerControls() {
+      if (window.__treePagerWired) return;
+      window.__treePagerWired = true;
+
+      document.getElementById("treePrevPageBtn")?.addEventListener("click", () => {
+        if (state.treePageIdx > 0) {
+          state.treePageIdx--;
+          renderTree();
+        }
+      });
+
+      document.getElementById("treeNextPageBtn")?.addEventListener("click", () => {
+        const totalPages = Math.max(1, Math.ceil(state.wishes.length / TREE_PAGE_SIZE));
+        if (state.treePageIdx < totalPages - 1) {
+          state.treePageIdx++;
+          renderTree();
+        }
+      });
+
+      document.getElementById("toggleAllOrnamentsBtn")?.addEventListener("click", () => {
+        state.showAllOrnamentsWall = !state.showAllOrnamentsWall;
+        renderTree();
+      });
+
+      // Swipe left/right on the tree to switch Tree Pages smoothly on mobile
+      const stageWrap = document.getElementById("treeStageWrap");
+      if (stageWrap) {
+        let sx = 0, sy = 0;
+        stageWrap.addEventListener("touchstart", (e) => {
+          if (!e.touches[0]) return;
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }, { passive: true });
+        stageWrap.addEventListener("touchend", (e) => {
+          if (!e.changedTouches[0]) return;
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            const totalPages = Math.max(1, Math.ceil(state.wishes.length / TREE_PAGE_SIZE));
+            if (dx < 0 && state.treePageIdx < totalPages - 1) {
+              state.treePageIdx++;
+              renderTree();
+            } else if (dx > 0 && state.treePageIdx > 0) {
+              state.treePageIdx--;
+              renderTree();
+            }
+          }
+        }, { passive: true });
+      }
+    }
+
     function renderTree() {
       wireAkanshaGate();
+      wireTreePagerControls();
 
       const count = state.wishes.length;
       document.getElementById("wishCounterLine").textContent =
@@ -3194,107 +3303,145 @@
       document.getElementById("openAkanshaGateBtn")?.classList.toggle("hidden", unlocked);
       document.getElementById("lockAkanshaBtn")?.classList.toggle("hidden", !state.akanshaUnlocked);
 
-      // Populate 34 bright twinkling fairy lights across all 6 tiers
+      // Populate 36 bright twinkling fairy lights across the widened 6 tiers
       const lights = document.getElementById("treeLightsLayer");
       if (lights && !lights.children.length) {
         const coords = [
-          [236, 152], [284, 156], [260, 178],
-          [206, 206], [258, 214], [314, 208], [184, 240], [336, 242],
-          [222, 266], [298, 268], [166, 304], [256, 314], [354, 306],
-          [194, 344], [272, 350], [330, 344], [142, 376], [378, 378],
-          [214, 398], [306, 400], [116, 434], [182, 444], [260, 440], [338, 444], [404, 436],
-          [156, 476], [234, 484], [312, 482], [372, 478],
-          [94, 514], [174, 524], [258, 528], [346, 524], [426, 514]
+          [232, 146], [288, 150], [260, 174],
+          [190, 206], [258, 212], [330, 206], [164, 248], [356, 248],
+          [214, 272], [306, 274], [140, 314], [258, 322], [380, 314],
+          [178, 354], [268, 360], [342, 354], [110, 386], [410, 388],
+          [202, 412], [318, 412], [86, 446], [162, 456], [260, 452], [358, 456], [434, 446],
+          [134, 488], [226, 496], [304, 496], [386, 488],
+          [66, 520], [156, 530], [260, 536], [364, 530], [454, 520]
         ];
         coords.forEach(([x, y], i) => {
           const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          halo.setAttribute("cx", x); halo.setAttribute("cy", y); halo.setAttribute("r", "7.5");
+          halo.setAttribute("cx", x); halo.setAttribute("cy", y); halo.setAttribute("r", "7");
           halo.setAttribute("class", `fairy-dot b${(i % 4) + 1}`);
-          halo.setAttribute("opacity", "0.26");
+          halo.setAttribute("opacity", "0.24");
           halo.style.animationDelay = `${(i % 5) * 0.3}s`;
           lights.appendChild(halo);
 
           const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "3.8");
+          c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "3.6");
           c.setAttribute("class", `fairy-dot b${(i % 4) + 1}`);
           c.style.animationDelay = `${(i % 5) * 0.3}s`;
           lights.appendChild(c);
         });
       }
 
+      // Paginate wishes: 10 ornaments per tree page (supports 40+ wishes with ZERO overlap)
+      const totalPages = Math.max(1, Math.ceil(count / TREE_PAGE_SIZE));
+      if (state.treePageIdx >= totalPages) state.treePageIdx = totalPages - 1;
+      if (state.treePageIdx < 0) state.treePageIdx = 0;
+
+      const startIdx = state.treePageIdx * TREE_PAGE_SIZE;
+      const pageWishes = state.wishes.slice(startIdx, startIdx + TREE_PAGE_SIZE);
+
+      // Update Tree Pager UI
+      const pagerWrap = document.getElementById("treePagerWrap");
+      const prevBtn = document.getElementById("treePrevPageBtn");
+      const nextBtn = document.getElementById("treeNextPageBtn");
+      const pageLabel = document.getElementById("treePageLabel");
+      const pageSubLabel = document.getElementById("treePageSubLabel");
+      const dotsWrap = document.getElementById("treePageDots");
+      const toggleWallBtn = document.getElementById("toggleAllOrnamentsBtn");
+
+      if (pagerWrap) {
+        pagerWrap.classList.toggle("hidden", totalPages <= 1);
+        if (totalPages > 1) {
+          const shownEnd = Math.min(count, startIdx + pageWishes.length);
+          if (pageLabel) pageLabel.textContent = `Tree ${state.treePageIdx + 1} of ${totalPages}`;
+          if (pageSubLabel) pageSubLabel.textContent = `Showing ${startIdx + 1}–${shownEnd} of ${count} wishes`;
+          if (prevBtn) prevBtn.disabled = state.treePageIdx <= 0;
+          if (nextBtn) nextBtn.disabled = state.treePageIdx >= totalPages - 1;
+          if (dotsWrap) {
+            dotsWrap.innerHTML = "";
+            for (let p = 0; p < totalPages; p++) {
+              const dot = document.createElement("button");
+              dot.type = "button";
+              dot.setAttribute("aria-label", `Go to Tree ${p + 1}`);
+              dot.className = p === state.treePageIdx
+                ? "px-2.5 py-0.5 rounded-full bg-[#ffd166] text-[#1f2937] text-[10px] font-extrabold shadow"
+                : "px-2 py-0.5 rounded-full bg-white/15 text-[#e0f2fe] text-[10px] font-bold hover:bg-white/25";
+              dot.textContent = String(p + 1);
+              dot.addEventListener("click", () => {
+                state.treePageIdx = p;
+                renderTree();
+              });
+              dotsWrap.appendChild(dot);
+            }
+          }
+        }
+      }
+
+      if (toggleWallBtn) {
+        toggleWallBtn.classList.toggle("hidden", count === 0);
+        toggleWallBtn.textContent = state.showAllOrnamentsWall
+          ? `Hide All Ornaments (${count})`
+          : `🎄 View All (${count})`;
+      }
+
+      // Render current Tree Page (strictly max 10 non-overlapping slots)
       const overlay = document.getElementById("treeOrnamentsOverlay");
       if (!overlay) return;
       overlay.innerHTML = "";
 
-      state.wishes.forEach((w, idx) => {
-        const pt = TREE_COORDS_PCT[idx % TREE_COORDS_PCT.length];
+      pageWishes.forEach((w, localIdx) => {
+        const realIdx = startIdx + localIdx;
+        const pt = TREE_COORDS_PCT[localIdx];
         const node = document.createElement("button");
         node.type = "button";
         node.className = "tree-ornament-node pointer-events-auto focus:outline-none";
         node.style.left = `${pt.x}%`;
         node.style.top = `${pt.y}%`;
-        node.style.animationDelay = `${(idx % 4) * 0.45}s`;
+        node.style.animationDelay = `${(localIdx % 4) * 0.45}s`;
 
         const statusBadge = unlocked
           ? (w.akanshaStamps.length ? "✓" : "")
           : "🔒";
-        const shortName = w.name.length > 10 ? w.name.slice(0, 9) + "…" : w.name;
+        const shortName = w.name.length > 9 ? w.name.slice(0, 8) + "…" : w.name;
 
         const hook = document.createElement("span");
-        hook.className = "w-[2px] h-2.5 bg-[#ffd166] block -mb-0.5 rounded-full";
+        hook.className = "w-[2px] h-2 bg-[#ffd166] block -mb-0.5 rounded-full";
         node.appendChild(hook);
 
-        const visualHolder = document.createElement("div");
-        if (w.ornamentPng) {
-          // Default to circular glass bauble, then automatically remove frame if image is a true transparent PNG
-          visualHolder.className = "ornament-glass-wrap";
-          visualHolder.innerHTML = `
-            <span class="bauble-cap"></span>
-            <div class="ornament-glass-bauble">
-              <img src="${w.ornamentPng}" alt="${escapeHtml(w.name)}'s ornament" />
-              <span class="bauble-shine"></span>
-            </div>
-          `;
-          const imgEl = visualHolder.querySelector("img");
-          const applyAutoFrame = () => {
-            detectImageTransparency(imgEl, (isTransparent) => {
-              if (isTransparent) {
-                visualHolder.className = "";
-                visualHolder.innerHTML = `<img src="${w.ornamentPng}" alt="${escapeHtml(w.name)}'s ornament" class="ornament-png-clean" />`;
-              }
-            });
-          };
-          if (imgEl.complete && imgEl.naturalWidth > 0) applyAutoFrame();
-          else imgEl.onload = applyAutoFrame;
-        } else {
-          visualHolder.className = "ornament-coded-clean";
-          visualHolder.innerHTML = buildOrnamentSvgMarkup(w.ornamentType, 36);
-        }
-        node.appendChild(visualHolder);
+        node.appendChild(buildOrnamentVisualHolder(w, 38));
 
         const pill = document.createElement("span");
-        pill.className = "mt-0.5 px-2 py-0.5 rounded-full bg-white/95 text-[#0f172a] text-[9px] sm:text-[10px] font-extrabold border border-[#ffd166] shadow-md whitespace-nowrap";
+        pill.className = "ornament-name-pill mt-0.5 px-1.5 py-0.5 rounded-full bg-white/95 text-[#0f172a] text-[9px] sm:text-[10px] font-extrabold border border-[#ffd166] shadow-md";
         pill.textContent = `${shortName} ${statusBadge}`.trim();
         node.appendChild(pill);
 
-        node.addEventListener("click", () => {
-          if (!unlocked) {
-            document.getElementById("sealedNoticeIcon").textContent = w.waxSeal || "🎀";
-            document.getElementById("sealedNoticeSeal").style.backgroundColor = w.waxColor || "#be123c";
-            document.getElementById("sealedNoticeTitle").textContent = `Sealed by ${w.name}`;
-            document.getElementById("sealedNoticeText").textContent =
-              `Sealed with ${w.name}'s wish. Only Akansha can unlock & stamp letters using her Secret Key 🔒`;
-            document.getElementById("sealedNoticeModal").classList.remove("hidden");
-          } else {
-            state.currentPageIdx = idx;
-            renderNotebookPage();
-            renderAkanshaStampTray();
-            document.getElementById("notebookModal").classList.remove("hidden");
-          }
-        });
-
+        node.addEventListener("click", () => openWishFromTree(w, realIdx));
         overlay.appendChild(node);
       });
+
+      // Render Expandable All-Ornaments Wall (zero-overlap overview of all 40+ wishes)
+      const wall = document.getElementById("allOrnamentsWall");
+      const wallGrid = document.getElementById("allOrnamentsWallGrid");
+      const wallTitle = document.getElementById("allOrnamentsWallTitle");
+      if (wall && wallGrid) {
+        wall.classList.toggle("hidden", !state.showAllOrnamentsWall || count === 0);
+        if (state.showAllOrnamentsWall && count > 0) {
+          if (wallTitle) wallTitle.textContent = `All ${count} Ornaments`;
+          wallGrid.innerHTML = "";
+          state.wishes.forEach((w, realIdx) => {
+            const tile = document.createElement("button");
+            tile.type = "button";
+            tile.className = "flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 active:scale-95 transition-all";
+            tile.appendChild(buildOrnamentVisualHolder(w, 36));
+            const statusBadge = unlocked ? (w.akanshaStamps.length ? "✓" : "") : "🔒";
+            const lbl = document.createElement("span");
+            lbl.className = "text-[10px] font-extrabold text-[#fef3c7] truncate w-full text-center";
+            lbl.textContent = `${w.name} ${statusBadge}`.trim();
+            tile.appendChild(lbl);
+            tile.addEventListener("click", () => openWishFromTree(w, realIdx));
+            wallGrid.appendChild(tile);
+          });
+        }
+      }
     }
 
     /* ---------------------------------------------------------------------
