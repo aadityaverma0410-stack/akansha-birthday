@@ -1130,6 +1130,119 @@
       color: #ffd166;
     }
 
+    /* =====================================================================
+       CHAPTER 08: GRAND FINALE CLOSER (BLOOMING FLOWERS + TYPEWRITER + HEART WALL)
+       ===================================================================== */
+    .finale-velvet-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(190, 18, 60, 0.92) 0%, rgba(116, 10, 32, 0.96) 58%, rgba(69, 6, 18, 0.99) 100%);
+      border: 2.5px solid rgba(255, 209, 102, 0.85);
+      box-shadow: 0 18px 42px rgba(40, 4, 12, 0.65), 0 0 34px rgba(244, 63, 94, 0.28);
+      contain: layout style;
+    }
+    .grand-finale-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 86;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 44%, #a10f29 0%, #78081c 56%, #450410 100%);
+      transition: opacity 0.75s ease;
+    }
+    .grand-finale-overlay.finale-fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .finale-stage-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .finale-stage-layer.stage-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .finale-polaroid-scatter {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .finale-polaroid-item {
+      position: absolute;
+      width: 96px;
+      background: #fffdf9;
+      padding: 5px 5px 14px 5px;
+      border-radius: 5px;
+      box-shadow: 0 12px 26px rgba(32, 3, 10, 0.52);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75) rotate(var(--frot, 0deg));
+      transition: opacity 1s ease var(--fdelay, 0ms), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) var(--fdelay, 0ms);
+    }
+    @media (min-width: 640px) {
+      .finale-polaroid-item { width: 126px; padding: 6px 6px 18px 6px; }
+    }
+    .finale-stage-layer.stage-active .finale-polaroid-item {
+      opacity: 0.92;
+      transform: translate(-50%, -50%) scale(1) rotate(var(--frot, 0deg));
+    }
+    .finale-polaroid-item img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      .finale-polaroid-item img { height: 106px; }
+    }
+    .finale-letter-card {
+      width: min(92vw, 480px);
+      max-height: 68vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 1.5rem 1.4rem;
+      background: rgba(122, 10, 30, 0.82);
+      border: 1.5px solid rgba(254, 205, 211, 0.38);
+      box-shadow: 0 22px 52px rgba(32, 3, 10, 0.6), inset 0 0 28px rgba(255, 241, 242, 0.08);
+      color: #fff5f6;
+      text-align: center;
+    }
+    @keyframes finaleCursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .finale-type-cursor {
+      display: inline-block;
+      margin-left: 2px;
+      color: #fef08a;
+      font-weight: 700;
+      animation: finaleCursorBlink 0.78s step-end infinite;
+    }
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); opacity: 0.72; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+    .finale-continue-cue {
+      animation: gentleBob 1.8s ease-in-out infinite;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1737,6 +1850,7 @@
           <a href="#selfieBoothSection" class="journey-pill">05 • Selfie 📷</a>
           <a href="#timeCapsuleSection" class="journey-pill">06 • Capsule ⏳</a>
           <a href="#memoryBookPdfSection" class="journey-pill">07 • PDF Book 📚</a>
+          <a href="#grandFinaleChapterSection" class="journey-pill">08 • Finale ❤️</a>
         </div>
       </div>
 
@@ -1995,6 +2109,27 @@
           <button id="jumpToYearbookBtn" type="button" class="px-4 py-3 rounded-2xl bg-[#111c48] text-[#ffd166] text-xs font-extrabold border border-[#ffd166]/60 active:scale-95 transition-transform">
             📖 Open Yearbook Credits
           </button>
+        </div>
+      </div>
+
+      <!-- CHAPTER 08: THE GRAND FINALE CLOSER (BLOOMING FLOWERS + TYPEWRITER + SHIMMERING HEART WALL) -->
+      <div id="grandFinaleChapterSection" class="finale-velvet-card rounded-3xl p-6 text-center space-y-4">
+        <canvas id="finaleCardHeartCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-75"></canvas>
+        <div class="relative z-[2] space-y-3">
+          <span class="inline-block px-3.5 py-0.5 rounded-full bg-[#ffd166] text-[#450410] text-[10px] font-extrabold uppercase tracking-widest shadow">
+            Chapter 08 • The Grand Closer ❤️
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl text-[#fffdf7] drop-shadow-[0_2px_12px_rgba(40,4,12,0.85)]">
+            One Last Surprise Before You Rest
+          </h2>
+          <p class="font-hand text-2xl text-[#ffe4e6] leading-snug max-w-md mx-auto">
+            A blooming floral curtain, floating memories, a live typewriter note, and a glowing heart finale made just for you 🌹✨
+          </p>
+          <div class="pt-1">
+            <button id="openGrandFinaleBtn" type="button" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#ffd166] via-[#fef08a] to-[#f59e0b] text-[#450410] text-sm font-extrabold border-2 border-white shadow-2xl active:scale-95 transition-transform">
+              ❤️ Play Grand Finale Ending ✨
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -2405,6 +2540,9 @@
           <button id="previewCinderellaPortalBtn" type="button" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#1d4ed8] via-[#2563eb] to-[#0ea5e9] text-white text-xs font-extrabold border border-[#ffd166] shadow-md">
             ✨ Preview Cinderella Midnight Portal (Test Animation + 3 Songs)
           </button>
+          <button id="previewGrandFinaleBtn" type="button" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#9f1239] via-[#be123c] to-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166] shadow-md">
+            ❤️ Preview Grand Finale Closer (Flowers + Typewriter + Heart Wall)
+          </button>
           <button id="previewVipNotebookBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#059669] text-white text-xs font-extrabold">
             Preview Akansha's VIP Notebook &amp; Stamping
           </button>
@@ -2639,6 +2777,77 @@
   <!-- BOKEH & STARDUST FINALE SWEEP CANVAS (#12) -->
   <canvas id="finaleBokehCanvas" class="hidden"></canvas>
 
+  <!-- =====================================================================
+       MODAL 7: GRAND FINALE CLOSER OVERLAY (FLOWERS + POLAROIDS + TYPEWRITER + HEART WALL)
+       ===================================================================== -->
+  <div id="grandFinaleOverlay" class="hidden grand-finale-overlay">
+    <!-- Unified Full-Screen Canvas: Blooming Floral Tunnel -> Shimmering Pulsing Heart Wall -->
+    <canvas id="grandFinaleCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[2]"></canvas>
+
+    <!-- Top Controls Bar -->
+    <div class="fixed top-4 left-0 right-0 z-[20] max-w-lg mx-auto px-4 flex items-center justify-between gap-2">
+      <span id="finaleStageBadge" class="px-3 py-1 rounded-full bg-black/35 border border-[#ffd166]/45 text-[10px] font-extrabold uppercase tracking-widest text-[#fef08a]">
+        Grand Finale ✨
+      </span>
+      <div class="flex items-center gap-1.5">
+        <button id="finaleNextStageBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/15 text-[#fff5f6] text-[11px] font-extrabold border border-white/25 active:scale-95 transition-transform">
+          Next ✨
+        </button>
+        <button id="finaleReplayBtn" type="button" class="hidden px-3 py-1.5 rounded-full bg-[#ffd166] text-[#450410] text-[11px] font-extrabold shadow active:scale-95 transition-transform">
+          Replay
+        </button>
+        <button id="closeGrandFinaleBtn" type="button" class="px-3 py-1.5 rounded-full bg-black/45 text-[#fff5f6] text-[11px] font-extrabold border border-white/25 active:scale-95 transition-transform">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- STAGE 2: FLOATING POLAROIDS & HANDWRITTEN HEADLINE (Behind Parting Flowers) -->
+    <div id="finalePolaroidStage" class="finale-stage-layer">
+      <div id="finalePolaroidScatter" class="finale-polaroid-scatter"></div>
+      <div class="relative z-[6] max-w-md text-center px-4 py-3 rounded-3xl bg-[#5e0717]/75 border border-[#ffd166]/45 shadow-2xl space-y-2">
+        <h2 id="finaleHeadlineText" class="font-hand text-4xl sm:text-5xl font-bold text-[#fffdf7] drop-shadow-[0_3px_14px_rgba(30,2,8,0.85)]"></h2>
+        <button id="finaleToLetterCue" type="button" class="finale-continue-cue inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#fef08a] pt-1">
+          <span>Tap to Continue ↓</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STAGE 3: LIVE TYPEWRITER CURSIVE NOTE CARD -->
+    <div id="finaleLetterStage" class="finale-stage-layer">
+      <div id="finaleLetterCard" class="finale-letter-card space-y-4 cursor-pointer">
+        <div id="finaleLetterGreeting" class="font-hand text-3xl font-bold text-[#fef08a]"></div>
+        <p class="font-hand text-[26px] sm:text-[28px] leading-[34px] text-[#fff5f6] whitespace-pre-line">
+          <span id="finaleLetterTyped"></span><span id="finaleLetterCursor" class="finale-type-cursor">|</span>
+        </p>
+        <div id="finaleLetterClosing" class="hidden font-hand text-2xl font-bold text-[#ffd166] pt-2"></div>
+        <button id="finaleToHeartsCue" type="button" class="hidden finale-continue-cue inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-white/15 border border-[#ffd166]/50 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#fef08a]">
+          <span>Keep Going ↓</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STAGE 4: SHIMMERING PULSING HEART WALL & FINAL CURSIVE TYPEWRITER CLOSER -->
+    <div id="finaleHeartsStage" class="finale-stage-layer">
+      <div class="relative z-[8] max-w-lg text-center px-4 space-y-5">
+        <p class="font-hand text-4xl sm:text-6xl font-bold text-[#ffffff] leading-tight drop-shadow-[0_4px_20px_rgba(35,2,10,0.92)]">
+          <span id="finaleFinalTyped"></span><span id="finaleFinalCursor" class="finale-type-cursor">|</span>
+        </p>
+        <div id="finaleEndActions" class="opacity-0 transition-opacity duration-700 space-y-3 pt-2">
+          <p id="finaleSublineText" class="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-[#fef08a] drop-shadow"></p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <button id="finaleReplayBottomBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#450410] text-xs font-extrabold shadow-xl active:scale-95 transition-transform">
+              ✨ Replay Grand Finale
+            </button>
+            <button id="finaleReturnSiteBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-black/45 text-[#fffdf7] text-xs font-extrabold border border-white/30 active:scale-95 transition-transform">
+              🎄 Return to Celebration
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Audio Elements -->
   <audio id="cassetteAudioEl" playsinline preload="metadata" class="hidden"></audio>
   <audio id="adminPreviewAudioEl" playsinline preload="metadata" class="hidden"></audio>
@@ -2683,6 +2892,16 @@
       title: "",       // Add your own custom gate title here (leave blank for clean crystal key gate)
       message: "",     // Add your own custom gate message here
       bottomHint: ""   // Optional note below the gate
+    };
+
+    /* === EDIT YOUR GRAND FINALE CLOSER TEXT HERE === */
+    const FINALE_CLOSER_TEXT = {
+      headline: "We all are glad that you are in our life, Akansha",
+      letterGreeting: " Dearest Jobro,😢",
+      letterBody: " writing this because words sometimes fall short when I think about how much light, laughter, and warmth you bring into every single day. Please keep this little corner of the internet as a token of how deeply loved and appreciated you are, in the brightest or darkest days.",
+      letterClosing: "Forever your Twinn GOATED Aaditya 🦁🩷",
+      finalLine: "Happy Birthday Akansha to the moon and back.",
+      finalSubline: "December 25, 2026 • Sher ka ghee khatam ho gya banate hue 💔"
     };
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -3133,7 +3352,7 @@
     }
 
     function isAnyModalOpen() {
-      const ids = ["cinderellaPortalOverlay", "notebookModal", "masterControlModal", "masterPinModal", "photoLightbox", "sealedNoticeModal", "akanshaPasscodeModal"];
+      const ids = ["grandFinaleOverlay", "cinderellaPortalOverlay", "notebookModal", "masterControlModal", "masterPinModal", "photoLightbox", "sealedNoticeModal", "akanshaPasscodeModal"];
       return ids.some((id) => {
         const el = document.getElementById(id);
         return el && !el.classList.contains("hidden");
@@ -6609,6 +6828,427 @@
       }
     }
 
+    // --- H. CHAPTER 08: GRAND FINALE CLOSER ENGINE (INSPIRED BY VIDEO) ---
+    function drawSoftHeart(ctx, x, y, size, color, alpha, glowScale = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (glowScale > 0) {
+        ctx.globalAlpha = alpha * 0.28;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(0, 0, size * glowScale, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      const s = size;
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.36);
+      ctx.bezierCurveTo(-s * 0.1, -s * 0.15, -s * 0.95, -s * 0.15, -s * 0.95, s * 0.36);
+      ctx.bezierCurveTo(-s * 0.95, s * 0.84, -s * 0.22, s * 1.16, 0, s * 1.38);
+      ctx.bezierCurveTo(s * 0.22, s * 1.16, s * 0.95, s * 0.84, s * 0.95, s * 0.36);
+      ctx.bezierCurveTo(s * 0.95, -s * 0.15, s * 0.1, -s * 0.15, 0, s * 0.36);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const finaleCardPreview = {
+      rafId: null,
+      visible: false,
+      init() {
+        const card = document.getElementById("grandFinaleChapterSection");
+        const canvas = document.getElementById("finaleCardHeartCanvas");
+        if (!card || !canvas) return;
+        const ctx = canvas.getContext("2d");
+
+        const resize = () => {
+          canvas.width = Math.max(260, card.clientWidth);
+          canvas.height = Math.max(180, card.clientHeight);
+        };
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver((entries) => {
+            this.visible = Boolean(entries[0] && entries[0].isIntersecting);
+          }, { threshold: 0.05 });
+          io.observe(card);
+        } else {
+          this.visible = true;
+        }
+
+        let lastTs = 0;
+        const tick = (ts) => {
+          if (this.visible && !document.hidden && !isAnyModalOpen()) {
+            if (!lastTs || ts - lastTs >= 40) {
+              lastTs = ts;
+              if (canvas.width !== card.clientWidth || canvas.height !== card.clientHeight) resize();
+              const w = canvas.width, h = canvas.height;
+              ctx.clearRect(0, 0, w, h);
+              const cols = 7, rows = 4;
+              const gx = w / cols, gy = h / rows;
+              const t = ts * 0.0022;
+              for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                  const cx = (c + 0.5) * gx + (r % 2 === 0 ? 0 : gx * 0.25);
+                  const cy = (r + 0.35) * gy;
+                  const wave = 0.5 + 0.5 * Math.sin(t + c * 0.75 + r * 0.95);
+                  const sz = 7 + wave * 3.2;
+                  const col = (r + c) % 3 === 0 ? "#fda4af" : "#fb7185";
+                  drawSoftHeart(ctx, cx, cy, sz, col, 0.14 + wave * 0.26, 1.35);
+                }
+              }
+            }
+          }
+          this.rafId = requestAnimationFrame(tick);
+        };
+        this.rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const grandFinaleEngine = {
+      rafId: null,
+      timers: [],
+      running: false,
+      stage: 0, // 1=flowers, 2=polaroids, 3=letter typewriter, 4=heart wall closer
+      stageStartTs: 0,
+      flowers: [],
+      letterDone: false,
+      finalDone: false,
+
+      clearTimers() {
+        this.timers.forEach((id) => clearTimeout(id));
+        this.timers = [];
+      },
+
+      schedule(fn, ms) {
+        this.timers.push(setTimeout(fn, ms));
+      },
+
+      buildFlowers(w, h) {
+        const cx = w * 0.5, cy = h * 0.5;
+        const maxR = Math.hypot(w, h) * 0.58;
+        const palette = [
+          ["#fb7185", "#ffe4e6"], ["#f43f5e", "#fecdd3"], ["#facc15", "#fef9c3"],
+          ["#fb923c", "#ffedd5"], ["#c084fc", "#f3e8ff"], ["#38bdf8", "#e0f2fe"],
+          ["#34d399", "#d1fae5"], ["#f472b6", "#fce7f3"], ["#fffbeb", "#fde68a"]
+        ];
+        const list = [];
+        // 4 dense concentric blooming floral rings that part open from the center
+        const rings = [
+          { count: 14, rMin: 0.12, rMax: 0.22, size: 34, delay: 0 },
+          { count: 22, rMin: 0.24, rMax: 0.36, size: 42, delay: 180 },
+          { count: 28, rMin: 0.38, rMax: 0.52, size: 48, delay: 360 },
+          { count: 34, rMin: 0.54, rMax: 0.72, size: 54, delay: 520 }
+        ];
+        rings.forEach((rg, ri) => {
+          for (let i = 0; i < rg.count; i++) {
+            const ang = (i / rg.count) * Math.PI * 2 + ri * 0.24 + (Math.random() - 0.5) * 0.14;
+            const dist = maxR * (rg.rMin + Math.random() * (rg.rMax - rg.rMin));
+            const [outer, inner] = palette[(i + ri * 3) % palette.length];
+            list.push({
+              ang,
+              baseX: cx + Math.cos(ang) * dist,
+              baseY: cy + Math.sin(ang) * dist,
+              side: Math.cos(ang) >= 0 ? 1 : -1,
+              size: rg.size * (0.82 + Math.random() * 0.36),
+              outer,
+              inner,
+              delay: rg.delay + Math.random() * 240,
+              rot: Math.random() * Math.PI * 2,
+              petals: 7 + (i % 3)
+            });
+          }
+        });
+        this.flowers = list;
+      },
+
+      drawBlossom(ctx, x, y, r, outer, inner, rot, petals, alpha) {
+        if (r < 1 || alpha <= 0.01) return;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        for (let p = 0; p < petals; p++) {
+          const a = (p / petals) * Math.PI * 2;
+          ctx.save();
+          ctx.rotate(a);
+          ctx.fillStyle = outer;
+          ctx.beginPath();
+          ctx.ellipse(r * 0.44, 0, r * 0.54, r * 0.36, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = inner;
+          ctx.globalAlpha = alpha * 0.72;
+          ctx.beginPath();
+          ctx.ellipse(r * 0.3, 0, r * 0.32, r * 0.22, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      },
+
+      populatePolaroids() {
+        const container = document.getElementById("finalePolaroidScatter");
+        if (!container) return;
+        const spots = [
+          { x: 18, y: 20, rot: -10, delay: 120 },
+          { x: 82, y: 19, rot: 9, delay: 240 },
+          { x: 14, y: 48, rot: -7, delay: 360 },
+          { x: 86, y: 50, rot: 8, delay: 480 },
+          { x: 22, y: 79, rot: 6, delay: 600 },
+          { x: 78, y: 80, rot: -8, delay: 720 },
+          { x: 50, y: 17, rot: 3, delay: 840 }
+        ];
+        const pool = JOBRO_MEMORIES.slice(0, 7);
+        container.innerHTML = pool.map((m, idx) => {
+          const sp = spots[idx % spots.length];
+          return `
+            <div class="finale-polaroid-item" style="left:${sp.x}%; top:${sp.y}%; --frot:${sp.rot}deg; --fdelay:${sp.delay}ms;">
+              <img src="${m.img}" alt="${escapeHtml(m.title)}" onerror="this.src='https://placehold.co/240x240/7f1d1d/ffd166?text=Memory'" />
+            </div>
+          `;
+        }).join("");
+      },
+
+      startCanvasLoop() {
+        const canvas = document.getElementById("grandFinaleCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const resize = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          this.buildFlowers(canvas.width, canvas.height);
+        };
+        resize();
+        this.running = true;
+        let lastTs = 0;
+
+        const frame = (ts) => {
+          if (!this.running) return;
+          if (!lastTs || ts - lastTs >= 28) {
+            lastTs = ts;
+            const w = canvas.width, h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            const elapsed = performance.now() - this.stageStartTs;
+
+            // STAGE 1 & 2: Blooming Flower Ring -> Parting Curtains
+            if (this.stage === 1 || this.stage === 2) {
+              const partProg = this.stage === 2 ? Math.min(1, elapsed / 1700) : 0;
+              const easedPart = 1 - Math.pow(1 - partProg, 3);
+              const bloomElapsed = this.stage === 1 ? elapsed : 3600;
+              for (let i = 0; i < this.flowers.length; i++) {
+                const fl = this.flowers[i];
+                const grow = Math.max(0, Math.min(1, (bloomElapsed - fl.delay) / 850));
+                if (grow <= 0) continue;
+                const scale = 0.2 + 0.8 * (1 - Math.pow(1 - grow, 3));
+                const shiftX = fl.side * easedPart * (w * 0.56);
+                const shiftY = Math.sin(fl.ang) * easedPart * (h * 0.22);
+                const alpha = (1 - easedPart * 0.62) * Math.min(1, grow * 1.3);
+                this.drawBlossom(
+                  ctx,
+                  fl.baseX + shiftX,
+                  fl.baseY + shiftY,
+                  fl.size * scale,
+                  fl.outer,
+                  fl.inner,
+                  fl.rot + easedPart * 0.5 * fl.side,
+                  fl.petals,
+                  alpha
+                );
+              }
+            }
+
+            // STAGE 3: Soft Floating Ambient Crimson Hearts Behind Typewriter Card
+            if (this.stage === 3) {
+              const cols = 6, rows = 6;
+              const gx = w / cols, gy = h / rows;
+              const t = ts * 0.0018;
+              for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                  const hx = (c + 0.5) * gx;
+                  const hy = (r + 0.5) * gy;
+                  const pulse = 0.5 + 0.5 * Math.sin(t + c * 0.6 + r * 0.8);
+                  drawSoftHeart(ctx, hx, hy, 8 + pulse * 3, "#e11d48", 0.1 + pulse * 0.14, 1.3);
+                }
+              }
+            }
+
+            // STAGE 4: ICONIC FULL SCREEN SHIMMERING PULSING HEART WALL (00:30 - 00:36 IN VIDEO)
+            if (this.stage === 4) {
+              const fadeIn = Math.min(1, elapsed / 1100);
+              const cols = w < 520 ? 7 : 12;
+              const rows = Math.max(7, Math.round(h / (w / cols)));
+              const gx = w / cols;
+              const gy = h / rows;
+              const t = ts * 0.0026;
+              for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                  const offsetX = (r % 2 === 0) ? 0 : gx * 0.45;
+                  const hx = (c + 0.3) * gx + offsetX;
+                  const hy = (r + 0.35) * gy;
+                  const wave = 0.5 + 0.5 * Math.sin(t * 1.15 - c * 0.55 - r * 0.65);
+                  const sz = (w < 520 ? 10 : 12) + wave * 5.2;
+                  const color = wave > 0.72 ? "#fb7185" : (wave > 0.36 ? "#ef4444" : "#dc2626");
+                  const alpha = fadeIn * (0.24 + wave * 0.58);
+                  drawSoftHeart(ctx, hx, hy, sz, color, alpha, 1.45);
+                }
+              }
+            }
+          }
+          this.rafId = requestAnimationFrame(frame);
+        };
+        this.rafId = requestAnimationFrame(frame);
+      },
+
+      stopCanvasLoop() {
+        this.running = false;
+        if (this.rafId) cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      },
+
+      setActiveStageDOM(stageNum) {
+        const badge = document.getElementById("finaleStageBadge");
+        const nextBtn = document.getElementById("finaleNextStageBtn");
+        const replayBtn = document.getElementById("finaleReplayBtn");
+
+        document.getElementById("finalePolaroidStage")?.classList.toggle("stage-active", stageNum === 2);
+        document.getElementById("finaleLetterStage")?.classList.toggle("stage-active", stageNum === 3);
+        document.getElementById("finaleHeartsStage")?.classList.toggle("stage-active", stageNum === 4);
+
+        if (badge) {
+          const labels = {
+            1: "Blooming Finale 🌹",
+            2: "Memories With You ✨",
+            3: "A Final Note 💌",
+            4: "To The Moon & Back ❤️"
+          };
+          badge.textContent = labels[stageNum] || "Grand Finale ✨";
+        }
+        if (nextBtn) nextBtn.classList.toggle("hidden", stageNum >= 4);
+        if (replayBtn) replayBtn.classList.toggle("hidden", stageNum < 4);
+      },
+
+      enterStage(stageNum) {
+        this.clearTimers();
+        this.stage = stageNum;
+        this.stageStartTs = performance.now();
+        this.setActiveStageDOM(stageNum);
+
+        if (stageNum === 1) {
+          audioEngine.playMidnightChime();
+          this.schedule(() => this.enterStage(2), 2350);
+        } else if (stageNum === 2) {
+          const hEl = document.getElementById("finaleHeadlineText");
+          if (hEl) hEl.textContent = FINALE_CLOSER_TEXT.headline;
+          this.schedule(() => this.enterStage(3), 5000);
+        } else if (stageNum === 3) {
+          this.runLetterTypewriter();
+        } else if (stageNum === 4) {
+          this.runFinalLineTypewriter();
+        }
+      },
+
+      runLetterTypewriter() {
+        this.letterDone = false;
+        const greetEl = document.getElementById("finaleLetterGreeting");
+        const typedEl = document.getElementById("finaleLetterTyped");
+        const closingEl = document.getElementById("finaleLetterClosing");
+        const cueEl = document.getElementById("finaleToHeartsCue");
+        if (greetEl) greetEl.textContent = FINALE_CLOSER_TEXT.letterGreeting;
+        if (typedEl) typedEl.textContent = "";
+        if (closingEl) {
+          closingEl.textContent = FINALE_CLOSER_TEXT.letterClosing;
+          closingEl.classList.add("hidden");
+        }
+        if (cueEl) cueEl.classList.add("hidden");
+
+        const fullText = FINALE_CLOSER_TEXT.letterBody;
+        let idx = 0;
+        const step = () => {
+          if (this.stage !== 3 || !this.running) return;
+          if (idx < fullText.length) {
+            idx++;
+            if (typedEl) typedEl.textContent = fullText.slice(0, idx);
+            const ch = fullText[idx - 1];
+            const delay = ch === "." || ch === "," ? 115 : 34;
+            this.schedule(step, delay);
+          } else {
+            this.finishLetterTypewriter();
+          }
+        };
+        this.schedule(step, 420);
+      },
+
+      finishLetterTypewriter() {
+        if (this.letterDone) return;
+        this.letterDone = true;
+        this.clearTimers();
+        const typedEl = document.getElementById("finaleLetterTyped");
+        const closingEl = document.getElementById("finaleLetterClosing");
+        const cueEl = document.getElementById("finaleToHeartsCue");
+        if (typedEl) typedEl.textContent = FINALE_CLOSER_TEXT.letterBody;
+        if (closingEl) closingEl.classList.remove("hidden");
+        if (cueEl) cueEl.classList.remove("hidden");
+        this.schedule(() => {
+          if (this.stage === 3 && this.running) this.enterStage(4);
+        }, 3600);
+      },
+
+      runFinalLineTypewriter() {
+        this.finalDone = false;
+        const typedEl = document.getElementById("finaleFinalTyped");
+        const actionsEl = document.getElementById("finaleEndActions");
+        const subEl = document.getElementById("finaleSublineText");
+        if (typedEl) typedEl.textContent = "";
+        if (actionsEl) actionsEl.classList.add("opacity-0");
+        if (subEl) subEl.textContent = FINALE_CLOSER_TEXT.finalSubline;
+
+        audioEngine.playTreeLightCascade();
+        const fullLine = FINALE_CLOSER_TEXT.finalLine;
+        let idx = 0;
+        const step = () => {
+          if (this.stage !== 4 || !this.running) return;
+          if (idx < fullLine.length) {
+            idx++;
+            if (typedEl) typedEl.textContent = fullLine.slice(0, idx);
+            const ch = fullLine[idx - 1];
+            const delay = ch === "," ? 220 : 78;
+            this.schedule(step, delay);
+          } else {
+            this.finalDone = true;
+            if (actionsEl) actionsEl.classList.remove("opacity-0");
+          }
+        };
+        this.schedule(step, 550);
+      },
+
+      open() {
+        const overlay = document.getElementById("grandFinaleOverlay");
+        if (!overlay) return;
+        this.clearTimers();
+        overlay.classList.remove("hidden", "finale-fade-out");
+        this.populatePolaroids();
+        this.startCanvasLoop();
+        this.enterStage(1);
+      },
+
+      close() {
+        this.clearTimers();
+        this.stopCanvasLoop();
+        const overlay = document.getElementById("grandFinaleOverlay");
+        if (overlay) {
+          overlay.classList.add("hidden");
+          overlay.classList.remove("finale-fade-out");
+        }
+        this.stage = 0;
+      }
+    };
+
     /* ---------------------------------------------------------------------
        11. EVENT WIRING & BOOT
        --------------------------------------------------------------------- */
@@ -7158,6 +7798,39 @@
         document.getElementById("masterControlModal").classList.add("hidden");
         cinderellaPortal.openGateModal({ requirePasscode: false, isPreview: true });
       });
+      document.getElementById("previewGrandFinaleBtn")?.addEventListener("click", () => {
+        document.getElementById("masterControlModal").classList.add("hidden");
+        grandFinaleEngine.open();
+      });
+      document.getElementById("openGrandFinaleBtn")?.addEventListener("click", () => {
+        grandFinaleEngine.open();
+      });
+      document.getElementById("closeGrandFinaleBtn")?.addEventListener("click", () => {
+        grandFinaleEngine.close();
+      });
+      document.getElementById("finaleReturnSiteBtn")?.addEventListener("click", () => {
+        grandFinaleEngine.close();
+      });
+      document.getElementById("finaleReplayBtn")?.addEventListener("click", () => {
+        grandFinaleEngine.open();
+      });
+      document.getElementById("finaleReplayBottomBtn")?.addEventListener("click", () => {
+        grandFinaleEngine.open();
+      });
+      document.getElementById("finaleNextStageBtn")?.addEventListener("click", () => {
+        if (grandFinaleEngine.stage < 4) grandFinaleEngine.enterStage(grandFinaleEngine.stage + 1);
+      });
+      document.getElementById("finaleToLetterCue")?.addEventListener("click", () => {
+        grandFinaleEngine.enterStage(3);
+      });
+      document.getElementById("finaleLetterCard")?.addEventListener("click", (e) => {
+        if (e.target.closest("#finaleToHeartsCue")) return;
+        if (!grandFinaleEngine.letterDone) grandFinaleEngine.finishLetterTypewriter();
+        else grandFinaleEngine.enterStage(4);
+      });
+      document.getElementById("finaleToHeartsCue")?.addEventListener("click", () => {
+        grandFinaleEngine.enterStage(4);
+      });
       document.getElementById("previewVipNotebookBtn").addEventListener("click", () => {
         state.vipPreview = true; syncVaultUI();
         document.getElementById("masterControlModal").classList.add("hidden");
@@ -7273,6 +7946,7 @@
       drawSelfiePolaroidCanvas();
       renderTimeCapsuleUI();
       startAmbientSkyLanterns();
+      finaleCardPreview.init();
       updatePayloadMeter();
       syncVaultUI();
       resizeSnow();
