@@ -2790,6 +2790,9 @@
         Grand Finale ✨
       </span>
       <div class="flex items-center gap-1.5">
+        <button id="finaleMusicToggleBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/15 text-[#fef08a] text-[11px] font-extrabold border border-[#ffd166]/45 active:scale-95 transition-transform">
+          🎵 Song
+        </button>
         <button id="finaleNextStageBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/15 text-[#fff5f6] text-[11px] font-extrabold border border-white/25 active:scale-95 transition-transform">
           Next ✨
         </button>
@@ -2833,6 +2836,9 @@
         <p class="font-hand text-4xl sm:text-6xl font-bold text-[#ffffff] leading-tight drop-shadow-[0_4px_20px_rgba(35,2,10,0.92)]">
           <span id="finaleFinalTyped"></span><span id="finaleFinalCursor" class="finale-type-cursor">|</span>
         </p>
+        <div id="finaleSongNoteBox" class="opacity-0 transition-opacity duration-700 mx-auto max-w-md rounded-2xl bg-[#450410]/70 border border-[#ffd166]/60 px-4 py-3 shadow-xl">
+          <p id="finaleSongNoteText" class="font-hand text-2xl sm:text-3xl font-bold text-[#fef08a] leading-snug"></p>
+        </div>
         <div id="finaleEndActions" class="opacity-0 transition-opacity duration-700 space-y-3 pt-2">
           <p id="finaleSublineText" class="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-[#fef08a] drop-shadow"></p>
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
@@ -2851,6 +2857,7 @@
   <!-- Audio Elements -->
   <audio id="cassetteAudioEl" playsinline preload="metadata" class="hidden"></audio>
   <audio id="adminPreviewAudioEl" playsinline preload="metadata" class="hidden"></audio>
+  <audio id="finaleAudioEl" playsinline preload="metadata" loop class="hidden"></audio>
 
   <!-- Toast Notification -->
   <div id="toastWrap" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[75] pointer-events-none opacity-0 transition-opacity duration-200">
@@ -2901,7 +2908,15 @@
       letterBody: " writing this because words sometimes fall short when I think about how much light, laughter, and warmth you bring into every single day. Please keep this little corner of the internet as a token of how deeply loved and appreciated you are, in the brightest or darkest days.",
       letterClosing: "Forever your Twinn GOATED Aaditya 🦁🩷",
       finalLine: "Happy Birthday Akansha to the moon and back.",
+      songNote: "I hope every time you hear this song it reminds you of mee 👅🤙🏻",
       finalSubline: "December 25, 2026 • Sher ka ghee khatam ho gya banate hue 💔"
+    };
+
+    /* === DEDICATED GRAND FINALE SPECIAL ENDING SONG === */
+    const FINALE_SONG = {
+      file: "songs/ending.mp3", // Upload your special ending song as songs/ending.mp3 (or change filename here)
+      title: "Special Ending Song",
+      artist: "Grand Finale Closer ❤️"
     };
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -6167,6 +6182,39 @@
           </div>
         `);
       }
+      // Also check the dedicated Grand Finale Special Ending Song
+      rows.push(`<div class="pt-1 text-[10px] font-extrabold uppercase tracking-wider text-[#fda4af]">Grand Finale Special Ending Song</div>`);
+      {
+        let fOk = false, fStatus = "404 Missing", fSize = "N/A";
+        const fUrls = buildAudioFallbacks(FINALE_SONG.file).slice(0, 6);
+        for (const u of fUrls) {
+          try {
+            let res = await fetch(u, { method: "HEAD", cache: "no-store" });
+            if (!res.ok) res = await fetch(u, { method: "GET", cache: "no-store" });
+            if (res.ok) {
+              fOk = true;
+              const len = res.headers.get("content-length");
+              fSize = len ? `${(Number(len) / (1024 * 1024)).toFixed(2)} MB` : "OK";
+              fStatus = `OK (${res.status})`;
+              break;
+            }
+          } catch {}
+        }
+        if (!fOk) {
+          const catUrls = await resolveFromGitHubCatalog(FINALE_SONG.file);
+          if (catUrls.length) {
+            fOk = true;
+            fStatus = "OK (Auto Matched)";
+            fSize = "GitHub";
+          }
+        }
+        rows.push(`
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg ${fOk ? "bg-rose-950/60 border border-rose-400/50 text-rose-100" : "bg-rose-950/80 border border-rose-500/60 text-rose-300"}">
+            <span class="font-bold truncate">❤️ ${escapeHtml(FINALE_SONG.file)} (${escapeHtml(FINALE_SONG.title)})</span>
+            <span class="font-extrabold shrink-0">${escapeHtml(fStatus)} • ${escapeHtml(fSize)}</span>
+          </div>
+        `);
+      }
       box.innerHTML = rows.join("");
     }
 
@@ -6916,6 +6964,9 @@
       flowers: [],
       letterDone: false,
       finalDone: false,
+      audioToken: 0,
+      songPlaying: false,
+      resumeCassetteOnClose: false,
 
       clearTimers() {
         this.timers.forEach((id) => clearTimeout(id));
@@ -7133,6 +7184,84 @@
         if (replayBtn) replayBtn.classList.toggle("hidden", stageNum < 4);
       },
 
+      updateMusicBtn(label) {
+        const btn = document.getElementById("finaleMusicToggleBtn");
+        if (btn) btn.textContent = label;
+      },
+
+      async startEndingSong(restart = true) {
+        const el = document.getElementById("finaleAudioEl");
+        if (!el) return;
+        this.audioToken++;
+        const token = this.audioToken;
+        this.updateMusicBtn("🎵 Loading...");
+
+        const tryList = async (list) => {
+          for (let i = 0; i < list.length; i++) {
+            if (token !== this.audioToken) return "aborted";
+            try {
+              el.pause();
+              el.src = list[i];
+              el.load();
+              if (restart) el.currentTime = 0;
+              await el.play();
+              if (token !== this.audioToken) return "aborted";
+              this.songPlaying = true;
+              this.updateMusicBtn("🎵 Pause");
+              return "played";
+            } catch (err) {
+              if (err && err.name === "AbortError") return "aborted";
+            }
+          }
+          return "failed";
+        };
+
+        const candidates = buildAudioFallbacks(FINALE_SONG.file);
+        let res = await tryList(candidates);
+        if (res === "played" || res === "aborted") return;
+
+        const catalogUrls = await resolveFromGitHubCatalog(FINALE_SONG.file);
+        if (catalogUrls.length) {
+          res = await tryList(catalogUrls);
+          if (res === "played" || res === "aborted") return;
+        }
+
+        if (token !== this.audioToken) return;
+        this.songPlaying = false;
+        this.updateMusicBtn("🎵 Play Song");
+        audioEngine.playMidnightChime();
+        showToast(`Upload ${FINALE_SONG.file} to your GitHub songs/ folder for the special ending song 🎵`);
+      },
+
+      toggleEndingSong() {
+        const el = document.getElementById("finaleAudioEl");
+        if (!el) return;
+        if (this.songPlaying && !el.paused) {
+          this.audioToken++;
+          el.pause();
+          this.songPlaying = false;
+          this.updateMusicBtn("🔇 Paused");
+        } else if (el.src && el.readyState > 0) {
+          el.play().then(() => {
+            this.songPlaying = true;
+            this.updateMusicBtn("🎵 Pause");
+          }).catch(() => this.startEndingSong(false));
+        } else {
+          this.startEndingSong(true);
+        }
+      },
+
+      stopEndingSong() {
+        const el = document.getElementById("finaleAudioEl");
+        this.audioToken++;
+        this.songPlaying = false;
+        if (el) {
+          el.pause();
+          try { el.currentTime = 0; } catch {}
+        }
+        this.updateMusicBtn("🎵 Song");
+      },
+
       enterStage(stageNum) {
         this.clearTimers();
         this.stage = stageNum;
@@ -7140,7 +7269,6 @@
         this.setActiveStageDOM(stageNum);
 
         if (stageNum === 1) {
-          audioEngine.playMidnightChime();
           this.schedule(() => this.enterStage(2), 2350);
         } else if (stageNum === 2) {
           const hEl = document.getElementById("finaleHeadlineText");
@@ -7202,13 +7330,17 @@
       runFinalLineTypewriter() {
         this.finalDone = false;
         const typedEl = document.getElementById("finaleFinalTyped");
+        const songNoteBox = document.getElementById("finaleSongNoteBox");
+        const songNoteText = document.getElementById("finaleSongNoteText");
         const actionsEl = document.getElementById("finaleEndActions");
         const subEl = document.getElementById("finaleSublineText");
         if (typedEl) typedEl.textContent = "";
+        if (songNoteBox) songNoteBox.classList.add("opacity-0");
+        if (songNoteText) songNoteText.textContent = FINALE_CLOSER_TEXT.songNote || "";
         if (actionsEl) actionsEl.classList.add("opacity-0");
         if (subEl) subEl.textContent = FINALE_CLOSER_TEXT.finalSubline;
 
-        audioEngine.playTreeLightCascade();
+        if (!this.songPlaying) audioEngine.playTreeLightCascade();
         const fullLine = FINALE_CLOSER_TEXT.finalLine;
         let idx = 0;
         const step = () => {
@@ -7221,7 +7353,14 @@
             this.schedule(step, delay);
           } else {
             this.finalDone = true;
-            if (actionsEl) actionsEl.classList.remove("opacity-0");
+            if (songNoteBox && FINALE_CLOSER_TEXT.songNote) {
+              songNoteBox.classList.remove("opacity-0");
+            }
+            this.schedule(() => {
+              if (actionsEl && this.stage === 4 && this.running) {
+                actionsEl.classList.remove("opacity-0");
+              }
+            }, 650);
           }
         };
         this.schedule(step, 550);
@@ -7231,21 +7370,37 @@
         const overlay = document.getElementById("grandFinaleOverlay");
         if (!overlay) return;
         this.clearTimers();
+        if (!this.running) {
+          this.resumeCassetteOnClose = Boolean(audioEngine.playing && !cassetteAudioEl.paused);
+        }
+        if (audioEngine.playing) {
+          audioEngine.playToken++;
+          audioEngine.playing = false;
+          cassetteAudioEl.pause();
+          document.getElementById("cassetteStatusPill").textContent = "PAUSED";
+          renderCassetteDeck();
+        }
         overlay.classList.remove("hidden", "finale-fade-out");
         this.populatePolaroids();
         this.startCanvasLoop();
+        this.startEndingSong(true);
         this.enterStage(1);
       },
 
       close() {
         this.clearTimers();
         this.stopCanvasLoop();
+        this.stopEndingSong();
         const overlay = document.getElementById("grandFinaleOverlay");
         if (overlay) {
           overlay.classList.add("hidden");
           overlay.classList.remove("finale-fade-out");
         }
         this.stage = 0;
+        if (this.resumeCassetteOnClose) {
+          this.resumeCassetteOnClose = false;
+          audioEngine.togglePlay();
+        }
       }
     };
 
@@ -7816,6 +7971,9 @@
       });
       document.getElementById("finaleReplayBottomBtn")?.addEventListener("click", () => {
         grandFinaleEngine.open();
+      });
+      document.getElementById("finaleMusicToggleBtn")?.addEventListener("click", () => {
+        grandFinaleEngine.toggleEndingSong();
       });
       document.getElementById("finaleNextStageBtn")?.addEventListener("click", () => {
         if (grandFinaleEngine.stage < 4) grandFinaleEngine.enterStage(grandFinaleEngine.stage + 1);
