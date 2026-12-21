@@ -1015,13 +1015,13 @@
       pointer-events: none;
     }
 
-    /* Midnight Fireworks Canvas (Zero CPU when hidden) */
+    /* Midnight Fireworks & Firecrackers Canvas (Above overlays, zero CPU when hidden) */
     #fireworksCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 76;
+      z-index: 92;
       pointer-events: none;
     }
 
@@ -2899,9 +2899,15 @@
         <div id="finaleSongNoteBox" class="opacity-0 transition-opacity duration-700 mx-auto max-w-md rounded-2xl bg-[#450410]/70 border border-[#ffd166]/60 px-4 py-3 shadow-xl">
           <p id="finaleSongNoteText" class="font-hand text-2xl sm:text-3xl font-bold text-[#fef08a] leading-snug"></p>
         </div>
+        <div id="finaleTwinnNoteWrap" class="opacity-0 scale-90 transition-all duration-700 pt-1">
+          <p id="finaleTwinnNoteText" class="inline-block px-5 py-2 rounded-full bg-gradient-to-r from-[#ffd166]/25 via-[#fb7185]/35 to-[#ffd166]/25 border-2 border-[#ffd166] font-hand text-3xl sm:text-4xl font-bold text-[#fffbeb] shadow-[0_0_28px_rgba(255,209,102,0.55)]"></p>
+        </div>
         <div id="finaleEndActions" class="opacity-0 pointer-events-none transition-opacity duration-700 space-y-3 pt-2">
           <p id="finaleSublineText" class="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-[#fef08a] drop-shadow"></p>
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <button id="finaleFirecrackersBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#f43f5e] to-[#f59e0b] text-[#fffdf7] text-xs font-extrabold border border-[#ffd166] shadow-xl active:scale-95 transition-transform">
+              🎆 Firecrackers
+            </button>
             <button id="finaleReplayBottomBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#450410] text-xs font-extrabold shadow-xl active:scale-95 transition-transform">
               ✨ Replay Grand Finale
             </button>
@@ -3035,6 +3041,7 @@
       letterClosing: "Forever your Twinn GOATED Aaditya 🦁🩷",
       finalLine: "Happy Birthday Akansha to the moon and back.",
       songNote: "I hope every time you hear this song it reminds you of mee 👅🤙🏻",
+      twinnMessage: "loveyouu twinn 💅🏻",
       finalSubline: "December 25, 2026 • Sher ka ghee khatam ho gya banate hue 💔"
     };
 
@@ -5179,8 +5186,11 @@
           node.classList.add("ornament-glide-in");
         });
 
-        // Bokeh & Stardust Finale Sweep across the screen (#12)
-        setTimeout(() => this.runBokehFinaleSweep(), 720);
+        // Bokeh & Stardust Finale Sweep + Celebratory Firecrackers (#12)
+        setTimeout(() => {
+          this.runBokehFinaleSweep();
+          fireworksEngine.launchShow(5);
+        }, 720);
         setTimeout(() => {
           showToast("Your Birthday Tree is lit! Tap any ornament to read each wish 🎄✨");
         }, 1250);
@@ -5335,9 +5345,9 @@
       document.body.appendChild(modal);
 
       document.getElementById("openAkanshaGateBtn")?.addEventListener("click", () => {
-        document.getElementById("akanshaPasscodeInput").value = "";
-        document.getElementById("akanshaPasscodeErr").classList.add("hidden");
-        modal.classList.remove("hidden");
+        // Open the Cinderella Midnight Portal Gate directly so Akansha enters her password
+        // and immediately experiences the Cinderella opening sequence.
+        cinderellaPortal.openGateModal({ requirePasscode: true, isPreview: false });
       });
 
       document.getElementById("closeAkanshaGateBtn").addEventListener("click", () => {
@@ -5353,13 +5363,8 @@
           try { localStorage.setItem("akansha_vault_key", AKANSHA_PASSCODE); } catch {}
           errEl.classList.add("hidden");
           modal.classList.add("hidden");
-          if (isBirthdayMidnightReached()) {
-            cinderellaPortal.openGateModal({ requirePasscode: false, isPreview: false });
-            cinderellaPortal.triggerOpeningSequence();
-          } else {
-            syncVaultUI();
-            showToast("Welcome Akansha! Vault & Stampbook unlocked 👑🎀");
-          }
+          cinderellaPortal.openGateModal({ requirePasscode: false, isPreview: false });
+          cinderellaPortal.triggerOpeningSequence();
         } else {
           errEl.textContent = "Wrong passcode. Only Akansha can unlock & stamp letters 🔒";
           errEl.classList.remove("hidden");
@@ -6434,12 +6439,30 @@
     /* ---------------------------------------------------------------------
        10B. MIDNIGHT FIREWORKS, FLOATING LANTERNS & SEQUENTIAL VIP CHAPTERS
        --------------------------------------------------------------------- */
-    // --- A. MIDNIGHT FIREWORKS ENGINE (Zero CPU when idle) ---
+    // --- A. MIDNIGHT FIREWORKS & FIRECRACKERS ENGINE (Zero CPU when idle) ---
     const fireworksEngine = {
       rafId: null,
+      timers: [],
       rockets: [],
       sparks: [],
+      flashes: [],
       running: false,
+
+      stop() {
+        this.timers.forEach((id) => clearTimeout(id));
+        this.timers = [];
+        this.running = false;
+        if (this.rafId) cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+        this.rockets = [];
+        this.sparks = [];
+        this.flashes = [];
+        const canvas = document.getElementById("fireworksCanvas");
+        if (canvas) {
+          canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.classList.add("hidden");
+        }
+      },
 
       launchShow(burstCount = 5) {
         const canvas = document.getElementById("fireworksCanvas");
@@ -6452,38 +6475,43 @@
           ["#ffd166", "#fef08a", "#ffffff"],
           ["#fb7185", "#f43f5e", "#fde68a"],
           ["#38bdf8", "#5eead4", "#e0f2fe"],
-          ["#c084fc", "#f472b6", "#fef08a"]
+          ["#c084fc", "#f472b6", "#fef08a"],
+          ["#fb923c", "#facc15", "#ffffff"]
         ];
 
         for (let i = 0; i < burstCount; i++) {
-          setTimeout(() => {
-            const tx = w * (0.16 + Math.random() * 0.68);
-            const ty = h * (0.14 + Math.random() * 0.34);
+          const tid = setTimeout(() => {
+            const tx = w * (0.14 + Math.random() * 0.72);
+            const ty = h * (0.12 + Math.random() * 0.38);
             this.rockets.push({
-              x: tx + (Math.random() - 0.5) * 60,
+              x: tx + (Math.random() - 0.5) * 70,
               y: h + 10,
               tx, ty,
               t: 0,
-              speed: 0.045 + Math.random() * 0.02,
+              speed: 0.048 + Math.random() * 0.022,
               colors: palettes[i % palettes.length]
             });
             if (!this.running) this.startLoop();
-          }, i * 320);
+          }, i * 310);
+          this.timers.push(tid);
         }
       },
 
       explode(x, y, colors) {
         audioEngine.playFireworkPop();
-        const count = 34;
+        this.flashes.push({ x, y, r: 8, maxR: 46, color: colors[0], life: 1 });
+        const count = 42;
         for (let i = 0; i < count; i++) {
-          const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
-          const spd = 1.8 + Math.random() * 4.8;
+          const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.22;
+          const spd = 1.8 + Math.random() * 5.2;
           this.sparks.push({
             x, y,
+            px: x, py: y,
             vx: Math.cos(ang) * spd,
             vy: Math.sin(ang) * spd,
             color: colors[i % colors.length],
-            size: 2 + Math.random() * 2.5,
+            size: 2.1 + Math.random() * 2.6,
+            crackle: i % 5 === 0,
             life: 1
           });
         }
@@ -6500,12 +6528,20 @@
           ctx.clearRect(0, 0, canvas.width, canvas.height);
 
           this.rockets = this.rockets.filter((r) => {
+            const prevX = r.x + (r.tx - r.x) * r.t;
+            const prevY = r.y + (r.ty - r.y) * r.t;
             r.t += r.speed;
             const cx = r.x + (r.tx - r.x) * r.t;
             const cy = r.y + (r.ty - r.y) * r.t;
+            ctx.strokeStyle = "rgba(254, 240, 138, 0.72)";
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(prevX, prevY);
+            ctx.lineTo(cx, cy);
+            ctx.stroke();
             ctx.fillStyle = "#fffbeb";
             ctx.beginPath();
-            ctx.arc(cx, cy, 2.8, 0, Math.PI * 2);
+            ctx.arc(cx, cy, 3, 0, Math.PI * 2);
             ctx.fill();
             if (r.t >= 1) {
               this.explode(r.tx, r.ty, r.colors);
@@ -6514,24 +6550,46 @@
             return true;
           });
 
+          this.flashes = this.flashes.filter((fl) => {
+            fl.r += 3.8;
+            fl.life -= 0.085;
+            if (fl.life > 0) {
+              ctx.globalAlpha = fl.life * 0.55;
+              ctx.fillStyle = fl.color;
+              ctx.beginPath();
+              ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.globalAlpha = 1;
+            }
+            return fl.life > 0;
+          });
+
           this.sparks = this.sparks.filter((s) => {
+            s.px = s.x; s.py = s.y;
             s.x += s.vx;
             s.y += s.vy;
-            s.vy += 0.06;
-            s.vx *= 0.98;
-            s.life -= 0.019;
+            s.vy += 0.065;
+            s.vx *= 0.978;
+            s.life -= 0.018;
             if (s.life > 0) {
-              ctx.globalAlpha = s.life;
+              const flicker = s.crackle ? (0.45 + Math.random() * 0.55) : 1;
+              ctx.globalAlpha = s.life * flicker;
+              ctx.strokeStyle = s.color;
+              ctx.lineWidth = Math.max(1.2, s.size * 0.7);
+              ctx.beginPath();
+              ctx.moveTo(s.px, s.py);
+              ctx.lineTo(s.x, s.y);
+              ctx.stroke();
               ctx.fillStyle = s.color;
               ctx.beginPath();
-              ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+              ctx.arc(s.x, s.y, s.size * 0.75, 0, Math.PI * 2);
               ctx.fill();
               ctx.globalAlpha = 1;
             }
             return s.life > 0;
           });
 
-          if (!this.rockets.length && !this.sparks.length) {
+          if (!this.rockets.length && !this.sparks.length && !this.flashes.length) {
             this.running = false;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             canvas.classList.add("hidden");
@@ -7682,11 +7740,15 @@
         const typedEl = document.getElementById("finaleFinalTyped");
         const songNoteBox = document.getElementById("finaleSongNoteBox");
         const songNoteText = document.getElementById("finaleSongNoteText");
+        const twinnWrap = document.getElementById("finaleTwinnNoteWrap");
+        const twinnText = document.getElementById("finaleTwinnNoteText");
         const actionsEl = document.getElementById("finaleEndActions");
         const subEl = document.getElementById("finaleSublineText");
         if (typedEl) typedEl.textContent = "";
         if (songNoteBox) songNoteBox.classList.add("opacity-0");
         if (songNoteText) songNoteText.textContent = FINALE_CLOSER_TEXT.songNote || "";
+        if (twinnWrap) twinnWrap.classList.add("opacity-0", "scale-90");
+        if (twinnText) twinnText.textContent = FINALE_CLOSER_TEXT.twinnMessage || "";
         if (actionsEl) {
           actionsEl.classList.add("opacity-0", "pointer-events-none");
         }
@@ -7709,12 +7771,26 @@
             if (songNoteBox && FINALE_CLOSER_TEXT.songNote) {
               songNoteBox.classList.remove("opacity-0");
             }
+            // Launch celebratory firecrackers + reveal "loveyouu twinn 💅🏻"
+            this.schedule(() => {
+              if (this.stage !== 4 || !this.running) return;
+              if (twinnWrap && FINALE_CLOSER_TEXT.twinnMessage) {
+                twinnWrap.classList.remove("opacity-0", "scale-90");
+              }
+              fireworksEngine.launchShow(8);
+            }, 520);
             this.schedule(() => {
               if (actionsEl && this.stage === 4 && this.running) {
                 actionsEl.classList.remove("opacity-0", "pointer-events-none");
                 document.getElementById("finaleReplayBtn")?.classList.remove("hidden");
               }
-            }, 650);
+            }, 1150);
+            // Second celebratory firecracker salvo
+            this.schedule(() => {
+              if (this.stage === 4 && this.running) {
+                fireworksEngine.launchShow(6);
+              }
+            }, 3400);
           }
         };
         this.schedule(step, 550);
@@ -7724,6 +7800,7 @@
         const overlay = document.getElementById("grandFinaleOverlay");
         if (!overlay) return;
         this.clearTimers();
+        fireworksEngine.stop();
         if (!this.running) {
           this.resumeCassetteOnClose = Boolean(audioEngine.playing && !cassetteAudioEl.paused);
         }
@@ -7745,6 +7822,7 @@
         this.clearTimers();
         this.stopCanvasLoop();
         this.stopEndingSong();
+        fireworksEngine.stop();
         const overlay = document.getElementById("grandFinaleOverlay");
         if (overlay) {
           overlay.classList.add("hidden");
@@ -8351,6 +8429,9 @@
       });
       document.getElementById("finaleReplayBtn")?.addEventListener("click", () => {
         grandFinaleEngine.open();
+      });
+      document.getElementById("finaleFirecrackersBtn")?.addEventListener("click", () => {
+        fireworksEngine.launchShow(7);
       });
       document.getElementById("finaleReplayBottomBtn")?.addEventListener("click", () => {
         grandFinaleEngine.open();
