@@ -1868,7 +1868,7 @@
           <button id="openNotebookBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#059669] to-[#10b981] text-white text-xs font-extrabold border-2 border-[#ffd166] shadow-lg active:scale-95 transition-transform">
             Open Akansha's Stampbook 🎀
           </button>
-          <button id="replayPortalBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-gradient-to-r from-[#1d4ed8] to-[#0ea5e9] text-white text-xs font-extrabold border border-[#ffd166]/80 shadow-md active:scale-95 transition-transform">
+          <button id="replayPortalBtn" type="button" class="hidden px-3.5 py-2 rounded-2xl bg-gradient-to-r from-[#1d4ed8] to-[#0ea5e9] text-white text-xs font-extrabold border border-[#ffd166]/80 shadow-md active:scale-95 transition-transform">
             ✨ Replay Midnight Portal
           </button>
           <button id="treeSavePdfBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold shadow-md active:scale-95 transition-transform">
@@ -2618,12 +2618,9 @@
             </button>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="copyFriendLinkBtn" type="button" class="py-2 px-3 rounded-xl bg-[#5eead4] text-[#111c48] text-xs font-extrabold">
-            Copy Public Friend Link
-          </button>
-          <button id="copyVipLinkBtn" type="button" class="py-2 px-3 rounded-xl bg-[#ffd166] text-[#1f2937] text-xs font-extrabold">
-            Copy VIP Link (?vip=1)
+        <div class="grid grid-cols-1 gap-2">
+          <button id="copyFriendLinkBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#5eead4] text-[#111c48] text-xs font-extrabold">
+            Copy Website Link (Akansha Unlocks With Password Only 🔒)
           </button>
         </div>
         <div id="copyLinkStatus" class="hidden text-[11px] font-extrabold text-emerald-300 text-center"></div>
@@ -2902,7 +2899,7 @@
         <div id="finaleSongNoteBox" class="opacity-0 transition-opacity duration-700 mx-auto max-w-md rounded-2xl bg-[#450410]/70 border border-[#ffd166]/60 px-4 py-3 shadow-xl">
           <p id="finaleSongNoteText" class="font-hand text-2xl sm:text-3xl font-bold text-[#fef08a] leading-snug"></p>
         </div>
-        <div id="finaleEndActions" class="opacity-0 transition-opacity duration-700 space-y-3 pt-2">
+        <div id="finaleEndActions" class="opacity-0 pointer-events-none transition-opacity duration-700 space-y-3 pt-2">
           <p id="finaleSublineText" class="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-[#fef08a] drop-shadow"></p>
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
             <button id="finaleReplayBottomBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#450410] text-xs font-extrabold shadow-xl active:scale-95 transition-transform">
@@ -3348,17 +3345,24 @@
     const AKANSHA_PASSCODE = "Anuu-Omega";
     const MAX_PAYLOAD_BYTES = 950 * 1024;
     const UNLOCK_TIMESTAMP = new Date("2026-12-25T00:00:00+05:30").getTime();
-    const urlParams = new URLSearchParams(window.location.search);
+    // Exclusive URL auto-unlock links are disabled:
+    // Akansha's vault is accessible strictly by entering her password.
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has("akansha") || urlParams.has("vip")) {
+        urlParams.delete("akansha");
+        urlParams.delete("vip");
+        const cleanQuery = urlParams.toString();
+        const cleanUrl = window.location.pathname + (cleanQuery ? `?${cleanQuery}` : "") + window.location.hash;
+        window.history.replaceState({}, "", cleanUrl);
+      }
+    } catch { /* ignore history restrictions */ }
 
     let savedAkanshaUnlock = false;
+    let savedPortalPlayedOnce = false;
     try {
-      const urlKey = (urlParams.get("akansha") || "").trim();
-      if (urlKey.toLowerCase() === AKANSHA_PASSCODE.toLowerCase()) {
-        localStorage.setItem("akansha_vault_key", AKANSHA_PASSCODE);
-        savedAkanshaUnlock = true;
-      } else {
-        savedAkanshaUnlock = (localStorage.getItem("akansha_vault_key") || "").toLowerCase() === AKANSHA_PASSCODE.toLowerCase();
-      }
+      savedAkanshaUnlock = (localStorage.getItem("akansha_vault_key") || "").toLowerCase() === AKANSHA_PASSCODE.toLowerCase();
+      savedPortalPlayedOnce = localStorage.getItem("akansha_midnight_portal_seen_2026") === "1";
     } catch { /* private mode fallback */ }
 
     const state = {
@@ -3371,6 +3375,7 @@
       portalAudioMode: false,
       portalTrackIdx: 0,
       portalShownThisSession: false,
+      portalPlayedOnce: savedPortalPlayedOnce,
       stampKitVisible: true,
       readWishIds: (() => {
         try { return new Set(JSON.parse(localStorage.getItem("akansha_read_wishes_v1") || "[]")); }
@@ -4604,6 +4609,7 @@
       document.getElementById("vipRevealSection").classList.toggle("hidden", !unlocked);
       document.getElementById("vipRevealSection").classList.toggle("flex", unlocked);
       document.getElementById("vipNotebookBtnWrap").classList.toggle("hidden", !unlocked);
+      document.getElementById("replayPortalBtn")?.classList.toggle("hidden", !(unlocked && state.portalPlayedOnce));
 
       const badge = document.getElementById("treeStatusBadge");
       const sub = document.getElementById("treeSubtitle");
@@ -5049,7 +5055,6 @@
         this.opening = true;
         this.clearTimers();
         state.portalShownThisSession = true;
-        try { localStorage.setItem("akansha_midnight_portal_seen_2026", "1"); } catch {}
 
         // Start 3 song Midnight Portal Soundtrack & crystal key sound inside user gesture
         audioEngine.playKeyLockClick();
@@ -5109,7 +5114,12 @@
 
         // STAGE 7 (10200ms): Clear portal overlay so Akansha can tap the Topper Star freely
         this.schedule(() => {
+          state.portalPlayedOnce = true;
+          if (!this.previewMode) {
+            try { localStorage.setItem("akansha_midnight_portal_seen_2026", "1"); } catch {}
+          }
           this.closeOverlay();
+          syncVaultUI();
           const treeSec = document.getElementById("treeCardSection");
           if (treeSec) treeSec.scrollIntoView({ behavior: "smooth", block: "center" });
         }, 10200);
@@ -5364,20 +5374,7 @@
         showToast("Vault locked back to Friend View 🔒");
       });
 
-      // Update Master Control's VIP Link button to copy Akansha's private Anuu-Omega link
-      const oldVipBtn = document.getElementById("copyVipLinkBtn");
-      if (oldVipBtn) {
-        const newVipBtn = oldVipBtn.cloneNode(true);
-        newVipBtn.textContent = "Copy Akansha Link 👑";
-        oldVipBtn.replaceWith(newVipBtn);
-        newVipBtn.addEventListener("click", () => {
-          copyTextToClipboard(
-            `${window.location.origin + window.location.pathname}?akansha=${encodeURIComponent(AKANSHA_PASSCODE)}`,
-            document.getElementById("copyLinkStatus"),
-            "Akansha Private Link"
-          );
-        });
-      }
+
     }
 
     function openWishFromTree(w, realIdx) {
@@ -7534,7 +7531,7 @@
           badge.textContent = labels[stageNum] || "Grand Finale ✨";
         }
         if (nextBtn) nextBtn.classList.toggle("hidden", stageNum >= 4);
-        if (replayBtn) replayBtn.classList.toggle("hidden", stageNum < 4);
+        if (replayBtn) replayBtn.classList.toggle("hidden", !(stageNum === 4 && this.finalDone));
       },
 
       updateMusicBtn(label) {
@@ -7690,7 +7687,10 @@
         if (typedEl) typedEl.textContent = "";
         if (songNoteBox) songNoteBox.classList.add("opacity-0");
         if (songNoteText) songNoteText.textContent = FINALE_CLOSER_TEXT.songNote || "";
-        if (actionsEl) actionsEl.classList.add("opacity-0");
+        if (actionsEl) {
+          actionsEl.classList.add("opacity-0", "pointer-events-none");
+        }
+        document.getElementById("finaleReplayBtn")?.classList.add("hidden");
         if (subEl) subEl.textContent = FINALE_CLOSER_TEXT.finalSubline;
 
         if (!this.songPlaying) audioEngine.playTreeLightCascade();
@@ -7711,7 +7711,8 @@
             }
             this.schedule(() => {
               if (actionsEl && this.stage === 4 && this.running) {
-                actionsEl.classList.remove("opacity-0");
+                actionsEl.classList.remove("opacity-0", "pointer-events-none");
+                document.getElementById("finaleReplayBtn")?.classList.remove("hidden");
               }
             }, 650);
           }
@@ -8327,6 +8328,7 @@
       document.getElementById("exitVipPreviewBtn").addEventListener("click", () => {
         state.vipPreview = false;
         state.portalAudioMode = false;
+        try { state.portalPlayedOnce = localStorage.getItem("akansha_midnight_portal_seen_2026") === "1"; } catch { state.portalPlayedOnce = false; }
         syncVaultUI();
         renderCassetteDeck();
       });
@@ -8377,7 +8379,9 @@
         document.getElementById("notebookModal").classList.remove("hidden");
       });
       document.getElementById("backToFriendBtn").addEventListener("click", () => {
-        state.vipPreview = false; syncVaultUI();
+        state.vipPreview = false;
+        try { state.portalPlayedOnce = localStorage.getItem("akansha_midnight_portal_seen_2026") === "1"; } catch { state.portalPlayedOnce = false; }
+        syncVaultUI();
         document.getElementById("masterControlModal").classList.add("hidden");
       });
       document.getElementById("masterPreviewJobroBtn").addEventListener("click", () => {
@@ -8448,10 +8452,7 @@
       });
 
       document.getElementById("copyFriendLinkBtn").addEventListener("click", () => {
-        copyTextToClipboard(window.location.origin + window.location.pathname, document.getElementById("copyLinkStatus"), "Public Friend Link");
-      });
-      document.getElementById("copyVipLinkBtn").addEventListener("click", () => {
-        copyTextToClipboard(`${window.location.origin + window.location.pathname}?vip=1`, document.getElementById("copyLinkStatus"), "VIP Link");
+        copyTextToClipboard(window.location.origin + window.location.pathname, document.getElementById("copyLinkStatus"), "Website Link");
       });
 
       document.getElementById("savePlaylistCloudBtn").addEventListener("click", async () => {
