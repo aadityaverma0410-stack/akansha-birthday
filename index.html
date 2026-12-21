@@ -1071,18 +1071,76 @@
     }
     .sky-lantern-tag {
       margin-top: 3px;
-      padding: 2px 7px;
+      padding: 3px 9px;
       border-radius: 9999px;
-      background: rgba(15, 24, 59, 0.86);
-      border: 1px solid rgba(255, 209, 102, 0.65);
-      color: #fef3c7;
-      font-size: 9px;
+      background: rgba(10, 18, 48, 0.94);
+      border: 1.2px solid rgba(255, 209, 102, 0.82);
+      color: #fffbeb;
+      font-size: 10px;
       font-weight: 800;
-      max-width: 115px;
+      max-width: 155px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Dedicated Sky Lanterns Viewer Modal Styles */
+    .lantern-read-card {
+      background: linear-gradient(155deg, rgba(24, 39, 92, 0.95) 0%, rgba(12, 21, 54, 0.98) 100%);
+      border: 1.5px solid rgba(255, 209, 102, 0.55);
+      box-shadow: 0 10px 24px rgba(5, 10, 30, 0.48), inset 0 0 18px rgba(251, 191, 36, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .lantern-read-card:hover {
+      border-color: rgba(255, 209, 102, 0.92);
+    }
+    .lantern-read-card.is-spotlight {
+      border: 2px solid #ffd166;
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.35), 0 12px 28px rgba(5, 10, 30, 0.6);
+    }
+    .lantern-clear-sky-stage {
+      position: relative;
+      width: 100%;
+      height: 62vh;
+      min-height: 380px;
+      max-height: 560px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 2px solid rgba(255, 209, 102, 0.65);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.16), transparent 45%),
+        linear-gradient(180deg, #060e29 0%, #0f1f54 55%, #192d6e 100%);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55);
+    }
+    @keyframes floatClearSkyLantern {
+      0% { transform: translate3d(0, 0, 0) rotate(-1.5deg); opacity: 0; }
+      8% { opacity: 1; }
+      50% { transform: translate3d(14px, -310px, 0) rotate(1.8deg); opacity: 1; }
+      92% { opacity: 0.92; }
+      100% { transform: translate3d(-10px, -640px, 0) rotate(-1deg); opacity: 0; }
+    }
+    .clear-sky-lantern-node {
+      position: absolute;
+      bottom: -115px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      will-change: transform, opacity;
+      animation: floatClearSkyLantern var(--cldur, 18s) linear forwards;
+    }
+    .clear-sky-lantern-card {
+      margin-top: 4px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(8, 16, 46, 0.94);
+      border: 1.5px solid rgba(255, 209, 102, 0.85);
+      color: #fffdf7;
+      max-width: 210px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
     }
 
     /* Interactive Birthday Cake Candles */
@@ -2151,9 +2209,14 @@
         </div>
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <span id="lanternCountNote" class="text-[11px] font-bold text-[#5eead4]">0 sky lanterns released so far 🏮</span>
-          <button id="releaseLanternBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f59e0b] to-[#ea580c] text-white text-xs font-extrabold border border-[#fef08a] shadow-md active:scale-95 transition-transform">
-            🏮 Release Sky Lantern
-          </button>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="openLanternViewerBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#111c48] text-[#ffd166] text-xs font-extrabold border border-[#ffd166]/75 shadow-md active:scale-95 transition-transform">
+              🌌 View All Lanterns (<span id="lanternBtnCount">0</span>)
+            </button>
+            <button id="releaseLanternBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f59e0b] to-[#ea580c] text-white text-xs font-extrabold border border-[#fef08a] shadow-md active:scale-95 transition-transform">
+              🏮 Release Sky Lantern
+            </button>
+          </div>
         </div>
       </form>
     </section>
@@ -2854,6 +2917,72 @@
     </div>
   </div>
 
+  <!-- =====================================================================
+       MODAL 8: SKY LANTERNS VIEWER (READ ALL WISHES + CLEAR NIGHT SKY WATCH)
+       ===================================================================== -->
+  <div id="lanternViewerModal" class="hidden modal-backdrop z-[62] flex flex-col items-center justify-start p-3 sm:p-5">
+    <div class="aurora-card w-full max-w-lg rounded-3xl p-4 sm:p-5 my-3 space-y-4">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-2 border-b border-white/15 pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#5eead4] block">Midnight Sky Wishes 🏮</span>
+          <h3 class="font-display text-xl sm:text-2xl text-[#ffd166] leading-tight">Sky Lanterns Viewer</h3>
+          <p id="lanternViewerSub" class="text-[11px] text-[#e0f2fe]/80 mt-0.5">Read every glowing wish clearly or watch them drift in a clear night sky.</p>
+        </div>
+        <button id="closeLanternViewerBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#e11d48] text-white text-xs font-extrabold border border-[#ffd166] shrink-0">
+          Close
+        </button>
+      </div>
+
+      <!-- Mode Switcher: Read All Cards vs Clear Night Sky -->
+      <div class="grid grid-cols-2 gap-2">
+        <button id="lanternTabReadBtn" type="button" class="py-2 px-3 rounded-xl bg-[#ffd166] text-[#1f2937] text-xs font-extrabold shadow-sm transition-all">
+          📖 Read All Lanterns
+        </button>
+        <button id="lanternTabSkyBtn" type="button" class="py-2 px-3 rounded-xl bg-white/10 text-[#e0f2fe] text-xs font-extrabold border border-white/20 transition-all">
+          🌌 Clear Night Sky
+        </button>
+      </div>
+
+      <!-- Focused Spotlight Reader (Appears when tapping any lantern) -->
+      <div id="lanternSpotlightBox" class="hidden rounded-2xl bg-gradient-to-br from-[#1d2e6b] via-[#13204f] to-[#0c1538] border-2 border-[#ffd166] p-4 space-y-3 text-center shadow-xl">
+        <div class="flex items-center justify-between gap-2">
+          <span id="lanternSpotPos" class="text-[10px] font-extrabold uppercase tracking-wider text-[#5eead4]">Lantern 1 of 1</span>
+          <button id="closeLanternSpotBtn" type="button" class="text-[10px] font-extrabold text-[#e0f2fe]/80 hover:text-white px-2 py-0.5 rounded bg-white/10">Hide Focus</button>
+        </div>
+        <div class="flex flex-col items-center space-y-1.5">
+          <div class="sky-lantern-body"><div class="sky-lantern-flame"></div></div>
+          <div id="lanternSpotName" class="text-sm font-extrabold text-[#ffd166]"></div>
+          <p id="lanternSpotWish" class="font-hand text-3xl leading-snug text-[#fffdf7] break-words max-w-md"></p>
+          <div id="lanternSpotTime" class="text-[10px] font-bold text-[#e0f2fe]/65"></div>
+        </div>
+        <div class="flex items-center justify-center gap-2 pt-1">
+          <button id="lanternSpotPrevBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold border border-white/20 active:scale-95 transition-transform">◀ Prev</button>
+          <button id="lanternSpotFloatBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#f59e0b] text-[#1f2937] text-xs font-extrabold active:scale-95 transition-transform">🏮 Float Again</button>
+          <button id="lanternSpotNextBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-extrabold border border-white/20 active:scale-95 transition-transform">Next ▶</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: READABLE LANTERN CARDS LIST -->
+      <div id="lanternReadListPanel" class="space-y-2.5 max-h-[56vh] overflow-y-auto pr-1"></div>
+
+      <!-- TAB 2: CLEAR NIGHT SKY STAGE -->
+      <div id="lanternClearSkyPanel" class="hidden space-y-2.5">
+        <div id="lanternClearSkyStage" class="lantern-clear-sky-stage">
+          <div class="absolute top-3 left-3 right-3 z-[3] flex items-center justify-between pointer-events-none">
+            <span class="px-2.5 py-1 rounded-full bg-black/45 text-[10px] font-extrabold text-[#fef08a] border border-[#ffd166]/40">Tap any drifting lantern to focus &amp; read ✨</span>
+          </div>
+          <div id="lanternClearSkyLayer" class="absolute inset-0 overflow-hidden"></div>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <button id="lanternLaunchWaveBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#f59e0b] to-[#ea580c] text-white text-xs font-extrabold border border-[#fef08a] active:scale-95 transition-transform">
+            🏮 Release Another Wave
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Audio Elements -->
   <audio id="cassetteAudioEl" playsinline preload="metadata" class="hidden"></audio>
   <audio id="adminPreviewAudioEl" playsinline preload="metadata" class="hidden"></audio>
@@ -3367,7 +3496,7 @@
     }
 
     function isAnyModalOpen() {
-      const ids = ["grandFinaleOverlay", "cinderellaPortalOverlay", "notebookModal", "masterControlModal", "masterPinModal", "photoLightbox", "sealedNoticeModal", "akanshaPasscodeModal"];
+      const ids = ["lanternViewerModal", "grandFinaleOverlay", "cinderellaPortalOverlay", "notebookModal", "masterControlModal", "masterPinModal", "photoLightbox", "sealedNoticeModal", "akanshaPasscodeModal"];
       return ids.some((id) => {
         const el = document.getElementById(id);
         return el && !el.classList.contains("hidden");
@@ -3478,11 +3607,9 @@
           items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           const prevCount = state.lanterns.length;
           state.lanterns = items;
-          const noteEl = document.getElementById("lanternCountNote");
-          if (noteEl) {
-            noteEl.textContent = items.length === 1
-              ? "1 sky lantern released so far 🏮"
-              : `${items.length} sky lanterns released so far 🏮`;
+          updateLanternCountDisplays();
+          if (!document.getElementById("lanternViewerModal")?.classList.contains("hidden")) {
+            renderLanternViewerList();
           }
           // Launch newly arrived lantern immediately
           if (prevCount > 0 && items.length > prevCount && items[0]) {
@@ -6419,8 +6546,25 @@
       }
     };
 
-    // --- B. FLOATING WISH LANTERNS ENGINE ---
+    // --- B. FLOATING WISH LANTERNS ENGINE & READABLE VIEWER ---
     let lanternSpawnCursor = 0;
+    let lanternViewerMode = "read";
+    let lanternSpotIdx = -1;
+    let clearSkyInterval = null;
+    let clearSkyCursor = 0;
+
+    function updateLanternCountDisplays() {
+      const n = state.lanterns.length;
+      const noteEl = document.getElementById("lanternCountNote");
+      const btnCountEl = document.getElementById("lanternBtnCount");
+      if (noteEl) {
+        noteEl.textContent = n === 1
+          ? "1 sky lantern released so far 🏮"
+          : `${n} sky lanterns released so far 🏮`;
+      }
+      if (btnCountEl) btnCountEl.textContent = String(n);
+    }
+
     function spawnSkyLanternNode(item) {
       const layer = document.getElementById("skyLanternsLayer");
       if (!layer || !item) return;
@@ -6436,7 +6580,8 @@
         <div class="sky-lantern-tag">${escapeHtml(item.name)}: ${escapeHtml(item.wish)}</div>
       `;
       el.addEventListener("click", () => {
-        showToast(`🏮 ${item.name}: "${item.wish}"`);
+        const foundIdx = state.lanterns.findIndex((x) => (item.id && x.id === item.id) || (x.name === item.name && x.wish === item.wish));
+        openLanternViewer({ focusIdx: foundIdx >= 0 ? foundIdx : 0, mode: "read" });
       });
       layer.appendChild(el);
       setTimeout(() => el.remove(), dur * 1000 + 250);
@@ -6449,6 +6594,214 @@
         lanternSpawnCursor++;
         spawnSkyLanternNode(item);
       }, 4600);
+    }
+
+    function showLanternSpotlight(idx) {
+      const box = document.getElementById("lanternSpotlightBox");
+      if (!box) return;
+      const list = state.lanterns;
+      if (!list.length || idx < 0 || idx >= list.length) {
+        lanternSpotIdx = -1;
+        box.classList.add("hidden");
+        return;
+      }
+      lanternSpotIdx = idx;
+      const item = list[idx];
+      document.getElementById("lanternSpotPos").textContent = `Lantern ${idx + 1} of ${list.length}`;
+      document.getElementById("lanternSpotName").textContent = `From ${item.name}`;
+      document.getElementById("lanternSpotWish").textContent = `"${item.wish}"`;
+      document.getElementById("lanternSpotTime").textContent = item.createdAt
+        ? `Released on ${new Date(item.createdAt).toLocaleString()}`
+        : "Released into the midnight sky";
+      box.classList.remove("hidden");
+      renderLanternViewerList();
+    }
+
+    function renderLanternViewerList() {
+      const panel = document.getElementById("lanternReadListPanel");
+      const sub = document.getElementById("lanternViewerSub");
+      if (!panel) return;
+      const list = state.lanterns;
+      if (sub) {
+        sub.textContent = list.length
+          ? `${list.length} ${list.length === 1 ? "lantern wish" : "lantern wishes"} glowing in Akansha's midnight sky ✨`
+          : "No sky lanterns have been released yet. Release the first one below!";
+      }
+
+      if (!list.length) {
+        panel.innerHTML = `
+          <div class="rounded-2xl bg-[#0f183b]/85 border border-white/15 p-6 text-center space-y-2">
+            <div class="text-3xl">🏮</div>
+            <p class="text-sm font-extrabold text-[#ffd166]">The Night Sky Is Ready</p>
+            <p class="text-xs text-[#e0f2fe]/80">Release a sky lantern from the form and it will appear here in crisp, readable cards.</p>
+          </div>
+        `;
+        return;
+      }
+
+      panel.innerHTML = "";
+      list.forEach((item, idx) => {
+        const dt = item.createdAt ? new Date(item.createdAt).toLocaleString() : "Just now";
+        const card = document.createElement("div");
+        card.className = `lantern-read-card rounded-2xl p-3.5 space-y-2 ${idx === lanternSpotIdx ? "is-spotlight" : ""}`;
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="shrink-0 pt-0.5">
+              <div class="sky-lantern-body" style="width:26px;height:33px;"><div class="sky-lantern-flame"></div></div>
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-extrabold text-[#ffd166]">${escapeHtml(item.name)}</span>
+                <span class="text-[10px] font-bold text-[#e0f2fe]/60">${escapeHtml(dt)}</span>
+              </div>
+              <p class="font-hand text-2xl leading-snug text-[#fffdf7] break-words">${escapeHtml(item.wish)}</p>
+              <div class="flex items-center gap-2 pt-1 flex-wrap">
+                <button type="button" class="lv-focus-btn px-2.5 py-1 rounded-lg bg-white/10 text-[#5eead4] text-[10px] font-extrabold border border-[#5eead4]/35">Focus View</button>
+                <button type="button" class="lv-float-btn px-2.5 py-1 rounded-lg bg-[#f59e0b]/25 text-[#fef08a] text-[10px] font-extrabold border border-[#ffd166]/45">🏮 Float to Sky</button>
+                ${state.masterUnlocked && item.id ? '<button type="button" class="lv-del-btn px-2.5 py-1 rounded-lg bg-rose-500/30 text-rose-200 text-[10px] font-extrabold">Delete</button>' : ""}
+              </div>
+            </div>
+          </div>
+        `;
+        card.querySelector(".lv-focus-btn").addEventListener("click", () => {
+          showLanternSpotlight(idx);
+          document.getElementById("lanternSpotlightBox")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        card.querySelector(".lv-float-btn").addEventListener("click", () => {
+          setLanternViewerMode("sky");
+          spawnClearSkyLantern(item, 44);
+          showToast(`🏮 Floating ${item.name}'s lantern across the clear sky`);
+        });
+        const delBtn = card.querySelector(".lv-del-btn");
+        if (delBtn) {
+          delBtn.addEventListener("click", async () => {
+            delBtn.disabled = true;
+            delBtn.textContent = "Deleting...";
+            try {
+              await deleteDoc(doc(db, "lanterns", item.id));
+              if (lanternSpotIdx === idx) showLanternSpotlight(-1);
+              showToast("Lantern removed.");
+            } catch (err) {
+              delBtn.disabled = false;
+              delBtn.textContent = "Delete";
+              showToast(`Delete failed: ${err.message}`);
+            }
+          });
+        }
+        panel.appendChild(card);
+      });
+    }
+
+    function spawnClearSkyLantern(item, forcedLeftPct = null) {
+      const layer = document.getElementById("lanternClearSkyLayer");
+      if (!layer || !item) return;
+      if (layer.children.length >= 7) {
+        layer.firstElementChild?.remove();
+      }
+      const el = document.createElement("div");
+      el.className = "clear-sky-lantern-node";
+      const leftPct = forcedLeftPct !== null ? forcedLeftPct : (10 + Math.random() * 58);
+      const dur = 15 + Math.random() * 6;
+      el.style.left = `${leftPct}%`;
+      el.style.setProperty("--cldur", `${dur.toFixed(1)}s`);
+      el.innerHTML = `
+        <div class="sky-lantern-body"><div class="sky-lantern-flame"></div></div>
+        <div class="clear-sky-lantern-card">
+          <div class="text-[10px] font-extrabold text-[#ffd166]">${escapeHtml(item.name)}</div>
+          <div class="font-hand text-lg leading-tight text-[#fffdf7] break-words">${escapeHtml(item.wish)}</div>
+        </div>
+      `;
+      el.addEventListener("click", () => {
+        const foundIdx = state.lanterns.findIndex((x) => (item.id && x.id === item.id) || (x.name === item.name && x.wish === item.wish));
+        if (foundIdx >= 0) showLanternSpotlight(foundIdx);
+      });
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), dur * 1000 + 250);
+    }
+
+    function stopClearSkyLoop() {
+      if (clearSkyInterval) {
+        clearInterval(clearSkyInterval);
+        clearSkyInterval = null;
+      }
+    }
+
+    function launchClearSkyWave() {
+      const layer = document.getElementById("lanternClearSkyLayer");
+      if (!layer) return;
+      if (!state.lanterns.length) {
+        layer.innerHTML = '<div class="h-full flex items-center justify-center text-xs font-bold text-[#e0f2fe]/75 px-4 text-center">No lanterns released yet 🏮</div>';
+        return;
+      }
+      const count = Math.min(3, state.lanterns.length);
+      const lanes = [8, 40, 22];
+      for (let i = 0; i < count; i++) {
+        const item = state.lanterns[clearSkyCursor % state.lanterns.length];
+        clearSkyCursor++;
+        setTimeout(() => {
+          if (lanternViewerMode === "sky" && !document.getElementById("lanternViewerModal")?.classList.contains("hidden")) {
+            spawnClearSkyLantern(item, lanes[i % lanes.length] + Math.random() * 14);
+          }
+        }, i * 1150);
+      }
+    }
+
+    function setLanternViewerMode(mode) {
+      lanternViewerMode = mode;
+      const readBtn = document.getElementById("lanternTabReadBtn");
+      const skyBtn = document.getElementById("lanternTabSkyBtn");
+      const readPanel = document.getElementById("lanternReadListPanel");
+      const skyPanel = document.getElementById("lanternClearSkyPanel");
+
+      const isRead = mode === "read";
+      if (readBtn) {
+        readBtn.className = isRead
+          ? "py-2 px-3 rounded-xl bg-[#ffd166] text-[#1f2937] text-xs font-extrabold shadow-sm transition-all"
+          : "py-2 px-3 rounded-xl bg-white/10 text-[#e0f2fe] text-xs font-extrabold border border-white/20 transition-all";
+      }
+      if (skyBtn) {
+        skyBtn.className = !isRead
+          ? "py-2 px-3 rounded-xl bg-[#ffd166] text-[#1f2937] text-xs font-extrabold shadow-sm transition-all"
+          : "py-2 px-3 rounded-xl bg-white/10 text-[#e0f2fe] text-xs font-extrabold border border-white/20 transition-all";
+      }
+      readPanel?.classList.toggle("hidden", !isRead);
+      skyPanel?.classList.toggle("hidden", isRead);
+
+      stopClearSkyLoop();
+      if (!isRead) {
+        const layer = document.getElementById("lanternClearSkyLayer");
+        if (layer) layer.innerHTML = "";
+        launchClearSkyWave();
+        clearSkyInterval = setInterval(() => {
+          if (lanternViewerMode !== "sky" || document.getElementById("lanternViewerModal")?.classList.contains("hidden")) {
+            stopClearSkyLoop();
+            return;
+          }
+          if (state.lanterns.length) {
+            const item = state.lanterns[clearSkyCursor % state.lanterns.length];
+            clearSkyCursor++;
+            spawnClearSkyLantern(item);
+          }
+        }, 3200);
+      }
+    }
+
+    function openLanternViewer({ focusIdx = -1, mode = "read" } = {}) {
+      const modal = document.getElementById("lanternViewerModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      renderLanternViewerList();
+      if (focusIdx >= 0 && focusIdx < state.lanterns.length) {
+        showLanternSpotlight(focusIdx);
+      } else {
+        showLanternSpotlight(-1);
+      }
+      setLanternViewerMode(mode);
+    }
+
+    function closeLanternViewer() {
+      stopClearSkyLoop();
+      document.getElementById("lanternViewerModal")?.classList.add("hidden");
     }
 
     // --- C. CHAPTER 01: INTERACTIVE BIRTHDAY CAKE & MIC BLOW ---
@@ -7477,11 +7830,39 @@
           document.getElementById("lanternForm").reset();
           showToast("Sky lantern released into the midnight sky 🏮✨");
         } catch (err) {
+          state.lanterns.unshift({ id: "", ...item });
+          updateLanternCountDisplays();
           showToast(`Lantern floated locally (${err.message})`);
         } finally {
           if (btn) { btn.disabled = false; btn.textContent = "🏮 Release Sky Lantern"; }
         }
       });
+
+      // Sky Lanterns Viewer Modal Controls
+      document.getElementById("openLanternViewerBtn")?.addEventListener("click", () => {
+        openLanternViewer({ focusIdx: -1, mode: "read" });
+      });
+      document.getElementById("closeLanternViewerBtn")?.addEventListener("click", closeLanternViewer);
+      document.getElementById("lanternTabReadBtn")?.addEventListener("click", () => setLanternViewerMode("read"));
+      document.getElementById("lanternTabSkyBtn")?.addEventListener("click", () => setLanternViewerMode("sky"));
+      document.getElementById("closeLanternSpotBtn")?.addEventListener("click", () => showLanternSpotlight(-1));
+      document.getElementById("lanternSpotPrevBtn")?.addEventListener("click", () => {
+        if (!state.lanterns.length) return;
+        const nextIdx = (lanternSpotIdx - 1 + state.lanterns.length) % state.lanterns.length;
+        showLanternSpotlight(nextIdx);
+      });
+      document.getElementById("lanternSpotNextBtn")?.addEventListener("click", () => {
+        if (!state.lanterns.length) return;
+        const nextIdx = (lanternSpotIdx + 1) % state.lanterns.length;
+        showLanternSpotlight(nextIdx);
+      });
+      document.getElementById("lanternSpotFloatBtn")?.addEventListener("click", () => {
+        if (lanternSpotIdx < 0 || lanternSpotIdx >= state.lanterns.length) return;
+        const item = state.lanterns[lanternSpotIdx];
+        setLanternViewerMode("sky");
+        spawnClearSkyLantern(item, 36);
+      });
+      document.getElementById("lanternLaunchWaveBtn")?.addEventListener("click", launchClearSkyWave);
 
       // Chapter 01: Interactive Birthday Cake Controls
       document.getElementById("blowMicBtn")?.addEventListener("click", toggleMicBlowMode);
