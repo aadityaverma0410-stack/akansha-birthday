@@ -1301,6 +1301,31 @@
       animation: gentleBob 1.8s ease-in-out infinite;
     }
 
+    /* Password masked by default; revealed ONLY while actively typing */
+    .pass-masked {
+      -webkit-text-security: disc;
+      text-security: disc;
+    }
+
+    /* Locked Tree Veil (Hides ornaments & wishes until password is entered every visit) */
+    #treeStageWrap.tree-vault-locked #christmasTreeSvg {
+      filter: brightness(0.62) saturate(0.75);
+      transition: filter 0.6s ease;
+    }
+    .tree-locked-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: radial-gradient(circle at 50% 48%, rgba(7, 15, 44, 0.62) 0%, rgba(7, 15, 44, 0.84) 72%, rgba(7, 15, 44, 0.9) 100%);
+      border-radius: 1.25rem;
+      cursor: pointer;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1601,16 +1626,16 @@
     <section id="treeCardSection" class="aurora-card rounded-3xl p-2 sm:p-4 space-y-2.5 text-center overflow-hidden">
       <div class="px-2 pt-1">
         <span id="treeStatusBadge" class="inline-block px-3 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">
-          Vault Sealed Until Dec 25 Midnight
+          🔒 Password Protected Vault
         </span>
         <h2 class="font-display text-2xl sm:text-3xl text-[#ffd166]">The Birthday Christmas Tree 🎀</h2>
         <p id="treeSubtitle" class="text-xs text-[#e0f2fe]/90 mt-1">
-          Ornaments and sender names are visible to everyone. Letters, photos, voice notes, and Akansha's Stamp Kit are privately locked.
+          This tree and all birthday surprises are private. Enter Akansha's password every time to unlock.
         </p>
       </div>
 
       <!-- Expanded Full-Width Grand Tree Stage (Swipe Left/Right to switch Tree Pages) -->
-      <div id="treeStageWrap" class="relative w-full max-w-[600px] mx-auto select-none">
+      <div id="treeStageWrap" class="tree-vault-locked relative w-full max-w-[600px] mx-auto select-none">
         <svg id="christmasTreeSvg" viewBox="8 14 504 616" class="w-full h-auto block">
           <defs>
             <radialGradient id="treeAuraGlow" cx="50%" cy="46%" r="54%">
@@ -1837,6 +1862,22 @@
 
         <!-- HTML ORNAMENTS LAYER (10 Spaced Non Overlapping Ornaments Per Tree Page) -->
         <div id="treeOrnamentsOverlay" class="absolute inset-0 pointer-events-none"></div>
+
+        <!-- LOCKED TREE VEIL (Shown on every visit until Akansha enters her password) -->
+        <div id="treeLockedVeil" class="tree-locked-veil" role="button" tabindex="0" aria-label="Enter password to unlock the birthday tree">
+          <div class="max-w-[260px] rounded-3xl bg-[#0b1740]/95 border-2 border-[#ffd166]/80 px-5 py-5 shadow-2xl space-y-3 text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-gradient-to-br from-[#be123c] to-[#881337] border-2 border-[#ffd166] flex items-center justify-center text-xl shadow-lg">🔒</div>
+            <div class="space-y-1">
+              <h3 class="font-display text-lg text-[#ffd166]">Tree Vault Locked</h3>
+              <p id="treeLockedCountText" class="text-[11px] font-bold text-[#e0f2fe]/90 leading-relaxed">
+                Sealed wishes and surprises are hidden until Akansha unlocks with her password.
+              </p>
+            </div>
+            <button id="treeVeilUnlockBtn" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold shadow-lg active:scale-95 transition-transform">
+              🔑 Unlock Tree With Password
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- TREE PAGE NAVIGATION BAR (Supports 40+ Wishes with Zero Overlap) -->
@@ -1861,8 +1902,8 @@
         <button id="toggleAllOrnamentsBtn" type="button" class="hidden px-3.5 py-2 rounded-2xl bg-white/10 text-[#5eead4] text-xs font-extrabold border border-[#5eead4]/50 active:scale-95 transition-transform">
           🎄 View All Ornaments
         </button>
-        <button id="openAkanshaGateBtn" type="button" class="px-4 py-2 rounded-2xl bg-[#111c48] text-[#ffd166] text-xs font-extrabold border-2 border-[#ffd166]/75 shadow-md active:scale-95 transition-transform">
-          👑 Akansha's Secret Key
+        <button id="openAkanshaGateBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold border-2 border-white shadow-lg active:scale-95 transition-transform">
+          🔑 Unlock Tree With Password
         </button>
         <div id="vipNotebookBtnWrap" class="hidden flex flex-wrap items-center justify-center gap-2">
           <button id="openNotebookBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#059669] to-[#10b981] text-white text-xs font-extrabold border-2 border-[#ffd166] shadow-lg active:scale-95 transition-transform">
@@ -2774,7 +2815,7 @@
 
         <!-- CENTER ROYAL KEYHOLE & INTERACTIVE CRYSTAL KEY OVER THE CLOSED GATES -->
         <div class="portal-lock-panel">
-          <form id="cinderellaPortalForm" class="w-full max-w-[268px] flex flex-col items-center text-center space-y-3.5">
+          <form id="cinderellaPortalForm" autocomplete="off" class="w-full max-w-[268px] flex flex-col items-center text-center space-y-3.5">
             <!-- Custom Title & Message (Editable manually in PORTAL_GATE_TEXT at top of script) -->
             <div id="portalCustomTextWrap" class="hidden rounded-2xl bg-[#071133]/80 border border-[#ffd166]/45 px-4 py-2.5 space-y-1">
               <h3 id="portalGateTitle" class="hidden font-display text-xl text-[#ffd166]"></h3>
@@ -2789,9 +2830,9 @@
               </svg>
             </div>
 
-            <!-- Passcode Input (Shown only when Akansha hasn't unlocked yet) -->
+            <!-- Passcode Input (Required every visit; visible ONLY while actively typing, zero browser hints) -->
             <div id="portalPasswordWrap" class="w-full space-y-1.5">
-              <input id="portalPasscodeInput" type="password" placeholder="Secret Passcode" class="w-full text-center rounded-xl bg-[#071133]/92 border-2 border-[#7dd3fc]/70 px-3.5 py-2.5 text-sm font-extrabold text-white focus:outline-none focus:border-[#ffd166] shadow-lg" />
+              <input id="portalPasscodeInput" name="vault_entry_code" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="Enter password" class="pass-masked w-full text-center rounded-xl bg-[#071133]/92 border-2 border-[#7dd3fc]/70 px-3.5 py-2.5 text-sm font-extrabold text-white focus:outline-none focus:border-[#ffd166] shadow-lg" />
               <div id="portalPasscodeErr" class="hidden text-[11px] font-bold text-rose-300 bg-[#071133]/85 rounded-lg py-1 px-2"></div>
             </div>
 
@@ -3365,24 +3406,23 @@
       }
     } catch { /* ignore history restrictions */ }
 
-    let savedAkanshaUnlock = false;
-    let savedPortalPlayedOnce = false;
+    // Always require Akansha's password fresh on EVERY page load (never persist unlock in browser storage)
     try {
-      savedAkanshaUnlock = (localStorage.getItem("akansha_vault_key") || "").toLowerCase() === AKANSHA_PASSCODE.toLowerCase();
-      savedPortalPlayedOnce = localStorage.getItem("akansha_midnight_portal_seen_2026") === "1";
+      localStorage.removeItem("akansha_vault_key");
+      localStorage.removeItem("akansha_midnight_portal_seen_2026");
     } catch { /* private mode fallback */ }
 
     const state = {
       lightingMode: "bright",
       vipPreview: false,
-      akanshaUnlocked: savedAkanshaUnlock,
+      akanshaUnlocked: false,
       masterUnlocked: false,
       playlist: DEFAULT_PLAYLIST.map((t) => ({ ...t })),
       currentTrackIdx: 0,
       portalAudioMode: false,
       portalTrackIdx: 0,
       portalShownThisSession: false,
-      portalPlayedOnce: savedPortalPlayedOnce,
+      portalPlayedOnce: false,
       stampKitVisible: true,
       readWishIds: (() => {
         try { return new Set(JSON.parse(localStorage.getItem("akansha_read_wishes_v1") || "[]")); }
@@ -3413,6 +3453,56 @@
 
     function isVaultUnlocked() {
       return Boolean(state.vipPreview || state.akanshaUnlocked);
+    }
+
+    const SUPPORTS_TEXT_SECURITY = Boolean(
+      typeof CSS !== "undefined" &&
+      typeof CSS.supports === "function" &&
+      (CSS.supports("-webkit-text-security", "disc") || CSS.supports("text-security", "disc"))
+    );
+
+    function maskPasswordField(inputEl) {
+      if (!inputEl) return;
+      if (inputEl.__maskTimer) {
+        clearTimeout(inputEl.__maskTimer);
+        inputEl.__maskTimer = null;
+      }
+      if (SUPPORTS_TEXT_SECURITY) {
+        inputEl.type = "text";
+        inputEl.classList.add("pass-masked");
+      } else {
+        inputEl.classList.remove("pass-masked");
+        inputEl.type = "password";
+      }
+    }
+
+    function bindTypingOnlyPasswordInput(inputEl) {
+      if (!inputEl || inputEl.__typingMaskBound) return;
+      inputEl.__typingMaskBound = true;
+      maskPasswordField(inputEl);
+
+      inputEl.addEventListener("input", () => {
+        if (inputEl.__maskTimer) clearTimeout(inputEl.__maskTimer);
+        if (!inputEl.value) {
+          maskPasswordField(inputEl);
+          return;
+        }
+        // Reveal ONLY while actively typing
+        if (SUPPORTS_TEXT_SECURITY) {
+          inputEl.classList.remove("pass-masked");
+        } else {
+          inputEl.type = "text";
+        }
+        // Automatically re-mask once user stops typing
+        inputEl.__maskTimer = setTimeout(() => {
+          maskPasswordField(inputEl);
+        }, 900);
+      });
+
+      inputEl.addEventListener("blur", () => maskPasswordField(inputEl));
+      inputEl.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") maskPasswordField(inputEl);
+      });
     }
 
     function escapeHtml(str = "") {
@@ -4625,9 +4715,9 @@
         badge.className = "inline-block px-3 py-0.5 rounded-full bg-[#059669] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1";
         sub.textContent = "Tap any ornament on the tree to open Akansha's Notebook, read the wish, stamp it, and share it back!";
       } else {
-        badge.textContent = "Vault Sealed Until Dec 25 Midnight";
+        badge.textContent = "🔒 Password Protected Vault";
         badge.className = "inline-block px-3 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1";
-        sub.textContent = "Ornaments and sender names are visible to everyone. Letters, photos, voice notes, and Akansha's Stamp Kit are privately locked.";
+        sub.textContent = "This tree and all birthday surprises are private. Enter Akansha's password every time to unlock.";
       }
       renderTree();
     }
@@ -5034,7 +5124,11 @@
         const keyLbl = document.getElementById("portalKeyLabel");
 
         if (errEl) errEl.classList.add("hidden");
-        if (passInput) passInput.value = "";
+        if (passInput) {
+          passInput.value = "";
+          bindTypingOnlyPasswordInput(passInput);
+          maskPasswordField(passInput);
+        }
 
         const needsPass = requirePasscode && !state.akanshaUnlocked && !isPreview;
         if (passWrap) passWrap.classList.toggle("hidden", !needsPass);
@@ -5071,7 +5165,6 @@
           state.vipPreview = true;
         } else {
           state.akanshaUnlocked = true;
-          try { localStorage.setItem("akansha_vault_key", AKANSHA_PASSCODE); } catch {}
         }
         syncVaultUI();
 
@@ -5122,9 +5215,6 @@
         // STAGE 7 (10200ms): Clear portal overlay so Akansha can tap the Topper Star freely
         this.schedule(() => {
           state.portalPlayedOnce = true;
-          if (!this.previewMode) {
-            try { localStorage.setItem("akansha_midnight_portal_seen_2026", "1"); } catch {}
-          }
           this.closeOverlay();
           syncVaultUI();
           const treeSec = document.getElementById("treeCardSection");
@@ -5282,13 +5372,9 @@
           : "All friend wishes remain sealed and private until December 25, 2026 at 12:00 AM IST. 😰";
       }
 
-      if (reached && !state.portalShownThisSession) {
-        let alreadySeen = false;
-        try { alreadySeen = localStorage.getItem("akansha_midnight_portal_seen_2026") === "1"; } catch {}
-        if (state.akanshaUnlocked && !alreadySeen) {
-          state.portalShownThisSession = true;
-          cinderellaPortal.openGateModal({ requirePasscode: false, isPreview: false });
-        }
+      if (reached && !state.portalShownThisSession && state.akanshaUnlocked && !state.portalPlayedOnce) {
+        state.portalShownThisSession = true;
+        cinderellaPortal.openGateModal({ requirePasscode: false, isPreview: false });
       }
     }
 
@@ -5330,12 +5416,12 @@
       modal.id = "akanshaPasscodeModal";
       modal.className = "hidden modal-backdrop z-[60] flex items-center justify-center p-4";
       modal.innerHTML = `
-        <form id="akanshaPasscodeForm" class="aurora-card w-full max-w-xs rounded-3xl p-6 text-center space-y-4 relative my-auto">
+        <form id="akanshaPasscodeForm" autocomplete="off" class="aurora-card w-full max-w-xs rounded-3xl p-6 text-center space-y-4 relative my-auto">
           <button type="button" id="closeAkanshaGateBtn" class="absolute top-3.5 right-3.5 text-[#fef3c7] text-xs font-extrabold px-2 py-1">X</button>
           <div class="text-3xl leading-none">👑</div>
           <h3 class="font-display text-xl text-[#ffd166]">Akansha's Birthday Vault</h3>
-          <p class="text-xs text-[#e0f2fe]">Enter your secret birthday passcode to open letters, Polaroids &amp; your Stamp Kit.</p>
-          <input id="akanshaPasscodeInput" type="password" required placeholder="Secret passcode" class="w-full text-center rounded-xl bg-[#0f183b] border-2 border-[#ffd166]/60 px-4 py-3 text-sm font-extrabold text-white focus:outline-none focus:border-[#5eead4]" />
+          <p class="text-xs text-[#e0f2fe]">Enter your password to unlock the birthday tree and surprises.</p>
+          <input id="akanshaPasscodeInput" name="vault_entry_backup" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" required placeholder="Enter password" class="pass-masked w-full text-center rounded-xl bg-[#0f183b] border-2 border-[#ffd166]/60 px-4 py-3 text-sm font-extrabold text-white focus:outline-none focus:border-[#5eead4]" />
           <div id="akanshaPasscodeErr" class="hidden text-xs font-bold text-rose-300"></div>
           <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] font-extrabold text-sm shadow-lg">
             Unlock Akansha's Vault 🎀
@@ -5343,30 +5429,40 @@
         </form>
       `;
       document.body.appendChild(modal);
+      bindTypingOnlyPasswordInput(document.getElementById("akanshaPasscodeInput"));
 
-      document.getElementById("openAkanshaGateBtn")?.addEventListener("click", () => {
-        // Open the Cinderella Midnight Portal Gate directly so Akansha enters her password
-        // and immediately experiences the Cinderella opening sequence.
+      const openPasswordPortalGate = () => {
         cinderellaPortal.openGateModal({ requirePasscode: true, isPreview: false });
+      };
+
+      document.getElementById("openAkanshaGateBtn")?.addEventListener("click", openPasswordPortalGate);
+      document.getElementById("treeVeilUnlockBtn")?.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        openPasswordPortalGate();
       });
+      document.getElementById("treeLockedVeil")?.addEventListener("click", openPasswordPortalGate);
 
       document.getElementById("closeAkanshaGateBtn").addEventListener("click", () => {
+        const inp = document.getElementById("akanshaPasscodeInput");
+        if (inp) { inp.value = ""; maskPasswordField(inp); }
         modal.classList.add("hidden");
       });
 
       document.getElementById("akanshaPasscodeForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const entered = document.getElementById("akanshaPasscodeInput").value.trim();
+        const inp = document.getElementById("akanshaPasscodeInput");
+        const entered = (inp?.value || "").trim();
+        maskPasswordField(inp);
         const errEl = document.getElementById("akanshaPasscodeErr");
         if (entered.toLowerCase() === AKANSHA_PASSCODE.toLowerCase()) {
           state.akanshaUnlocked = true;
-          try { localStorage.setItem("akansha_vault_key", AKANSHA_PASSCODE); } catch {}
+          if (inp) inp.value = "";
           errEl.classList.add("hidden");
           modal.classList.add("hidden");
           cinderellaPortal.openGateModal({ requirePasscode: false, isPreview: false });
           cinderellaPortal.triggerOpeningSequence();
         } else {
-          errEl.textContent = "Wrong passcode. Only Akansha can unlock & stamp letters 🔒";
+          errEl.textContent = "Incorrect password 🔒";
           errEl.classList.remove("hidden");
         }
       });
@@ -5374,9 +5470,14 @@
       document.getElementById("lockAkanshaBtn")?.addEventListener("click", () => {
         state.akanshaUnlocked = false;
         state.vipPreview = false;
-        try { localStorage.removeItem("akansha_vault_key"); } catch {}
+        state.portalPlayedOnce = false;
+        state.showAllOrnamentsWall = false;
+        try {
+          localStorage.removeItem("akansha_vault_key");
+          localStorage.removeItem("akansha_midnight_portal_seen_2026");
+        } catch {}
         syncVaultUI();
-        showToast("Vault locked back to Friend View 🔒");
+        showToast("Tree & Vault locked 🔒");
       });
 
 
@@ -5489,6 +5590,14 @@
       const unlocked = isVaultUnlocked();
       document.getElementById("openAkanshaGateBtn")?.classList.toggle("hidden", unlocked);
       document.getElementById("lockAkanshaBtn")?.classList.toggle("hidden", !state.akanshaUnlocked);
+      document.getElementById("treeStageWrap")?.classList.toggle("tree-vault-locked", !unlocked);
+      document.getElementById("treeLockedVeil")?.classList.toggle("hidden", unlocked);
+      const lockedCountEl = document.getElementById("treeLockedCountText");
+      if (lockedCountEl) {
+        lockedCountEl.textContent = count > 0
+          ? `${count} sealed ${count === 1 ? "ornament is" : "ornaments are"} waiting inside. Enter Akansha's password to unlock the tree & surprises ✨`
+          : "All ornaments, wishes, and birthday surprises stay hidden until Akansha unlocks with her password.";
+      }
 
       // Populate 36 bright twinkling fairy lights across the widened 6 tiers
       const lights = document.getElementById("treeLightsLayer");
@@ -5536,8 +5645,8 @@
       const toggleWallBtn = document.getElementById("toggleAllOrnamentsBtn");
 
       if (pagerWrap) {
-        pagerWrap.classList.toggle("hidden", totalPages <= 1);
-        if (totalPages > 1) {
+        pagerWrap.classList.toggle("hidden", !unlocked || totalPages <= 1);
+        if (unlocked && totalPages > 1) {
           const shownEnd = Math.min(count, startIdx + pageWishes.length);
           if (pageLabel) pageLabel.textContent = `Tree ${state.treePageIdx + 1} of ${totalPages}`;
           if (pageSubLabel) pageSubLabel.textContent = `Showing ${startIdx + 1} to ${shownEnd} of ${count} wishes`;
@@ -5564,16 +5673,21 @@
       }
 
       if (toggleWallBtn) {
-        toggleWallBtn.classList.toggle("hidden", count === 0);
+        toggleWallBtn.classList.toggle("hidden", !unlocked || count === 0);
         toggleWallBtn.textContent = state.showAllOrnamentsWall
           ? `Hide All Ornaments (${count})`
           : `🎄 View All (${count})`;
       }
 
-      // Render current Tree Page (strictly max 10 non-overlapping slots)
+      // Render current Tree Page ONLY when unlocked (keep ornaments & names hidden when locked)
       const overlay = document.getElementById("treeOrnamentsOverlay");
       if (!overlay) return;
       overlay.innerHTML = "";
+      if (!unlocked) {
+        state.showAllOrnamentsWall = false;
+        document.getElementById("allOrnamentsWall")?.classList.add("hidden");
+        return;
+      }
 
       pageWishes.forEach((w, localIdx) => {
         const realIdx = startIdx + localIdx;
@@ -8364,16 +8478,19 @@
       document.getElementById("closeCinderellaPortalBtn")?.addEventListener("click", () => {
         cinderellaPortal.closeOverlay();
       });
+      bindTypingOnlyPasswordInput(document.getElementById("portalPasscodeInput"));
       document.getElementById("cinderellaPortalForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
         const passWrap = document.getElementById("portalPasswordWrap");
+        const passInput = document.getElementById("portalPasscodeInput");
         const needsPass = passWrap && !passWrap.classList.contains("hidden");
         if (needsPass) {
-          const entered = (document.getElementById("portalPasscodeInput")?.value || "").trim();
+          const entered = (passInput?.value || "").trim();
+          maskPasswordField(passInput);
           const errEl = document.getElementById("portalPasscodeErr");
           if (entered.toLowerCase() !== AKANSHA_PASSCODE.toLowerCase()) {
             if (errEl) {
-              errEl.textContent = "Only Akansha's Secret Passcode can open the Midnight Portal 🔒";
+              errEl.textContent = "Incorrect password 🔒";
               errEl.classList.remove("hidden");
             }
             const formEl = document.getElementById("cinderellaPortalForm");
@@ -8385,6 +8502,7 @@
             return;
           }
           if (errEl) errEl.classList.add("hidden");
+          if (passInput) passInput.value = "";
         }
         cinderellaPortal.triggerOpeningSequence();
       });
@@ -8406,7 +8524,7 @@
       document.getElementById("exitVipPreviewBtn").addEventListener("click", () => {
         state.vipPreview = false;
         state.portalAudioMode = false;
-        try { state.portalPlayedOnce = localStorage.getItem("akansha_midnight_portal_seen_2026") === "1"; } catch { state.portalPlayedOnce = false; }
+        state.portalPlayedOnce = false;
         syncVaultUI();
         renderCassetteDeck();
       });
@@ -8461,7 +8579,7 @@
       });
       document.getElementById("backToFriendBtn").addEventListener("click", () => {
         state.vipPreview = false;
-        try { state.portalPlayedOnce = localStorage.getItem("akansha_midnight_portal_seen_2026") === "1"; } catch { state.portalPlayedOnce = false; }
+        state.portalPlayedOnce = false;
         syncVaultUI();
         document.getElementById("masterControlModal").classList.add("hidden");
       });
