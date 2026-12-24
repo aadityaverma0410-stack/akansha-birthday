@@ -1307,25 +1307,6 @@
       text-security: disc;
     }
 
-    /* Locked Tree Veil (Hides ornaments & wishes until password is entered every visit) */
-    #treeStageWrap.tree-vault-locked #christmasTreeSvg {
-      filter: brightness(0.62) saturate(0.75);
-      transition: filter 0.6s ease;
-    }
-    .tree-locked-veil {
-      position: absolute;
-      inset: 0;
-      z-index: 22;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      background: radial-gradient(circle at 50% 48%, rgba(7, 15, 44, 0.62) 0%, rgba(7, 15, 44, 0.84) 72%, rgba(7, 15, 44, 0.9) 100%);
-      border-radius: 1.25rem;
-      cursor: pointer;
-    }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1630,12 +1611,12 @@
         </span>
         <h2 class="font-display text-2xl sm:text-3xl text-[#ffd166]">The Birthday Christmas Tree 🎀</h2>
         <p id="treeSubtitle" class="text-xs text-[#e0f2fe]/90 mt-1">
-          This tree and all birthday surprises are private. Enter Akansha's password every time to unlock.
+          Ornaments and sender names are visible to everyone. Enter the password to unlock wishes, surprises, and all sequences 🔒
         </p>
       </div>
 
       <!-- Expanded Full-Width Grand Tree Stage (Swipe Left/Right to switch Tree Pages) -->
-      <div id="treeStageWrap" class="tree-vault-locked relative w-full max-w-[600px] mx-auto select-none">
+      <div id="treeStageWrap" class="relative w-full max-w-[600px] mx-auto select-none">
         <svg id="christmasTreeSvg" viewBox="8 14 504 616" class="w-full h-auto block">
           <defs>
             <radialGradient id="treeAuraGlow" cx="50%" cy="46%" r="54%">
@@ -1862,22 +1843,6 @@
 
         <!-- HTML ORNAMENTS LAYER (10 Spaced Non Overlapping Ornaments Per Tree Page) -->
         <div id="treeOrnamentsOverlay" class="absolute inset-0 pointer-events-none"></div>
-
-        <!-- LOCKED TREE VEIL (Shown on every visit until Akansha enters her password) -->
-        <div id="treeLockedVeil" class="tree-locked-veil" role="button" tabindex="0" aria-label="Enter password to unlock the birthday tree">
-          <div class="max-w-[260px] rounded-3xl bg-[#0b1740]/95 border-2 border-[#ffd166]/80 px-5 py-5 shadow-2xl space-y-3 text-center">
-            <div class="w-12 h-12 mx-auto rounded-full bg-gradient-to-br from-[#be123c] to-[#881337] border-2 border-[#ffd166] flex items-center justify-center text-xl shadow-lg">🔒</div>
-            <div class="space-y-1">
-              <h3 class="font-display text-lg text-[#ffd166]">Tree Vault Locked</h3>
-              <p id="treeLockedCountText" class="text-[11px] font-bold text-[#e0f2fe]/90 leading-relaxed">
-                Sealed wishes and surprises are hidden until Akansha unlocks with her password.
-              </p>
-            </div>
-            <button id="treeVeilUnlockBtn" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold shadow-lg active:scale-95 transition-transform">
-              🔑 Unlock Tree With Password
-            </button>
-          </div>
-        </div>
       </div>
 
       <!-- TREE PAGE NAVIGATION BAR (Supports 40+ Wishes with Zero Overlap) -->
@@ -2491,9 +2456,14 @@
       <p id="sealedNoticeText" class="text-sm text-slate-700 leading-relaxed">
         Sealed with this wish until December 25 midnight IST 🔒
       </p>
-      <button id="closeSealedNoticeBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#111c48] text-[#ffd166] text-xs font-extrabold">
-        Close
-      </button>
+      <div class="space-y-2 pt-1">
+        <button id="sealedUnlockBtn" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ffd166] to-[#f59e0b] text-[#1f2937] text-xs font-extrabold shadow-md active:scale-95 transition-transform">
+          🔑 Unlock Tree With Password
+        </button>
+        <button id="closeSealedNoticeBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#111c48] text-[#ffd166] text-xs font-extrabold">
+          Close
+        </button>
+      </div>
     </div>
   </div>
 
@@ -4717,7 +4687,7 @@
       } else {
         badge.textContent = "🔒 Password Protected Vault";
         badge.className = "inline-block px-3 py-0.5 rounded-full bg-[#e11d48] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1";
-        sub.textContent = "This tree and all birthday surprises are private. Enter Akansha's password every time to unlock.";
+        sub.textContent = "Ornaments and sender names are visible to everyone. Enter the password to unlock wishes, surprises, and all sequences 🔒";
       }
       renderTree();
     }
@@ -5436,11 +5406,10 @@
       };
 
       document.getElementById("openAkanshaGateBtn")?.addEventListener("click", openPasswordPortalGate);
-      document.getElementById("treeVeilUnlockBtn")?.addEventListener("click", (ev) => {
-        ev.stopPropagation();
+      document.getElementById("sealedUnlockBtn")?.addEventListener("click", () => {
+        document.getElementById("sealedNoticeModal")?.classList.add("hidden");
         openPasswordPortalGate();
       });
-      document.getElementById("treeLockedVeil")?.addEventListener("click", openPasswordPortalGate);
 
       document.getElementById("closeAkanshaGateBtn").addEventListener("click", () => {
         const inp = document.getElementById("akanshaPasscodeInput");
@@ -5590,14 +5559,6 @@
       const unlocked = isVaultUnlocked();
       document.getElementById("openAkanshaGateBtn")?.classList.toggle("hidden", unlocked);
       document.getElementById("lockAkanshaBtn")?.classList.toggle("hidden", !state.akanshaUnlocked);
-      document.getElementById("treeStageWrap")?.classList.toggle("tree-vault-locked", !unlocked);
-      document.getElementById("treeLockedVeil")?.classList.toggle("hidden", unlocked);
-      const lockedCountEl = document.getElementById("treeLockedCountText");
-      if (lockedCountEl) {
-        lockedCountEl.textContent = count > 0
-          ? `${count} sealed ${count === 1 ? "ornament is" : "ornaments are"} waiting inside. Enter Akansha's password to unlock the tree & surprises ✨`
-          : "All ornaments, wishes, and birthday surprises stay hidden until Akansha unlocks with her password.";
-      }
 
       // Populate 36 bright twinkling fairy lights across the widened 6 tiers
       const lights = document.getElementById("treeLightsLayer");
@@ -5645,8 +5606,8 @@
       const toggleWallBtn = document.getElementById("toggleAllOrnamentsBtn");
 
       if (pagerWrap) {
-        pagerWrap.classList.toggle("hidden", !unlocked || totalPages <= 1);
-        if (unlocked && totalPages > 1) {
+        pagerWrap.classList.toggle("hidden", totalPages <= 1);
+        if (totalPages > 1) {
           const shownEnd = Math.min(count, startIdx + pageWishes.length);
           if (pageLabel) pageLabel.textContent = `Tree ${state.treePageIdx + 1} of ${totalPages}`;
           if (pageSubLabel) pageSubLabel.textContent = `Showing ${startIdx + 1} to ${shownEnd} of ${count} wishes`;
@@ -5673,21 +5634,16 @@
       }
 
       if (toggleWallBtn) {
-        toggleWallBtn.classList.toggle("hidden", !unlocked || count === 0);
+        toggleWallBtn.classList.toggle("hidden", count === 0);
         toggleWallBtn.textContent = state.showAllOrnamentsWall
           ? `Hide All Ornaments (${count})`
           : `🎄 View All (${count})`;
       }
 
-      // Render current Tree Page ONLY when unlocked (keep ornaments & names hidden when locked)
+      // Render current Tree Page (ornaments & names visible; wishes stay locked until password)
       const overlay = document.getElementById("treeOrnamentsOverlay");
       if (!overlay) return;
       overlay.innerHTML = "";
-      if (!unlocked) {
-        state.showAllOrnamentsWall = false;
-        document.getElementById("allOrnamentsWall")?.classList.add("hidden");
-        return;
-      }
 
       pageWishes.forEach((w, localIdx) => {
         const realIdx = startIdx + localIdx;
